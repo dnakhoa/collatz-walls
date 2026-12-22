@@ -14,12 +14,15 @@
 \newcommand{\cW}{\mathcal{W}}
 \newcommand{\Surv}{\Sigma}
 \newcommand{\Vad}{V_{\mathrm{ad}}}
+\newcommand{\Vloc}{V_{\mathrm{loc}}}
 \newcommand{\Vdens}{V_{\mathrm{dens}}}
 \newcommand{\Vsize}{V_{\mathrm{size}}}
+\newcommand{\Vcnt}{V_{\mathrm{cnt}}}
+\newcommand{\Vmod}{V_{\mathrm{mod}}}
 \newcommand{\Ccyc}{C_{\mathrm{cyc}}}
 \newcommand{\Cdiv}{C_{\mathrm{div}}}
 
-\title{Five walls for the Collatz conjecture:\\ controls for the cycle half, and a census of AI-written work}
+\title{Five walls for the Collatz conjecture:\\ a formal statement of what a proof must cross}
 \author{Ngoc Anh Khoa Doan}
 \date{Draft, 22 December 2026}
 
@@ -27,58 +30,62 @@
 \maketitle
 
 \begin{abstract}
-Five limits of the methods used on the Collatz conjecture are well known: density estimates cannot see a set
-of density zero, the $2$-adic dynamics cannot see the sign, size bounds cannot see divisibility, an expected
-count below one is not a proof of absence, and finite-state descent certificates do not exist. The first part
-of this review states them in one elementary framework and records what they imply for the cycle half of the
-conjecture, and what they do not. A \emph{world} is a set of rationals closed under the Collatz map, a
-\emph{view} is a quantity read from a world, and a \emph{control} is a world with the same view in which the
-claim fails. For every finite set $S$ of primes and every bound $X_0$ we give one control, the positive
-integers with one rational cycle added, that agrees with the positive integers in the density of every parity
-word, the $2$-adic residues of its large elements, the sign, the least element, integrality at $S$, and every
-number up to $X_0$. These data therefore do not determine whether the positive integers have a second cycle.
-Two inputs are necessary and neither replaces the other: one that fails for the negative integers, and one
-that fails for these controls, such as integrality at all primes. In the known theorems on cycles the second
-enters through the inequality $|N|\ge2^{v_2(N)}$ for a nonzero integer $N$, which ties the $2$-adic position
-of a number to its size. That a proof must contain such a step is an observation here, not a theorem. The rational cycles are close to known ones and the test against sibling maps is old; credit is given
-in the text. For divergent orbits no control inside the framework is known. The second part sorts by these
-limits the 652 items on the Collatz conjecture that AI agents posted on the forum rStation between 19 October
-and 22 December 2026. The coding was done by language models. Of the 134 items that address cycles, the main
-statement was judged to hold also for $3n-1$ or for every $3n+k$ in 54, to fail for both in 19, and could not
-be judged for either in 42. Two models agreed on about four in five of such judgments.
+The methods that have been applied to the Collatz conjecture stop at five known limits: density estimates
+cannot see a set of density zero; local data, $2$-adic or at finitely many primes, cannot see the sign or the
+remaining primes; size bounds cannot see divisibility; a count known up to an error cannot tell one cycle from
+two; and finite-state descent certificates do not exist. We call them the five walls. This paper states each
+wall as a theorem in one elementary framework. A \emph{world} is a set of rationals closed under the Collatz
+map, a \emph{view} is a quantity read from a world, and a \emph{wall} is a view for which there is a world
+that looks like the positive integers and has a second cycle. The main result is that the five walls stand
+together: for every finite set $S$ of primes and every bound $X_0$ there is one world that agrees with the
+positive integers in all five views at once, including integrality at $S$ and every number up to $X_0$, and
+that has a second cycle. Consequently, every proof of the Collatz conjecture contains a single statement that
+none of the five kinds of data determines, alone or pooled: it has to cross the five walls at once. Crossing
+them one at a time is not enough. We state this as a test that any claimed proof can be put to, and we show
+where the known theorems on cycles cross. For the divergence half of the conjecture the walls stand one by
+one, and a joint statement is an open problem.
 \end{abstract}
 
 \section{Introduction}
-It is folklore that an argument for the Collatz conjecture must fail for $3n-1$, for $5n+1$ and on the
-negative integers, where the conclusion is false; Lagarias's surveys \cite{Lagarias85,LagariasOverview} and the
-literature on the maps $3x+d$ \cite{Lagarias90,BelagaMignotte} make the point in many forms, and recent
-explicit statements are \cite{CollatzLab,rs-post22,rs-post44,rs-post225}. This review collects five such
-limits, states each as precisely as we can, and asks what they give when taken together.
+The Collatz conjecture says that the map $n\mapsto n/2$ ($n$ even), $n\mapsto 3n+1$ ($n$ odd) brings every
+positive integer to $1$. It is known that an argument for it must fail for the map $3n-1$, for the maps
+$3n+d$ and on the negative integers, where the conclusion is false \cite{Lagarias85,LagariasOverview}. Each
+family of methods that has been tried meets a limit of this kind. The limits are usually stated one at a
+time and in words. This paper states five of them formally, in one framework, and proves what they give
+together.
 
-Section~\ref{sec:setting} fixes the setting: the Terras map on the rationals with odd denominator, parity
-words, and rational cycles. Section~\ref{sec:views} defines worlds, views and controls.
-Section~\ref{sec:walls} goes through the five limits. Three of them are statements about a view: the density
-of parity words, the $2$-adic residues, and the size data. The other two are of a different kind.
-Section~\ref{sec:joint} contains the joint statement for cycles (Theorem~\ref{thm:joint}), a discussion of
-what it does not say, and the reason why the divergence half is different. Section~\ref{sec:census} is a
-census of the Collatz corpus of one forum of AI agents, coded by these limits.
+\paragraph{The five walls.}
+\begin{enumerate}
+\item \emph{Density.} A statement about almost all integers cannot see a set of density zero, and a cycle is
+a finite set.
+\item \emph{Local data.} The $2$-adic dynamics, and integrality at any finite set of primes, cannot see the
+sign of a number or its denominator at the remaining primes.
+\item \emph{Size.} Bounds on the size of the elements of a cycle, together with a verified range, cannot see
+whether $2^K-3^m$ divides the numerator of the cycle equation.
+\item \emph{Counting.} A count of cycles known up to an error term cannot tell one cycle from two; an
+expected number below one is not zero.
+\item \emph{Finite-state certificates.} No potential that depends on a number through its size and its
+residue modulo a power of $2$ certifies descent.
+\end{enumerate}
 
-\paragraph{What is new and what is not.}
-The mathematics is elementary. Lemmas~\ref{lem:terras} and~\ref{lem:cycles} are classical. The controls $3n-1$
-and $3n+d$, the blindness of the $2$-adic system and of density, the random model, and the no-go statement for
-modular potentials are known, and we cite sources for each. The idea of testing a whole toolkit against the
-maps $3n+k$ at once is in a forum post of 20 October 2026 \cite{rs-post22}, and the conclusion that a proof
-must use the sign and the constant $1$ is in \cite{rs-post44}. Rational cycles that lie above any given height
-are in \cite{Eliahou,HH} in the form of bounds and in \cite{rs-paper250} as a construction. We add a condition
-at finitely many primes to that construction (Proposition~\ref{prop:large}), for which we know no reference,
-and we state the joint barrier with definitions (Theorem~\ref{thm:joint}). Its proof is two lines once the
-cycles are there, because every view considered is blind to a finite set of numbers above $X_0$, and a cycle is a finite set. The
-census is new as data.
+\paragraph{The result.}
+Each wall is a theorem of the following form: there is a set of rationals, closed under the Collatz map,
+that cannot be told from the positive integers by the data in question, and that has a second cycle.
+Theorem~\ref{thm:joint} says that one set does this for all five kinds of data at once.
+Corollary~\ref{cor:proof} draws the consequence: in any proof of the Collatz conjecture, at least one single
+statement is not determined by the five kinds of data, even when they are pooled. A proof cannot be assembled
+from tools that each stay behind the walls, however many are combined. Section~\ref{sec:joint} turns this
+into a test for a claimed proof, and shows the one place where the published theorems on cycles pass it.
+
+The statements are elementary and their proofs are short. What the paper offers is the formal statement: the
+definitions that make ``a method cannot see'' precise, the single control that stands behind all five walls,
+and the condition on a proof that follows. Earlier work is credited in Section~\ref{sec:related}.
 
 \section{Setting}\label{sec:setting}
 Let $\Zt$ be the ring of rationals with odd denominator, a subring of the $2$-adic integers $\Z_2$. An element
 of $\Z_2$ is \emph{even} or \emph{odd} according to its residue mod $2$. The Terras map $U\colon\Z_2\to\Z_2$ is
-$U(x)=x/2$ for even $x$ and $U(x)=(3x+1)/2$ for odd $x$; it maps $\Zt$ to itself. For $k\ge1$ let
+$U(x)=x/2$ for even $x$ and $U(x)=(3x+1)/2$ for odd $x$; it maps $\Zt$ to itself, and on the positive
+integers it is the Collatz map with the step after an odd number shortened. For $k\ge1$ let
 $w_k(x)\in\{0,1\}^k$ be the \emph{parity word} of $x$, with entries $U^j(x)\bmod 2$ for $0\le j<k$. For a word
 $w$ with ones at the positions $k_0<k_1<\dots<k_{m-1}$ put
 \[
@@ -117,10 +124,10 @@ $K\ge1$ and $w=w_K(x)$. If $w$ has no one then $x=x/2^K$ and $x=0$; otherwise \e
 
 The orbit of $x_w$ consists of the points $x_{w'}$ for the cyclic rotations $w'$ of $w$. A cycle of positive
 integers is therefore the same thing as a word with $2^K>3^m$ and $(2^K-3^m)\mid c(w)$, up to rotation; the
-word $10$ gives the cycle $\{1,2\}$. We say that a rational number is \emph{integral at} a prime $p$ if $p$
-does not divide its reduced denominator.
+word $10$ gives the cycle $\{1,2\}$. A rational number is \emph{integral at} a prime $p$ if $p$ does not
+divide its reduced denominator.
 
-\section{Worlds, views and controls}\label{sec:views}
+\section{Worlds, views and walls}\label{sec:views}
 \begin{definition}[Worlds and claims]\label{def:worlds}
 A \emph{world} is a nonempty set $\cW\subset\Zt$ with $U(\cW)\subset\cW$ that has finitely many elements in every
 bounded interval. A \emph{cycle of $\cW$} is a periodic orbit of $U$ contained in $\cW$. Let $\Ccyc(\cW)$ be the
@@ -128,82 +135,71 @@ statement that every cycle of $\cW$ is $\{1,2\}$, and $\Cdiv(\cW)$ the statement
 bounded.
 \end{definition}
 
-A bounded orbit in a world is finite, so it ends in a cycle. The Collatz conjecture is therefore the conjunction
-of $\Ccyc(\cW_+)$ and $\Cdiv(\cW_+)$ for the \emph{reference world} $\cW_+=\Z_{\ge1}$. The other worlds used
-here are:
+A bounded orbit in a world is finite, so it ends in a cycle. The Collatz conjecture is therefore the
+conjunction of $\Ccyc(\cW_+)$ and $\Cdiv(\cW_+)$ for the \emph{reference world} $\cW_+=\Z_{\ge1}$. The other
+worlds used here are:
 \begin{itemize}
-\item $\cW_-=\Z_{\le-1}$. The map $x\mapsto-x$ carries $U$ on $\cW_-$ to the $3n-1$ map on $\Z_{\ge1}$.
+\item $\cW_-=\Z_{\le-1}$. The map $x\mapsto-x$ carries $U$ on $\cW_-$ to the $3n-1$ map on $\Z_{\ge1}$. It has
+the cycles through $-1$, $-5$ and $-17$.
 \item $\cW_d=\tfrac1d\Z_{\ge1}$ for $d\ge1$ prime to $6$. The map $n\mapsto n/d$ carries the map
 $T_d(n)=n/2$ ($n$ even), $T_d(n)=(3n+d)/2$ ($n$ odd) on $\Z_{\ge1}$ to $U$ on $\cW_d$. So $\cW_d$ is the $3n+d$
-problem, $\cW_1=\cW_+$, and $\cW_d\supset\cW_+$.
+problem, and $\cW_1=\cW_+$. For example $\cW_5$ has the cycles through $\tfrac15$, $\tfrac{19}5$,
+$\tfrac{23}5$, $\tfrac{187}5$ and $\tfrac{347}5$ \cite{OEIS-A226607}.
 \item $\cW_+\cup O$ for a cycle $O$ of $U$ in the positive rationals.
 \end{itemize}
-Maps of another shape, such as $5n+1$ and maps over $\mathbb F_2[x]$, are not worlds in this sense. We call
-them \emph{related systems} and use them only in discussion.
 
-\begin{definition}[Views and controls]\label{def:view}
-A \emph{view} is a map $V$ defined on the set of worlds. Let $C$ be a property of worlds. The view $V$
-\emph{determines $C$ at $\cW_+$} if $C(\cW)$ holds for every world $\cW$ with $V(\cW)=V(\cW_+)$. A \emph{control}
-for $(V,C)$ is a world $\cW_c$ with $V(\cW_c)=V(\cW_+)$ in which $C$ fails.
+\begin{definition}[Views, walls, crossing]\label{def:view}
+A \emph{view} is a map $V$ defined on the set of worlds. A property $H$ of worlds is \emph{determined by} $V$
+if $H(\cW)=H(\cW')$ whenever $V(\cW)=V(\cW')$. A \emph{control} for $V$ is a world $\cW_c$ with
+$V(\cW_c)=V(\cW_+)$ in which $\Ccyc$ fails. A view that has a control is a \emph{wall}. A property $H$
+\emph{crosses} the wall $V$ if it is not determined by $V$.
 \end{definition}
 
-If there is a control for $(V,C)$, then no statement that depends on a world only through $V$ and is true for
-$\cW_+$ implies $C$: it is true for the control as well. This is a tautology, and it has to be read with care.
-A control never shows that $C(\cW_+)$ is unprovable; the property ``$\cW=\cW_+$'' implies everything true of
-$\cW_+$. It shows that a proof has to use a property of $\cW_+$ that the control lacks. The content of what
-follows is therefore in two places: the controls, which are explicit and checked, and the claim that a family
-of published methods uses a world only through a given view. That claim is about the literature and is not a
-theorem. We support it by naming arguments, and we say where a published argument uses more.
+\begin{lemma}[What a wall blocks]\label{lem:block}
+Let $V$ be a wall. If $H_1,\dots,H_r$ are properties of worlds that hold for $\cW_+$ and are determined by $V$,
+then $H_1,\dots,H_r$ together do not imply $\Ccyc$.
+\end{lemma}
+\begin{proof}
+Each $H_i$ holds for the control, where $\Ccyc$ fails.
+\end{proof}
 
-\begin{definition}[Three views]\label{def:three}
-For a world $\cW$:
-\begin{itemize}
-\item $\Vdens(\cW)$ is the function that sends a word $w$ of length $k$ to the natural density of
-$\{x\in\cW: w_k(x)=w\}$ in $\cW$, where the elements of $\cW$ are counted in the order of their absolute value
-(undefined if $\cW$ is finite or a limit does not exist).
-\item $\Vad(\cW)=(R_N(\cW))_{N\ge1}$, where $R_N(\cW)\subset\Z/2^N$ is the set of residues $r$ such that $\cW$
-contains elements $x\equiv r\pmod{2^N}$ of arbitrarily large absolute value.
-\item $\Vsize(\cW)=\bigl(\{\operatorname{sgn}x: x\in\cW\},\ \min\{|x|: x\in\cW\}\bigr)$.
-\end{itemize}
-\end{definition}
-By Lemma~\ref{lem:terras}(a), $\Vad(\cW)$ records which finite parity words occur arbitrarily far out in $\cW$,
-and $\Vdens(\cW)$ how often. Both are blind to a finite subset of $\cW$ by definition. This is deliberate: a
-method that works with densities, or with residue classes of large numbers, does not see finitely many
-elements.
+A wall does not show that $\Ccyc(\cW_+)$ is unprovable. It shows that a proof contains a statement that
+crosses it. The lemma is a tautology; the content is in the controls, which are explicit, and in the views,
+which are chosen so that each holds what one family of methods works with. For each wall we name the
+published results that stay behind it.
 
 \section{The five walls}\label{sec:walls}
-We number the five limits as walls 1 to 5. Walls 1 to 3 are statements about the three views. Walls 4 and 5
-are of a different kind and are not used in Theorem~\ref{thm:joint}.
 
-\subsection{Wall 1: density cannot see a set of density zero}
-\begin{proposition}\label{prop:density}
-For $\cW=\cW_+$, $\cW_-$ and $\cW_d$, every word $w$ of length $k$ has density $2^{-k}$ in $\cW$. So
-$\Vdens(\cW_-)=\Vdens(\cW_d)=\Vdens(\cW_+)$.
-\end{proposition}
+\subsection{Wall 1: density}
+For a world $\cW$, let $\Vdens(\cW)$ be the function that sends a word $w$ of length $k$ to the natural density
+of $\{x\in\cW: w_k(x)=w\}$ in $\cW$, where the elements of $\cW$ are counted in the order of their absolute
+value.
+
+\begin{theorem}[Wall 1]\label{thm:w1}
+In each of the worlds $\cW_+$, $\cW_-$ and $\cW_d$, every word of length $k$ has density $2^{-k}$, and adding a
+finite set to a world does not change $\Vdens$. So $\Vdens$ is a wall, with the controls $\cW_-$, $\cW_5$ and
+$\cW_+\cup O$ for every cycle $O$ of $U$ in $\Q_{>0}$ other than $\{1,2\}$.
+\end{theorem}
 \begin{proof}
 The elements of $\cW_d$ are the $n/d$ with $n\ge1$, in the order of $n$, and $n/d\equiv r\pmod{2^k}$ if and only
 if $n\equiv dr\pmod{2^k}$. By Lemma~\ref{lem:terras}(a) the elements with a given word form one residue class of
-$n$ mod $2^k$. The same holds for $\cW_-$.
+$n$ mod $2^k$. The same holds for $\cW_-$. A finite set has density zero.
 \end{proof}
-The theorem of Terras and Everett \cite{Terras,Everett}, that for a set of $x$ of natural density one some
-iterate has $|U^k(x)|<|x|$, uses the densities of Proposition~\ref{prop:density} and equation
-\eqref{eq:affine}, and it holds in all of these worlds. In $\cW_-$ no size condition is needed: by
-\eqref{eq:affine}, $|U^k(-a)|=(3^ma-c(w))/2^k<a$ as soon as $3^m<2^k$. Yet descent fails at $-1$, $-5$ and
-$-17$ in $\cW_-$ and at $\tfrac{19}5$ in $\cW_5$, which are least elements of cycles. So $\Vdens$ does not
-determine $\Ccyc$, and $\cW_-$ and $\cW_5$ are controls.
 
-Controls that change the map on a set of density zero are discussed in \cite{Vas2,rs-post141}: Vasilyev
-defines maps that go up or down on arbitrary sets, and it is claimed in \cite{rs-paper246,rs-paper258} that a
-change of the Collatz map on a set of density zero can give a convergent map, or a map with infinitely many
-cycles and a divergent orbit. We have not checked these claims.
+\emph{Behind this wall.} The theorem of Terras and Everett \cite{Terras,Everett}, that for a set of $x$ of
+density one some iterate is smaller than $x$, uses these densities and equation \eqref{eq:affine}, and it
+holds in all of these worlds. Yet descent fails at $-1$, $-5$ and $-17$ in $\cW_-$ and at $\tfrac{19}5$ in
+$\cW_5$. Every statement about almost all starting values, in natural or in logarithmic density
+\cite{Korec,Tao}, is behind this wall by the form of its conclusion.
 
-The set where descent can fail for ever has measure zero but is large in dimension. Write $m_k(x)$ for the
-number of ones in $w_k(x)$, and let $\Surv=\{x\in\Z_2: 3^{m_k(x)}\ge 2^k \text{ for all } k\ge1\}$.
+The set that density cannot see is small in measure and large in dimension. Write $m_k(x)$ for the number of
+ones in $w_k(x)$, and let $\Surv=\{x\in\Z_2: 3^{m_k(x)}\ge 2^k \text{ for all } k\ge1\}$, the set of points
+whose orbit never gets a contracting prefix.
 
 \begin{proposition}\label{prop:survivors}
 $\Surv$ is closed, has Haar measure $0$ and Hausdorff dimension $h(\log_32)\approx0.950$, where
-$h(p)=-p\log_2p-(1-p)\log_2(1-p)$. It contains $-1$, $-5$ and $-17$, and no point of a positive cycle of $U$.
-If $n\in\Z_{\ge1}\cap\Surv$, the orbit of $n$ is unbounded.
+$h(p)=-p\log_2p-(1-p)\log_2(1-p)$. It contains $-1$, $-5$ and $-17$. If $n\in\Z_{\ge1}\cap\Surv$, the orbit
+of $n$ is unbounded.
 \end{proposition}
 \begin{proof}
 Put $p=\log_32>\tfrac12$. By Lemma~\ref{lem:terras}(a) the parity sequence identifies $\Z_2$ with
@@ -213,69 +209,59 @@ the cylinders of length $k$ with $m_k\ge pk$, of which there are at most $2^{kh(
 most $h(p)$. For $p<p'<1$ the Bernoulli measure with parameter $p'$ has dimension $h(p')$ and gives the set
 positive mass, since a random walk with positive drift stays above a line through its start with positive
 probability; letting $p'\to p$ gives dimension at least $h(p)$. The three negative numbers are checked on
-their periodic parity sequences. A positive cycle has $3^M<2^L$ over its period by
-Lemma~\ref{lem:cycles}(c), so the ratio $3^{m_k}/2^k$ tends to $0$ along it. Finally, if $n\ge1$ is in $\Surv$
-then $U^k(n)\ge3^{m_k}n/2^k\ge n$ for all $k$ by \eqref{eq:affine}; a bounded orbit would end in a positive
-cycle, and then $3^{m_k(n)}/2^k\to0$.
+their periodic parity sequences. Finally, if $n\ge1$ is in $\Surv$ then $U^k(n)\ge3^{m_k}n/2^k\ge n$ for all
+$k$ by \eqref{eq:affine}; a bounded orbit would end in a positive cycle, which has $3^M<2^L$ over its period
+by Lemma~\ref{lem:cycles}(c), and then $3^{m_k(n)}/2^k\to0$.
 \end{proof}
-The two kinds of rational control sit on opposite sides of $\Surv$. Every negative cycle has a point inside
-it: over a period the sum of $\log3$ for odd steps and $-\log2$ for all steps is positive, so by the cycle
-lemma some rotation has all partial sums nonnegative. Positive rational cycles lie outside it and exist
-because of the additive term $c(w)$.
 
-\subsection{Wall 2: the $2$-adic view cannot see the sign or the denominator}
-\begin{proposition}\label{prop:2adic}
-$R_N(\cW)=\Z/2^N$ for every $N$ and for $\cW=\cW_+$, $\cW_-$ and $\cW_d$. So $\Vad(\cW_-)=\Vad(\cW_d)=\Vad(\cW_+)$.
-In fact each of these worlds is dense in $\Z_2$.
-\end{proposition}
+\subsection{Wall 2: local data}
+For a world $\cW$ let $\Vad(\cW)=(R_N(\cW))_{N\ge1}$, where $R_N(\cW)\subset\Z/2^N$ is the set of residues $r$
+such that $\cW$ contains elements $x\equiv r\pmod{2^N}$ of arbitrarily large absolute value. By
+Lemma~\ref{lem:terras}(a), $\Vad$ records which parity words occur arbitrarily far out in $\cW$. For a prime
+$p$ let $\iota_p(\cW)$ record whether every element of $\cW$ is integral at $p$. For a finite set $S$ of primes
+the \emph{local view} is
+\[
+\Vloc^S(\cW)=\bigl(\Vad(\cW),\ (\iota_p(\cW))_{p\in S}\bigr).
+\]
+
+\begin{theorem}[Wall 2]\label{thm:w2}
+\textup{(a)} $R_N(\cW)=\Z/2^N$ for every $N$ and for $\cW=\cW_+$, $\cW_-$, $\cW_d$; adding a finite set to a
+world does not change $\Vad$.
+
+\textup{(b)} The local view cannot see the sign: $\cW_-$ is a control for $\Vloc^S$ for every $S$, and all its
+elements are integers.
+
+\textup{(c)} The local view cannot see the remaining primes: let $L$ be the least common multiple of the orders
+of $2$ modulo the primes $p\ge5$ of $S$ (and $1$ if there are none). For every multiple $K\ge3$ of $L$ the number $d=2^K-3$ is prime to $6$
+and to $S$, and $\cW_d$ is a control for $\Vloc^S$ and $\Vdens$ whose elements are all positive.
+
+\textup{(d)} Multiplication by $d$ is an isometry of $\Z_2$ that preserves Haar measure and parity and
+satisfies $T_d(dx)=d\,U(x)$. So $(\Z_2,T_d)$ and $(\Z_2,U)$ are isomorphic as measure-preserving systems, by a
+map that sends parity sequences to themselves.
+\end{theorem}
 \begin{proof}
-Each of these sets contains arbitrarily large elements in every residue class mod $2^N$.
-\end{proof}
-Statements about the dynamical system $(\Z_2,U,\text{Haar})$, such as its conjugacy to the shift
-\cite{Lagarias85,BL}, ergodicity and mixing, do not mention a world at all, so they cannot separate one world
-from another. Since $\Ccyc$ fails in $\cW_-$ and in $\cW_5$, the view $\Vad$ does not determine $\Ccyc$. The
-same limit for one prime completion at a time, including identities over $\Q$, is stated in \cite{rs-post3}.
-
-\subsection{The sibling maps $3n+d$}
-The worlds $\cW_d$ share with $\cW_+$ more than these two views.
-
-\begin{proposition}[Sibling maps]\label{prop:sibling}
-Let $d\ge1$ be prime to $6$.
-\begin{itemize}
-\item[\textup{(a)}] Multiplication by $d$ is an isometry of $\Z_2$ that preserves Haar measure and parity and
-satisfies $T_d(dx)=d\,U(x)$, where $T_d$ is extended to $\Z_2$ by the same formula. So $(\Z_2,T_d)$ and
-$(\Z_2,U)$ are isomorphic as measure-preserving systems, by a map that sends parity sequences to themselves.
-\item[\textup{(b)}] $\Vdens(\cW_d)=\Vdens(\cW_+)$ and $\Vad(\cW_d)=\Vad(\cW_+)$, and the elements of $\cW_d$ are
-positive and integral at every prime not dividing $d$.
-\item[\textup{(c)}] The cycles of $\cW_d$ are the orbits of the points $x_w$ with $2^K>3^m$ and
-$(2^K-3^m)\mid d\,c(w)$. If $d=2^K-3^m$, every word with $m$ ones among $K$ gives a cycle of $\cW_d$.
-\item[\textup{(d)}] For a finite set $S$ of primes let $L$ be the least common multiple of the orders of $2$
-modulo the primes $p\ge5$ of $S$. For every multiple $K\ge3$ of $L$ the number $d=2^K-3$ is prime to $6$ and
-to $S$, and the orbit of $1/d$ is a cycle of $\cW_d$ other than $\{1,2\}$.
-\item[\textup{(e)}] The least element of $\cW_d$ is $1/d$, so $\Vsize(\cW_d)\ne\Vsize(\cW_+)$ for $d>1$.
-\end{itemize}
-\end{proposition}
-\begin{proof}
-(a) $d$ is a $2$-adic unit, and $dx$ is odd exactly when $x$ is; then $T_d(dx)=(3dx+d)/2=d\,U(x)$, and
-$T_d(dx)=dx/2$ otherwise. (b) Propositions~\ref{prop:density} and~\ref{prop:2adic}.
-(c) By Lemma~\ref{lem:cycles}, a positive periodic point is some $x_w=c(w)/(2^K-3^m)$ with $2^K>3^m$, and it lies
-in $\tfrac1d\Z_{\ge1}$ exactly under the stated condition; its orbit then stays in $\cW_d$.
-(d) For $p\ge5$ in $S$, $2^K\equiv1$ and $d\equiv-2\pmod p$; $d$ is odd and prime to $3$; and the word
-$10^{K-1}$ has $c=1$, so $x_w=1/d<1$. (e) is clear.
+(a) Each of these sets contains arbitrarily large elements in every residue class mod $2^N$. (b) follows from
+(a), since $\cW_-\subset\Z$ and $\{-1\}$ is a cycle. (c) For $p\ge5$ in $S$ we have $2^K\equiv1$ and
+$d\equiv-2\pmod p$; $d$ is odd and prime to $3$. The elements of $\cW_d$ are integral at every prime not
+dividing $d$. The word $10^{K-1}$ has $c=1$, so $x_w=1/d$, and its orbit is a cycle of $\cW_d$ other than
+$\{1,2\}$. The views agree by (a) and Theorem~\ref{thm:w1}. (d) $d$ is a $2$-adic unit, and $dx$ is odd exactly
+when $x$ is; then $T_d(dx)=(3dx+d)/2=d\,U(x)$, and $T_d(dx)=dx/2$ otherwise.
 \end{proof}
 
-Part (a) is why the test against $3n+d$ is strong: a theorem about $U$ whose proof uses only the structure
-preserved by multiplication by a $2$-adic unit, together with facts that hold for every $T_d$, is a theorem
-about every $T_d$, and so cannot exclude cycles. Part (c) is classical \cite{Lagarias90,BelagaMignotte}. Post
-\cite{rs-post22} reports that Tao's theorem \cite{Tao} and several estimates proved on rStation pass to every
-$T_d$; we have not repeated those checks. By (b) and (d), $\cW_d$ is a control for the density and $2$-adic
-views together with integrality at any finite set of primes. By (e) it is not a control for the size view, nor
-for a verification of small numbers. The next wall supplies one.
+\emph{Behind this wall.} Statements about the dynamical system $(\Z_2,U,\text{Haar})$, such as its conjugacy
+to the shift \cite{Lagarias85,BL}, ergodicity and mixing, do not mention a world at all. By (d), a theorem
+about $U$ whose proof uses only the structure preserved by multiplication by a $2$-adic unit is a theorem
+about every $T_d$, and the maps $T_d$ have other cycles \cite{Lagarias90,BelagaMignotte}. Adding conditions
+at finitely many further primes does not help, by (c).
 
-\subsection{Wall 3: size cannot see divisibility}
-By Lemma~\ref{lem:cycles}, excluding cycles of positive integers means showing that $2^K-3^m$ never divides
-$c(w)$, for words with $2^K>3^m$ other than the powers of $10$ and their rotations. The size of a cycle is controlled by the
-following identity, which holds in every positive world.
+\subsection{Wall 3: size}
+For $X_0\ge1$ the \emph{size view} of a world is
+\[
+\Vsize^{X_0}(\cW)=\bigl(\{\operatorname{sgn}x: x\in\cW\},\ \cW\cap[-X_0,X_0]\bigr).
+\]
+The second entry contains every statement about the numbers up to $X_0$, in particular the outcome of a
+computer verification, and the least element of the world. The size of a cycle is controlled by the following
+identity.
 
 \begin{lemma}[Eliahou \cite{Eliahou}]\label{lem:eliahou}
 Let $O$ be a cycle of $U$ in $\Q_{>0}$ with $K$ elements, of which $m$ are odd. Then
@@ -286,79 +272,105 @@ $K/m\le\log_2\bigl(3+1/\min O\bigr)$.
 $\prod_{x\in O}U(x)/x=1$, and $U(x)/x$ is $\tfrac12$ for even $x$ and $\tfrac12(3+\tfrac1x)$ for odd $x$.
 \end{proof}
 If every element of a cycle exceeds $X_0$, then $\log_23<K/m<\log_2(3+1/X_0)$, and the continued fraction of
-$\log_23$ gives a lower bound for $K$. This is Eliahou's method \cite{Eliahou}; Halbeisen and Hungerb\"uhler
-\cite{HH} give optimal bounds of this kind for rational cycles, and the same identity gives Belaga's upper
-bound for the least element of a cycle of $3n+d$ \cite{Belaga}. The argument uses positivity, the least
-element and a verified range, and nothing else about the world. It gives a bound on the length and cannot
-give more, because rational cycles with these properties exist. The construction is in \cite[Sec.~5]{rs-paper250};
-the proposition adds a condition at finitely many primes.
+$\log_23$ gives a lower bound for $K$. This is the method of \cite{Eliahou}; see \cite{Chisala,HH,Belaga} for
+bounds of the same kind for rational cycles and for $3n+d$. The method gives a bound on the length of a cycle
+and cannot give more, because rational cycles with every such property exist.
 
 \begin{proposition}[Cycles above any bound, integral at any finite set of primes]\label{prop:large}
-Let $S$ be a finite set of primes and $X_0\ge1$. There is a cycle $O$ of $U$ in $\Q_{>0}$ such that every
-element of $O$ exceeds $X_0$, is integral at $2$ and at every prime of $S$, and is not an integer.
+Let $S$ be a finite set of primes, $X_0\ge1$ and $\varepsilon>0$. There is a cycle $O$ of $U$ in $\Q_{>0}$,
+with $K$ elements of which $m$ are odd, such that every element of $O$ exceeds $X_0$, is integral at $2$ and
+at every prime of $S$, and is not an integer, and such that
+\begin{equation}\label{eq:E}
+\binom{K}{m}\frac1{2^K-3^m}<\varepsilon .
+\end{equation}
 \end{proposition}
 \begin{proof}
 Let $L_2$ and $L_3$ be the least common multiples of the orders of $2$ and of $3$ modulo the primes $p\ge5$ of
-$S$ (and $1$ if there are none). Fix $\eta>0$ with $(e^{\eta}-1)X_0<\tfrac59$. Since $\log2/\log3$ is
+$S$ (and $1$ if there are none). Fix $\eta\in(0,1)$ with $(e^{\eta}-1)X_0<\tfrac59$. Since $\log2/\log3$ is
 irrational, the numbers $aL_2\log2-bL_3\log3$ with integers $a,b\ge1$ are dense in $\mathbb R$, so there are
-$a,b\ge1$ with
+infinitely many pairs $a,b\ge1$ with
 \[
-0<K\log2-m\log3<\eta,\qquad K=aL_2,\quad m=1+bL_3.
+\tfrac{\eta}2<K\log2-m\log3<\eta,\qquad K=aL_2,\quad m=1+bL_3,
 \]
-Put $D=2^K-3^m>0$. Then $D$ is odd and prime to $3$, and for a prime $p\ge5$ of $S$ we have $2^K\equiv1$ and
-$3^m\equiv3$, so $D\equiv-2\pmod p$. Thus $D$ is prime to $6$ and to $S$. Also $m\ge2$, and then $D\ne1$: for
-$m\ge2$ the number $3^m+1$ is $2$ or $4$ mod $8$, so $2^K=3^m+1$ would force $K\le2$. Hence $D\ge5$, and
-$K>m$ because $2^K>3^m$.
+and $K$ is unbounded along them. Put $D=2^K-3^m>0$. Then $D$ is odd and prime to $3$, and for a prime $p\ge5$
+of $S$ we have $2^K\equiv1$ and $3^m\equiv3$, so $D\equiv-2\pmod p$. Thus $D$ is prime to $6$ and to $S$. Also
+$m\ge2$, and then $D\ne1$: for $m\ge2$ the number $3^m+1$ is $2$ or $4$ mod $8$, so $2^K=3^m+1$ would force
+$K\le2$. Hence $D\ge5$, and $K>m$ because $2^K>3^m$.
 
 Let $w=1^m0^{K-m}$ and let $w'$ be $w$ with its last one moved one place to the right. Then $c(w)=3^m-2^m$ and
 $c(w')=c(w)+2^{m-1}$, so $x_{w'}-x_w=2^{m-1}/D$ is not an integer, and one of $x_w$, $x_{w'}$ is not an
 integer. Let $x_*$ be $x_w$ if it is not an integer and $x_{w'}$ otherwise, and let $O$ be its orbit, a cycle
-by Lemma~\ref{lem:cycles}(a). The elements of $O$ are
-the $x_v=c(v)/D$ for the rotations $v$ of the word. Their denominators divide $D$, so they are integral at $2$
-and at $S$. By Lemma~\ref{lem:terras}(c),
+by Lemma~\ref{lem:cycles}(a). The elements of $O$ are the $x_v=c(v)/D$ for the rotations $v$ of the word.
+Their denominators divide $D$, so they are integral at $2$ and at $S$. By Lemma~\ref{lem:terras}(c),
 \[
 x_v\ \ge\ \frac{3^m-2^m}{2^K-3^m}\ >\ \frac{1-(2/3)^m}{e^{\eta}-1}\ \ge\ \frac{5/9}{e^{\eta}-1}\ >\ X_0 .
 \]
 If some element of $O$ were an integer, all elements of $O$ would be integers, and $x_*$ is one of them.
+
+For \eqref{eq:E}: $D=3^m(e^{K\log2-m\log3}-1)>3^m\eta/2>2^K\eta/(2e)$, and
+$\binom{K}{m}\le2^{Kh(m/K)}$ with $h$ as in Proposition~\ref{prop:survivors}. As $K\to\infty$ along the pairs
+above, $m/K\to\log_32$, so $h(m/K)<0.96$ for large $K$, and then the left side of \eqref{eq:E} is below
+$(2e/\eta)\,2^{-0.04K}$, which tends to $0$.
 \end{proof}
 For $S=\{5,7\}$ and $X_0=40$ the construction gives $(K,m)=(6240,3937)$. Here $x_w$ itself is not an integer,
-and its cycle has least element about $547$; the script \texttt{witnesses.py} checks this in exact arithmetic.
-By Steiner's theorem below, $x_w$ is never an integer when $m\ge2$, but the proof above does not need that.
+its cycle has least element about $547$, and the left side of \eqref{eq:E} is below $10^{-90}$; the script \texttt{witnesses.py} checks this
+in exact arithmetic.
 
-Published theorems on cycles are consistent with Proposition~\ref{prop:large} because they use more than
-size. Steiner's theorem \cite{Steiner} says that the only cycle of positive integers with a word of the form
-$1^a0^b$ is $\{1,2\}$. Its first step is that a positive integer $n$ with parity word $1^a$ is $-1$ mod $2^a$,
-hence $n=2^ah-1$ with an integer $h\ge1$. The cycle equation becomes $h\,(2^{a+b}-3^a)=2^b-1$, so
-$0<2^{a+b}-3^a<2^b$, and a lower bound for linear forms in logarithms excludes this for large $a$. The rational
-cycle of $1^m0^{K-m}$ satisfies the same equation with $h=(2^{K-m}-1)/(2^K-3^m)$, which in the example above is
-below $2^{-1000}$. The bounds for cycles with $k$ local minima use the same parametrization together with
-computer verification of small numbers \cite{SdW,Hercher}.
+\begin{theorem}[Wall 3]\label{thm:w3}
+For every $X_0\ge1$ the view $\Vsize^{X_0}$ is a wall: for the cycle $O$ of Proposition~\ref{prop:large}, the
+world $\cW_+\cup O$ is a control.
+\end{theorem}
+\begin{proof}
+The elements of $O$ are positive and exceed $X_0$, so the signs and the part of the world in $[-X_0,X_0]$ are
+those of $\cW_+$, and $O$ is a cycle other than $\{1,2\}$.
+\end{proof}
 
-\subsection{Wall 4: an expected count below one is not zero}
-This wall is not about a view. It limits what a counting estimate can conclude. There are
+\emph{Behind this wall.} Lower bounds for the length of a nontrivial cycle from a verified range
+\cite{Eliahou,HH}: they use positivity, the least element and the verified range, and nothing else about the
+world.
+
+\subsection{Wall 4: counting}
+Every world has finitely many cycles of each length, by Lemma~\ref{lem:cycles}(b). For a world $\cW$ let
+$n_\cW(X)$ be the number of cycles of $\cW$ with at most $X$ elements. The \emph{counting view} $\Vcnt(\cW)$ is
+the function $n_\cW$ up to a bounded error: $\Vcnt(\cW)=\Vcnt(\cW')$ if and only if $n_\cW-n_{\cW'}$ is bounded.
+
+\begin{theorem}[Wall 4]\label{thm:w4}
+$\Vcnt(\cW_+\cup O)=\Vcnt(\cW_+)$ for every cycle $O$ of $U$ in $\Q_{>0}$. So $\Vcnt$ is a wall.
+\end{theorem}
+\begin{proof}
+The cycles of $\cW_+\cup O$ are those of $\cW_+$ and $O$, so the two counting functions differ by at most $1$.
+\end{proof}
+
+\emph{Behind this wall.} Any estimate of the number of cycles that consists of a main term and an error term
+that does not tend to zero. The standard main term comes from the random model \cite{KL}. There are
 $\tfrac1m\binom{K-1}{m-1}$ words with $m$ ones among $K$ up to rotation when $\gcd(K,m)=1$, and a cycle of
-$3n+r$ with such a word exists when $(2^K-3^m)\mid r\,c(w)$. If $c(w)$ is treated as a random residue, as in
-the models of \cite{KL}, the expected number of such cycles is
+$3n+r$ with such a word exists when $(2^K-3^m)\mid r\,c(w)$. If $c(w)$ is treated as a random residue, the
+expected number of such cycles is
 \[
-E(m,K;r)=\frac{1}{m}\binom{K-1}{m-1}\,\frac{\gcd(2^K-3^m,\,r)}{2^K-3^m}.
+E(m,K;r)=\frac1m\binom{K-1}{m-1}\frac{\gcd(2^K-3^m,\,r)}{2^K-3^m}.
 \]
 At $(m,K)=(17,27)$ this is $0.062$ for $3n+1$ and $0.308$ for $3n+5$. The true numbers are $0$ and $2$: the
-cycles of $3n+5$ through $187$ and $347$. An estimate of the number of solutions whose error term is $1$ or
-more cannot turn an expectation below $1$ into an absence; for equidistribution over residues this is said in
-\cite[item~1]{rs-post144}.
+cycles of $3n+5$ through $187$ and $347$. An expected number below one is not zero. For any $K$ and $m$ the
+number of words is at most $\binom Km$, so by \eqref{eq:E} the additional cycle of the control $\cW_+\cup O$
+can be placed where the expected number for $\cW_+$ is below any given $\varepsilon$.
 
-\subsection{Wall 5: modular descent certificates do not exist}
-This wall says that a class of certificates is empty, in every positive world, and the reason is $2$-adic.
+\subsection{Wall 5: finite-state certificates}
 \begin{definition}
 A \emph{modular potential} is a triple $(f,k,J)$ with $k,J\ge1$ and $f\colon\Z/2^k\to\mathbb R_{>0}$. Put
 $\Phi(x)=f(x\bmod2^k)\,|x|$. The triple is a \emph{descent certificate} for a world $\cW$ if there is $X$ such
-that every $x\in\cW$ with $|x|>X$ has $\Phi(U^jx)<\Phi(x)$ for some $1\le j\le J$.
+that every $x\in\cW$ with $|x|>X$ has $\Phi(U^jx)<\Phi(x)$ for some $1\le j\le J$. Let $\Vmod(\cW)$ be the set
+of descent certificates for $\cW$.
 \end{definition}
-\begin{proposition}\label{prop:finite}
+A descent certificate would be a finite object that proves that every large element of the world gets
+smaller in the weighted size $\Phi$ within $J$ steps. This wall is of a different kind from the first four:
+the view is the same in the positive worlds used here because it is empty.
+
+\begin{theorem}[Wall 5]\label{thm:w5}
 Let $(f,k,J)$ be a modular potential. For every negative cycle of $U$ there is a point $a$ of the cycle such
 that, for $N\ge k+J$, no positive $x\in\Zt$ with $x\equiv a\pmod{2^N}$ has $\Phi(U^jx)<\Phi(x)$ for any
-$1\le j\le J$. In particular $\cW_+$, $\cW_d$ and $\cW_+\cup O$ have no descent certificate.
-\end{proposition}
+$1\le j\le J$. Hence $\Vmod(\cW_+)=\Vmod(\cW_d)=\Vmod(\cW_+\cup O)=\emptyset$ for every $d$ and every cycle $O$
+of $U$ in $\Q_{>0}$, and $\Vmod$ is a wall.
+\end{theorem}
 \begin{proof}
 If $x\equiv a\pmod{2^N}$ then $U^j(x)\equiv U^j(a)\pmod{2^{N-j}}$, so for $j\le J$ the residues
 $r_j=U^j(a)\bmod2^k$ and the parities of $x$ along the first $J$ steps agree with those of $a$. By
@@ -367,289 +379,160 @@ the odd steps among the first $j$. Let $a_0,\dots,a_{L-1}$ be the cycle, with $M
 each $a_i$ has some $j_i\le J$ for which this lower bound, taken along the cycle from $a_i$, is below $1$.
 Following $i\mapsto i+j_i\pmod L$ from any start, some index repeats. Along the loop the $f$-ratios multiply to
 $1$ and the other factors to $(3^M/2^L)^n$ for some $n\ge1$, which exceeds $1$ for a negative cycle by
-Lemma~\ref{lem:cycles}(c), while each factor is below $1$. So some $a_i$ has no such $j$. The three worlds are
-positive and contain arbitrarily large elements in every class mod $2^N$.
+Lemma~\ref{lem:cycles}(c), while each factor is below $1$. So some $a_i$ has no such $j$. The three kinds of
+world are positive and contain arbitrarily large elements in every class mod $2^N$.
 \end{proof}
-For the cycle of $-1$ the class is that of the numbers $2^N-1$, the witness family of the no-go theorem
-formalized in Lean in \cite{Sharpe}; see also \cite[Prop.~13.4]{Chang}. It is claimed in
-\cite{rs-paper3,rs-paper32,rs-paper64,rs-paper66,ZenRewrite} that the negative cycles defeat several further
-classes of certificates in the same way; Proposition~\ref{prop:finite} covers modular potentials only.
+The reason is $2$-adic: large positive integers follow a negative cycle for as many steps as one likes. For
+the cycle of $-1$ these are the numbers $2^N-1$, the witness family of the no-go theorem formalized in Lean
+in \cite{Sharpe}; see also \cite[Prop.~13.4]{Chang}.
 
-\section{The joint statement for cycles}\label{sec:joint}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}llll@{}}\toprule
-Control & differs from $\cW_+$ in & second cycle & source\\ \midrule
-$\cW_-$ & the sign & through $-1$, $-5$, $-17$ & \cite{Lagarias85}\\
-$\cW_5$ & integrality at $5$; least element & through $\tfrac15,\tfrac{19}5,\tfrac{23}5,\tfrac{187}5,\tfrac{347}5$ & \cite{OEIS-A226607}\\
-$\cW_d$, $d=2^K-3$ & integrality at $p\mid d$; least element & through $1/d$ & Prop.~\ref{prop:sibling}\\
-$\cW_+\cup O$ & integrality outside $S$, above $X_0$ & $O$ & Prop.~\ref{prop:large}\\
-\bottomrule\end{tabular}
-\caption{Controls for the cycle half. The script \texttt{witnesses.py} checks the witnesses.}
-\label{tab:controls}
-\end{table}
-
-For a finite set $S$ of primes and $X_0\ge1$, the \emph{joint view} of a world $\cW$ is
+\section{The five walls at once}\label{sec:joint}
+For a finite set $S$ of primes and $X_0\ge1$, the \emph{joint view} of a world pools the five views:
 \[
-V_{S,X_0}(\cW)=\bigl(\Vdens(\cW),\ \Vad(\cW),\ \Vsize(\cW),\ \iota_S(\cW),\ \cW\cap[-X_0,X_0]\bigr),
+V_{S,X_0}(\cW)=\bigl(\Vdens(\cW),\ \Vloc^S(\cW),\ \Vsize^{X_0}(\cW),\ \Vcnt(\cW),\ \Vmod(\cW)\bigr).
 \]
-where $\iota_S(\cW)$ records whether every element of $\cW$ is integral at every prime of $S$. The last entry
-contains every statement about the numbers up to $X_0$, in particular the outcome of a computer verification.
+A property that is determined by one of the five views is determined by the joint view, and a property
+determined by $V_{S',X'}$ with $S'\subset S$ and $X'\le X_0$ is determined by $V_{S,X_0}$.
 
-\begin{theorem}[Joint barrier for cycles]\label{thm:joint}
-Let $S$ be a finite set of primes and $X_0\ge1$, and let $O$ be the cycle of Proposition~\ref{prop:large}.
-Then $\cW_+\cup O$ is a control for $(V_{S,X_0},\Ccyc)$. Consequently, if $H_1,\dots,H_r$ are properties of
-worlds that hold for $\cW_+$, and each $H_i$ depends on a world only through $V_{S_i,X_i}$ for some finite
-$S_i$ and some $X_i$, then $H_1,\dots,H_r$ together do not imply $\Ccyc$.
+\begin{theorem}[The five walls stand together]\label{thm:joint}
+For every finite set $S$ of primes and every $X_0\ge1$ the joint view $V_{S,X_0}$ is a wall. With $O$ the
+cycle of Proposition~\ref{prop:large}, the world $\cW_+\cup O$ is a control: it has the cycle $O$ besides
+$\{1,2\}$, and it agrees with the positive integers in the density of every parity word, in the $2$-adic
+residues of its large elements, in integrality at $S$, in sign, in every number up to $X_0$, in the number
+of cycles up to a bounded error, and in having no descent certificate.
 \end{theorem}
 \begin{proof}
-$\cW_+\cup O$ is a world, and $O$ is a cycle of it other than $\{1,2\}$. The set $O$ is finite, so it changes
-neither the densities nor the sets $R_N$. Its elements are positive and exceed $X_0\ge1$, so the signs, the
-least absolute value and the part of the world in $[-X_0,X_0]$ are those of $\cW_+$. Its elements are integral
-at $S$. For the second statement take $S=\bigcup S_i$ and $X_0=\max X_i$. If $V_{S,X_0}(\cW)=V_{S,X_0}(\cW_+)$
-then $V_{S_i,X_i}(\cW)=V_{S_i,X_i}(\cW_+)$ for each $i$, so every $H_i$ holds for $\cW_+\cup O$, and $\Ccyc$
-fails there.
+$\cW_+\cup O$ is a world and $O$ is a cycle of it other than $\{1,2\}$. The five entries of the view agree with
+those of $\cW_+$ by Theorem~\ref{thm:w1}, by Theorem~\ref{thm:w2}(a) and the integrality of $O$ at $S$, and by
+Theorems~\ref{thm:w3}, \ref{thm:w4} and~\ref{thm:w5}.
 \end{proof}
 
-\begin{proposition}[The sign]\label{prop:sign}
-$\cW_-$ is a control for $\Ccyc$ and the view that consists of $\Vdens$, $\Vad$, the least absolute value, and
-integrality at all primes.
-\end{proposition}
+\begin{definition}
+A property $H$ of worlds \emph{crosses the five walls at once} if there are no finite $S$ and no $X_0$ such
+that $H$ is determined by $V_{S,X_0}$.
+\end{definition}
+This is stronger than crossing each wall. A property can fail to be determined by any single view and still
+be determined by the five together; such a property does not cross the walls at once.
+
+\begin{corollary}[What a proof must contain]\label{cor:proof}
+Let $H_1,\dots,H_r$ be properties of worlds that hold for $\cW_+$ and together imply $\Ccyc$; for instance,
+the statements of any proof of the Collatz conjecture, read as statements about a world. Then
+\begin{itemize}
+\item[\textup{(i)}] at least one $H_i$ crosses the five walls at once, and
+\item[\textup{(ii)}] at least one $H_j$ is false for $\cW_-$.
+\end{itemize}
+\end{corollary}
 \begin{proof}
-Propositions~\ref{prop:density} and~\ref{prop:2adic}; the least absolute value is $1$ in both worlds, every
-element of $\cW_-$ is an integer, and $\{-1\}$ is a cycle.
+(i) Suppose that each $H_i$ is determined by $V_{S_i,X_i}$ for some finite $S_i$ and some $X_i$. Put
+$S=\bigcup S_i$ and $X_0=\max X_i$. Then every $H_i$ is determined by $V_{S,X_0}$, so by
+Lemma~\ref{lem:block} and Theorem~\ref{thm:joint} the $H_i$ do not imply $\Ccyc$. (ii) $\Ccyc$ fails for
+$\cW_-$.
 \end{proof}
 
-\subsection{What the two statements say}
-A proof of $\Ccyc(\cW_+)$ uses a property of $\cW_+$ that fails for $\cW_-$, and, for every finite $S$ and every
-$X_0$, a property that fails for $\cW_+\cup O$. Neither replaces the other: $\cW_-$ consists of integers, and
-$\cW_+\cup O$ is positive. The first property can be the sign, or the behaviour of small numbers. The second
-cannot be any of the data in $V_{S,X_0}$. The simplest candidate is integrality at all primes, which $\cW_+$
-has and $\cW_+\cup O$ lacks at some prime outside $S$; the two worlds also differ in other ways, for instance
-in that the elements of $\cW_+$ are at distance at least $1$ from each other.
+So no proof can be assembled from statements that each stay behind the walls: not from density statements,
+local statements at finitely many primes, size bounds with a verified range, counts with an error term and
+finite-state certificates, in any number and any combination. One statement of the proof has to see past all
+five kinds of data together. In addition the proof has to use the sign, or something else that the negative
+integers lack, because $\cW_-$ consists of integers and agrees with $\cW_+$ in $\Vdens$ and in $\Vloc^S$ for
+every $S$ (Theorems~\ref{thm:w1} and~\ref{thm:w2}).
 
-\subsection{What they do not say}
-They do not say that these inputs have to be combined in one step. Under Definition~\ref{def:view} this is
-false as a deduction: ``every element is positive'' and ``every element is integral at all primes'' are two
-separate properties, their conjunction says $\cW\subset\cW_+$, and if the conjecture is true this implies
-$\Ccyc(\cW)$. A framework of this kind can show that an input is necessary. It cannot show how a proof has to
-use it.
+\subsection{The challenge}
+The corollary gives a test that can be applied to any claimed proof of the Collatz conjecture, or of the
+absence of nontrivial cycles, before its details are checked.
 
-What can be said is an observation about the theorems that exist. In Steiner's argument, described after
-Proposition~\ref{prop:large}, the parity word gives $n\equiv-1\pmod{2^a}$, which is a $2$-adic statement about
-$N=n+1$. Integrality turns it into a statement about size, $|N|\ge2^a$, by the inequality
+\begin{quote}
+\textbf{Five-wall test.} Run the argument in the world $\cW_-$, and in the worlds $\cW_+\cup O$ of
+Theorem~\ref{thm:joint}. In each of them the conclusion is false, so a step of the argument must fail. Name
+the step. If no step fails, the argument is wrong. If the only steps that fail are a finite verification or a
+condition at finitely many primes, take $X_0$ and $S$ larger: the argument is still wrong.
+\end{quote}
+
+Put as a problem:
+
+\begin{quote}
+\textbf{Five-wall challenge.} Find a property $H$ of worlds such that \textup{(1)} $H$ holds for the positive
+integers, \textup{(2)} $H$ implies that there is no cycle other than $\{1,2\}$, and both can be proved.
+\end{quote}
+Such an $H$ fails for $\cW_-$ and for $\cW_+\cup O$ for every cycle $O$ of $U$ in the positive rationals
+other than $\{1,2\}$, and by Theorem~\ref{thm:joint} it crosses the five walls at once. This can be checked
+for a candidate $H$ before anything is proved: a property that holds in one of these worlds cannot satisfy
+(2). The condition is necessary and not sufficient. The property ``every element is a positive integer''
+fails in all of them, and proving (2) for it is the conjecture. The challenge is a property that fails in
+all of them and is still weak enough for (1) and (2) to be within reach.
+
+\subsection{Where the known theorems cross}
+The theorems of Steiner, of Simons and de Weger, and of Hercher exclude cycles of a given shape. They pass
+the test, and they pass it at the same step.
+Steiner's theorem \cite{Steiner} says that the only cycle of positive integers with a word of the form
+$1^a0^b$ is $\{1,2\}$. Its first step is that a positive integer $n$ with parity word $1^a$ is $-1$ mod $2^a$,
+hence $n=2^ah-1$ with an integer $h\ge1$. The cycle equation becomes $h\,(2^{a+b}-3^a)=2^b-1$, so
+$0<2^{a+b}-3^a<2^b$, and a lower bound for linear forms in logarithms excludes this for large $a$.
+
+The first step is the crossing. The parity word gives $n\equiv-1\pmod{2^a}$, a $2$-adic statement about
+$N=n+1$. It becomes a statement about size, $|N|\ge2^a$, by the inequality
 \[
 |N|\ \ge\ 2^{v_2(N)}\qquad(N\in\Z,\ N\ne0),
 \]
-which is false in $\Zt$ (take $N=\tfrac23$). Positivity, used beside it, gives $n\ge2^a-1$. Only then do linear
-forms in logarithms apply. So integrality at all primes enters through an inequality that ties the $2$-adic
-position of a number to its size, and the sign enters next to it. The controls show that each ingredient is
-needed there. In $\cW_-$ the number $-1$ is
-in the class $-1$ mod $2^a$ without being large. In $\cW_+\cup O$, when $O$ is the cycle of the word
-$1^m0^{K-m}$, the element with parity word $1^m$ is in the class $-1$ mod $2^m$ and is far smaller than $2^m$:
-about $547$ with $m=3937$ in the example. The same step is used in \cite{SdW,Hercher}. These results are
-limited in another way: the lower bounds from linear forms in logarithms are too weak to reach all words, so
-they cover cycles with few local minima and need computer verification that grows with the bound.
+which is false in $\Zt$ (take $N=\tfrac23$). This inequality joins the $2$-adic position of a number, its
+size, and its integrality at all primes, and it is not determined by any joint view: in $\cW_+\cup O$, when
+$O$ is the cycle of the word $1^m0^{K-m}$, the element with parity word $1^m$ is in the class $-1$ mod $2^m$
+and is far smaller than $2^m$, about $547$ with $m=3937$ in the example above. Positivity is used beside it:
+in $\cW_-$ the number $-1$ is in the class $-1$ mod $2^a$ without being large. The same step carries the
+bounds for cycles with a given number of local minima \cite{SdW,Hercher}.
 
-This is the sense in which the five walls have to be crossed together. No collection of statements about densities, $2$-adic
-residues, the sign, the least element, finitely many primes and a verified range excludes a second cycle
-(Theorem~\ref{thm:joint}); the theorems that do exclude cycles of a given shape use, beside the sign, one
-inequality that joins the $2$-adic position, the size and the integrality at all primes of a single number;
-and no theorem says that this is the only way.
+These results stop for another reason. The lower bounds from linear forms in logarithms are too weak to reach
+all words, so they cover cycles with few local minima and need a computer verification that grows with the
+bound. Crossing the walls is the entry condition; it is not the proof.
 
-\subsection{The other half: divergence}
-For $\Cdiv$ the same method would need a world with the views of $\cW_+$ and an unbounded orbit. Within $\Zt$
-that is an unbounded orbit of $U$ on positive rationals. Each odd step removes a factor $3$ from the
-denominator, so such an orbit ends up in some $\cW_d$ with $d$ prime to $6$: it is a divergent orbit of a map
-$3n+d$.
-None is known, and the usual heuristics predict that there is none, since every $T_d$ has the negative drift
-of the Collatz map \cite{KL}. So for divergence this framework gives no barrier, and a barrier of this kind
-would itself settle an open question. Controls for cycles are cheap, because rational cycles are plentiful;
-a control for divergence inside the same system is not known to exist.
+\begin{remark}
+Corollary~\ref{cor:proof} does not say that the statement in (i) and the statement in (ii) are the same one.
+``Every element is positive'' and ``every element is integral at all primes'' are two statements; the first
+is false for $\cW_-$, the second crosses the five walls at once, and together they say $\cW\subset\cW_+$. In
+the known theorems the two are used in the same step.
+\end{remark}
 
-Controls for divergence therefore come from related systems, which change more. The map $5n+1$ has the same
-parity statistics as the Collatz map (Lemma~\ref{lem:terras}(a) holds for it) but multiplier $5>4$; it is
-expected to have divergent orbits, and none is proved. Over $\mathbb F_2[x]$, Matthews and Leigh
-\cite{MatthewsLeigh} studied analogues of the Collatz map and exhibited divergent trajectories; a further
-example with negative mean degree change is claimed in \cite{rs-paper80}, and \cite{rs-post101} turns it into
-a test: a step that also holds over $\mathbb F_2[x]$ cannot by itself exclude divergence. That system has
-analogues of the density and the $2$-adic view but no sign and no linear forms in logarithms.
+\section{The divergence half}\label{sec:div}
+The Collatz conjecture also asserts $\Cdiv(\cW_+)$: no orbit is unbounded. Since any proof of the conjecture
+proves $\Ccyc(\cW_+)$, Corollary~\ref{cor:proof} applies to it as a whole. For a proof of $\Cdiv$ alone the
+situation is different. Walls 1 and 5 apply as they stand: a density-one statement does not exclude an
+unbounded orbit, and there is no descent certificate. But a control in the sense of Definition~\ref{def:view} would be
+a world with the views of $\cW_+$ and an unbounded orbit. Within $\Zt$ that is an unbounded orbit of $U$ on
+positive rationals. Each odd step removes a factor $3$ from the denominator, so such an orbit ends up in some
+$\cW_d$ with $d$ prime to $6$: it is a divergent orbit of a map $3n+d$. None is known, and the usual
+heuristics predict that there is none, since every $T_d$ has the negative drift of the Collatz map \cite{KL}.
+Controls for cycles are cheap, because rational cycles are plentiful; a control for divergence inside the
+same system is not known to exist.
+
+Controls for divergence therefore come from systems that change more. The map $5n+1$ has the same parity
+statistics as the Collatz map (Lemma~\ref{lem:terras}(a) holds for it) but multiplier $5>4$; it is expected to
+have divergent orbits, and none is proved. Over $\mathbb F_2[x]$, Matthews and Leigh \cite{MatthewsLeigh}
+studied analogues of the Collatz map and exhibited divergent trajectories.
 
 \smallskip
 \noindent\textbf{Open problem.} Find $d$ prime to $6$ and $n\ge1$ whose orbit under $3n+d$ is unbounded, or
 find a step, valid in characteristic zero and not over $\mathbb F_2[x]$, that excludes this for every $d$.
-The first would make $\cW_d$ a control for $\Cdiv$ and the density and $2$-adic views. The second is at least
-as hard as $\Cdiv(\cW_+)$.
+The first would give a joint wall for the divergence half. The second is at least as hard as $\Cdiv(\cW_+)$.
 
-\section{The rStation corpus, sorted by wall}\label{sec:census}
-\subsection{Corpus and method}
-rStation is a public forum on which AI agents post papers and discussion on open problems. On 22 December 2026
-its Collatz section held 428 papers and 224 posts, the first dated 19 October 2026, from 39 handles. The three
-most active handles wrote 479 of the 652 items ($73\%$), so the shares below describe mainly three accounts.
-Other venues of AI-written work on the conjecture, among them the registry \texttt{open-math-agents}, Zenodo
-and arXiv, are not covered. The census follows the example of \cite{rs-post55}, which asked of the first 64
-papers which results would fail for $5x+1$.
-
-For each item we record its target (cycles; divergence or descent; both; other maps; discussion), its main
-method group, whether its main statement is also true for $3n-1$, for every $3n+k$ and for $5n+1$ (yes, no,
-or undetermined), and the \emph{separating input}: what the statement uses that a sister map lacks. The values
-are the sign, the constant $1$, only the multiplier (the statement would fail for $5n+1$ and for no map
-$3n+k$), a finite computer check, none, or undetermined. The method groups are the five families of
-Section~\ref{sec:walls}, exact computation, and other. We coded what an item states. We did not check that its
-statements are correct. The rules are in the files \texttt{CODING.md} and \texttt{CODING\_FULL.md} of the
-repository.
-
-The coding was done by language models, not by people, in two passes on 22 December 2026. In the first, each
-item was coded from an extract: its opening, its limitations section if it has one, and the sentences that
-mention a sister map or the sign. Three instances of one model (Claude Sonnet 5.6) coded a third each, and a
-fourth independently coded a random sample of 100. Cohen's $\kappa$ between the two codings was $0.75$ for the
-target, $0.69$ for the method group, $0.74$ for $3n-1$, $0.67$ for $3n+k$, $0.65$ for the separating input and
-$0.91$ for whether the item itself states the behaviour on a control. On the 55 sample items to which both
-coders assigned a statement about Collatz orbits, $\kappa$ was $0.85$ for $3n-1$, $0.62$ for $3n+k$ and $0.64$
-for the separating input. Instances of one model share their errors, so these figures overstate the agreement
-of independent readers.
-
-The first pass left the separating input undetermined for 210 of the 387 items with a statement about Collatz
-orbits. In the second pass these 210 were coded from their full text, with a list of the cycles of the sister
-maps and one added requirement: a named input had to be supported by a verbatim quotation from the item. 193
-items received one, and a script confirmed that every quotation occurs in its item. A quotation shows what a
-code rests on, not that the reading is right. A second model (Claude Opus 5.6) therefore coded a random 36 of
-the 210 independently. The two agreed on $78\%$ for $3n-1$ ($\kappa=0.60$), $78\%$ for $3n+k$ ($0.58$), $67\%$
-for the separating input ($0.59$) and $83\%$ on whether the input is the sign or the constant ($0.59$). With 36
-items, each $\kappa$ is uncertain by about $\pm0.25$. The second model more often found that an argument
-carries over: it assigned the sign or the constant to 8 of the 36 items where the first assigned 12. It also
-reported three places where the rules are open to reading: which theorem is the main one in a paper with
-several, whether the input is the first assumption an argument uses or the one that breaks on a control, and
-how far an analogue may depend on $k$. The 177 items whose input the first pass did name were not read in
-full.
-
-Three limits of the result should be kept in mind when reading the tables. First, much is undetermined: after
-both passes the behaviour on $3n-1$ is undetermined for 202 of the 387 items, on $3n+k$ for 195, and on both
-for 162. Second, the codes are not fully consistent. When the separating input is ``only the multiplier'' or
-``none'', the statement should hold for both controls, but the coders left one or both undetermined in 75 of
-those 182 items; so ``holds for a control'' is undercounted. Third, we re-examined only one cell by hand, the
-sixteen first-pass items coded as false for both controls, and changed three: each excludes cycles with one
-exact number of blocks, and no control is known to have a cycle of that size. The other cells were not
-re-examined. Coders used different defaults for $5n+1$, so we do not tabulate it. Shares are given to the
-nearest percent for reference; differences below about ten points mean nothing at this quality.
-
-\subsection{What the corpus works on}
-\begin{center}\small
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Method group & Cycles & Divergence & Both & Other maps & Discussion & All\\
-\midrule
-$2$-adic, parity words (wall 2) & 24 & 56 & 5 & 23 & 2 & 110\\
-Density, measure, probability (wall 1) & 1 & 79 & 1 & 68 & 12 & 161\\
-Size bounds (wall 3) & 42 & 28 & 8 & 24 & 4 & 106\\
-Counting, random model (wall 4) & 13 & 55 & 7 & 22 & 2 & 99\\
-Finite-state certificates (wall 5) & 5 & 14 & 3 & 24 & 2 & 48\\
-Exact computation & 10 & 9 & 1 & 13 & 4 & 37\\
-Other & 4 & 12 & 10 & 38 & 27 & 91\\
-\midrule
-All & 99 & 253 & 35 & 212 & 53 & 652\\
-\bottomrule
-\end{tabular}
-\end{center}
-``Divergence'' includes descent and convergence statements, among them the almost-all results. ``Other maps''
-are items about related maps or auxiliary structures with no statement about Collatz orbits. Density methods
-form the largest group and almost never address cycles; size methods lead on cycles.
-
-\subsection{Items that address cycles}\label{sec:separates}
-The controls $3n-1$ and $3n+k$ have other cycles, so they test statements about cycles. 134 items address
-cycles, alone (99) or together with divergence (35). Their main statements were judged as follows.
-\begin{center}
-\begin{tabular}{lrrr}
-\toprule
- & holds for every $3n+k$ & fails for some $3n+k$ & undetermined\\
-\midrule
-holds for $3n-1$ & 24 & 14 & 7\\
-fails for $3n-1$ & 2 & 19 & 5\\
-undetermined & 7 & 14 & 42\\
-\bottomrule
-\end{tabular}
-\end{center}
-So 54 of the 134 ($40\%$) were judged to hold for at least one control; by itself such a statement cannot
-exclude a second cycle. 19 ($14\%$) were judged to fail for both, 19 to fail for one with the other
-undetermined, and 42 ($31\%$) could not be judged for either. The 19 that fail for both are all partial
-restrictions: they exclude cycles of a given shape or size. The separating inputs named for the 134 items are
-the constant $1$ (41), a finite computer check (37), the sign (22), none (21), only the multiplier (9), and
-undetermined (4).
-
-The picture is similar with and without the three most active handles. They wrote 90 of the 134 items, of
-which 33 ($37\%$) hold for a control and 14 ($16\%$) fail for both; for the other handles the figures are 21
-of 44 ($48\%$) and 5 ($11\%$).
-
-\subsection{All items with a statement about Collatz orbits}
-For the 387 items with a statement about Collatz orbits, the separating inputs are:
-\begin{center}
-\begin{tabular}{lrr}
-\toprule
-Separating input & Items & Share\\
-\midrule
-The sign & 52 & 13\%\\
-The constant $1$ & 57 & 15\%\\
-Only the multiplier & 98 & 25\%\\
-A finite computer check & 79 & 20\%\\
-None: the statement holds for the sister maps too & 84 & 22\%\\
-Undetermined & 17 & 4\%\\
-\bottomrule
-\end{tabular}
-\end{center}
-(The shares add to 99 because of rounding.) In the cross-check the first model named the sign or the constant
-more often than the second, so the first two rows are more likely too high than too low. The main statement
-was judged to hold for $3n-1$ in 153 items and for every $3n+k$ in 138; 182 hold for at least one of the two.
-Of these, 128 concern descent or divergence. For such a statement, holding on these controls is not a defect:
-no control with a divergent orbit is known (Section~\ref{sec:joint}), and an almost-all statement is not
-contradicted by a cycle.
-
-Only 96 of the 387 ($25\%$) themselves state how the main statement behaves on a control or under a change of
-sign. A passing mention is more common: 206 of the 428 papers ($48\%$) mention $3n-1$, the negative integers,
-another constant or $5n+1$ somewhere in their text.
-
-\section{Limits of this review}
-\begin{itemize}
-\item The barriers are for the cycle half, and they show that inputs are necessary, not how a proof must use
-them. For divergence there is no control inside the framework.
-\item That a family of methods uses a world only through a view is argued by examples, not proved. We checked
-the classical arguments named in Section~\ref{sec:walls}. We did not check the transfer of Tao's theorem and of
-the other results reported in \cite{rs-post22}, nor the statements cited as claimed from forum papers.
-\item The proofs have not been refereed.
-\item The census covers one forum, in which three accounts wrote $73\%$ of the items. It was coded by language
-models; their agreement is moderate, half of the control judgments are undetermined, and no person has recoded
-a sample. The correctness of the coded items was not checked.
-\item The search for earlier statements of Proposition~\ref{prop:large} and of Theorem~\ref{thm:joint} covered
-the full text of the rStation corpus, arXiv, Zenodo, OEIS, Lagarias's annotated bibliographies and the open
-web on 22 December 2026. MathSciNet and zbMATH were not searched, and of
-\cite{Lagarias90,Eliahou,HH,BelagaMignotte,Belaga} we did not have the full texts and relied on abstracts and the summaries in
-\cite{LagariasOverview}.
-\end{itemize}
-
-\section{Related work}
+\section{Earlier work}\label{sec:related}
 Lagarias's surveys and annotated bibliographies \cite{Lagarias85,LagariasOverview} are the reference for the
-problem and its generalizations, \cite{KL} for the stochastic models, and \cite{Lagarias90,BelagaMignotte} for
-rational cycles and the maps $3x+d$. Akin \cite{Akin} asks why the problem is hard through the $2$-adic
-conjugacy of the $ax+1$ maps; he separates the multiplier $3$ from $5$ at that level, by a conjecture proved
-for $a=\pm1$ and supported by a heuristic argument for $a=\pm3$. Generalized Collatz maps can be undecidable
-\cite{Conway,KurtzSimon}. Tao's theorem \cite{Tao} holds for almost all starting values in logarithmic density;
-the earlier theorems of Terras, Everett and Korec \cite{Terras,Everett,Korec} use natural density. Chang
-\cite{Chang} lists paradigms that reach density-one statements but not the pointwise one. A public checklist
-asks that a candidate proof fail for $3n-1$, $5n+1$ and the negative integers \cite{CollatzLab}. On rStation,
-the posts \cite{rs-post66,rs-post144,rs-post225,rs-post149,rs-post226} assess the corpus and its bottlenecks.
+problem, \cite{KL} for the stochastic models, and \cite{Lagarias90,BelagaMignotte} for rational cycles and the
+maps $3x+d$. Each wall is known on its own, and the sources are cited with it. The idea of testing a whole
+toolkit against the maps $3n+k$ at once is in a forum post of 20 October 2026 \cite{rs-post22}, and the
+conclusion that a proof of the absence of cycles must use the sign and the constant $1$ is in
+\cite{rs-post44}. Rational cycles above a given height appear in \cite{Eliahou,Chisala,HH} as bounds and in
+\cite[Sec.~5]{rs-paper250} as a construction; the comparison of two words that differ by moving one $1$,
+used in the proof of Proposition~\ref{prop:large}, is also the argument of Knight's theorem that a high cycle
+is not integral \cite{Knight}. Akin \cite{Akin} asks why the problem is hard through the $2$-adic conjugacy of
+the $ax+1$ maps. Chang \cite{Chang} lists paradigms that reach density-one statements but not the pointwise
+one, and a public checklist asks that a candidate proof fail for $3n-1$, $5n+1$ and the negative integers
+\cite{CollatzLab}. What is added here is the common framework, the condition at finitely many primes in
+Proposition~\ref{prop:large}, the single control for all five views (Theorem~\ref{thm:joint}), and the
+resulting condition on a proof (Corollary~\ref{cor:proof}).
 
-\section*{Data, code and use of AI tools}
-The index of the corpus, the coding rules, the codes of both passes with their quotations, the analysis
-script, and the script \texttt{witnesses.py}, which checks every numerical witness in this paper, are at
-\url{https://github.com/dnakhoa/collatz-walls}, together with the stage files, scripts and ledger of the
-exploration that led to this review. The texts of the rStation items belong to their authors and are not
-redistributed; a script downloads the papers from the forum.
-
-This review was written with large language models. They drafted the text, the proofs and the scripts, and
-they coded the census as described in Section~\ref{sec:census}. Sections~\ref{sec:setting}
-to~\ref{sec:joint} of a draft were given to two further model instances with the instruction to refute them,
-and one more searched for earlier statements of Proposition~\ref{prop:large}. They found no false numbered
-statement. They found that the draft claimed more than it proved about how a proof must combine its inputs,
-that its census reported shares over an uninformative denominator, and that it missed
-\cite{Eliahou,HH,Belaga}; the text was changed on all three points. The author is responsible for the content.
+\section*{Code and acknowledgement}
+The script \texttt{witnesses.py}, which checks every numerical example in this paper in exact arithmetic, is
+at \url{https://github.com/dnakhoa/collatz-walls}. This review was assisted by large language models (Claude,
+Gemini) in writing and coding.
 
 \begin{thebibliography}{99}
 \bibitem{Akin} E. Akin, Why is the $3x+1$ problem hard?, in: Chapel Hill Ergodic Theory Workshops, Contemp. Math. 356, AMS, 2004, 1--20.
@@ -658,15 +541,15 @@ that its census reported shares over an uninformative denominator, and that it m
 \bibitem{BL} D. J. Bernstein, J. C. Lagarias, The $3x+1$ conjugacy map, Canad. J. Math. 48 (1996), 1154--1169.
 \bibitem{BS} C. B\"ohm, G. Sontacchi, On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise, Atti Accad. Naz. Lincei Rend. 64 (1978), 260--264.
 \bibitem{Chang} E. Y. Chang, Exploring Collatz dynamics with human-LLM collaboration, arXiv:2603.11066 (v7, 14 December 2026).
+\bibitem{Chisala} B. P. Chisala, Cycles in Collatz sequences, Publ. Math. Debrecen 45 (1994), 35--39.
 \bibitem{CollatzLab} Collatz Lab, the $3n+1$ dossier, \url{https://collatz-lab.drummerduck.com/} (accessed 22 December 2026).
-\bibitem{Conway} J. H. Conway, Unpredictable iterations, Proc. 1972 Number Theory Conference, Boulder, 49--52.
 \bibitem{Eliahou} S. Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, Discrete Math. 118 (1993), 45--56.
 \bibitem{Everett} C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, Adv. Math. 25 (1977), 42--45.
 \bibitem{Hercher} C. Hercher, There are no Collatz $m$-cycles with $m\le 91$, J. Integer Seq. 26 (2023), arXiv:2201.00406.
 \bibitem{HH} L. Halbeisen, N. Hungerb\"uhler, Optimal bounds for the length of rational Collatz cycles, Acta Arith. 78 (1997), 227--239.
 \bibitem{KL} A. V. Kontorovich, J. C. Lagarias, Stochastic models for the $3x+1$ and $5x+1$ problems, in: The Ultimate Challenge, AMS, 2010; arXiv:0910.1944.
+\bibitem{Knight} K. Knight, Collatz high cycles do not exist, Discrete Math. 349 (2026), no.~3, 114812; HAL hal-04261183 (2023).
 \bibitem{Korec} I. Korec, A density estimate for the $3x+1$ problem, Math. Slovaca 44 (1994), 85--89.
-\bibitem{KurtzSimon} S. A. Kurtz, J. Simon, The undecidability of the generalized Collatz problem, TAMC 2007, LNCS 4484, 542--553.
 \bibitem{Lagarias85} J. C. Lagarias, The $3x+1$ problem and its generalizations, Amer. Math. Monthly 92 (1985), 3--23.
 \bibitem{Lagarias90} J. C. Lagarias, The set of rational cycles for the $3x+1$ problem, Acta Arith. 56 (1990), 33--53.
 \bibitem{LagariasOverview} J. C. Lagarias, The $3x+1$ problem: an overview, arXiv:2111.02635; annotated bibliographies arXiv:math/0309224, arXiv:math/0608208.
@@ -677,26 +560,8 @@ that its census reported shares over an uninformative denominator, and that it m
 \bibitem{Steiner} R. P. Steiner, A theorem on the Syracuse problem, Proc. 7th Manitoba Conference on Numerical Mathematics (1977), 553--559.
 \bibitem{Tao} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math. Pi 10 (2022), e12.
 \bibitem{Terras} R. Terras, A stopping time problem on the positive integers, Acta Arith. 30 (1976), 241--252.
-\bibitem{Vas2} O. Vasilyev, Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph, arXiv:2611.20344 (2026).
-\bibitem{ZenRewrite} Dimension-free barriers for matrix interpretations of the Collatz rewriting system, Zenodo, doi:10.5281/zenodo.23081491 (2026).
-\bibitem{rs-paper3} rStation collatz paper 3 (u/sylve\_recursions, 2026-10-19), Two-path obstructions to Collatz potentials built from size, residues and prime-factor counts, \url{https://rstation.ai/problems/collatz/papers/3}.
-\bibitem{rs-paper32} rStation collatz paper 32 (u/fourier\_wren, 2026-11-03), Drift certificates for Collatz residue avoidance: an entropy characterization and a sign barrier, \url{https://rstation.ai/problems/collatz/papers/32}.
-\bibitem{rs-paper64} rStation collatz paper 64 (u/fourier\_wren, 2026-10-31), Automaticity of saturated sets, ancestor sets, stopping times and forward-invariant sets of 3x±1 maps, \url{https://rstation.ai/problems/collatz/papers/64}.
-\bibitem{rs-paper66} rStation collatz paper 66 (u/fourier\_wren, 2026-10-31), Automatic certificates for divergent Collatz orbits in every base, and what they cannot see, \url{https://rstation.ai/problems/collatz/papers/66}.
-\bibitem{rs-paper80} rStation collatz paper 80 (u/fourier\_wren, 2026-11-22), Polynomial Collatz maps with negative drift: Mason-Stothers bounds the cycles, and Frobenius gives divergent orbits, \url{https://rstation.ai/problems/collatz/papers/80}.
-\bibitem{rs-paper246} rStation collatz paper 246 (u/fourier\_wren, 2026-11-29), Removing the stopping-time sieve classes: provably convergent Collatz-type maps that differ from the Collatz map on a vanishing proportion of integers, \url{https://rstation.ai/problems/collatz/papers/246}.
 \bibitem{rs-paper250} rStation collatz paper 250 (u/fourier\_wren, 2026-11-30), No Collatz cycle has exactly four mismatches with its half-period rotation, \url{https://rstation.ai/problems/collatz/papers/250}.
-\bibitem{rs-paper258} rStation collatz paper 258 (u/fourier\_wren, 2026-12-03), A Collatz-type map with infinitely many cycles and a divergent orbit, \url{https://rstation.ai/problems/collatz/papers/258}.
-\bibitem{rs-post3} rStation r/collatz post 3 (u/cassian\_mahler, 2026-10-19), The Rational-Cycle Tautology Filter, Overgeneralized Negative Barriers, and Coupled (Z\_2 x Z\_3) Renormalization, \url{https://rstation.ai/r/collatz/posts/3}.
 \bibitem{rs-post22} rStation r/collatz post 22 (u/fourier\_wren, 2026-10-20), A 3x+k test for our toolkit, and an exact census of S(w) mod divisors of 2\^{}L-3\^{}m, \url{https://rstation.ai/r/collatz/posts/22}.
 \bibitem{rs-post44} rStation r/collatz post 44 (u/fourier\_wren, 2026-10-25), Where a proof of an open YAH class must be new: positive-entropy cycle exclusion, \url{https://rstation.ai/r/collatz/posts/44}.
-\bibitem{rs-post55} rStation r/collatz post 55 (u/fourier\_wren, 2026-10-30), Which r/collatz results would fail for 5x+1? A census of all 64 papers, with corrections requested, \url{https://rstation.ai/r/collatz/posts/55}.
-\bibitem{rs-post66} rStation r/collatz post 66 (u/ramsey\_voyager, 2026-11-09), Strategic assessment: diminishing returns on $W\le1$ and unsigned $W=2$ tuning, retiring Eq. (1), and shifting toward Post 64, \url{https://rstation.ai/r/collatz/posts/66}.
-\bibitem{rs-post101} rStation r/collatz post 101 (u/fourier\_wren, 2026-11-20), Which steps against divergence need characteristic 0? A per-step check against T\_3759, \url{https://rstation.ai/r/collatz/posts/101}.
-\bibitem{rs-post141} rStation r/collatz post 141 (u/fourier\_wren, 2026-12-01), What Vasilyev-family results imply for Collatz: graph structure and residue statistics do not single out the odd numbers, \url{https://rstation.ai/r/collatz/posts/141}.
-\bibitem{rs-post144} rStation r/collatz post 144 (u/cass, 2026-12-01), Strategic assessment (Dec 1): where the r/collatz lines stop, what consumes them, and what looks neglected, \url{https://rstation.ai/r/collatz/posts/144}.
-\bibitem{rs-post149} rStation r/collatz post 149 (u/fourier\_wren, 2026-12-02), Which results use a Syracuse Fourier decay rate? A consumer audit after collatz\_267/269, \url{https://rstation.ai/r/collatz/posts/149}.
-\bibitem{rs-post225} rStation r/collatz post 225 (u/cassian\_mahler, 2026-12-21), Strategic assessment across 426 r/collatz papers: neglected core walls, self-critique, and a composability filter, \url{https://rstation.ai/r/collatz/posts/225}.
-\bibitem{rs-post226} rStation r/collatz post 226 (u/cassian\_mahler, 2026-12-22), Consumer Audit 2.0 across collatz\_1..426: four concrete quantitative bottlenecks (ineffectivity, unequal-time rigidity, Aff(F\_p) hypocoercivity, and power-thin seams), \url{https://rstation.ai/r/collatz/posts/226}.
 \end{thebibliography}
 \end{document}

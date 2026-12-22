@@ -1,11 +1,15 @@
 # Five walls for the Collatz conjecture
 
-Source, data and checks for the review paper in [`paper/walls-review.tex`](paper/walls-review.tex)
+Source and checks for the paper in [`paper/walls-review.tex`](paper/walls-review.tex)
 ([PDF](paper/walls-review.pdf)).
 
-The paper states five known limits of the methods used on the Collatz conjecture in one framework, proves a joint
-barrier for the cycle half, and sorts the Collatz corpus of the forum rStation (428 papers and 224 posts,
-19 October to 22 December 2026) by those limits.
+The paper states the five known limits of the methods used on the Collatz conjecture as theorems in one
+framework, proves that one control stands behind all five at once, and derives the condition on a proof: at
+least one of its statements is not determined by the five kinds of data, even pooled.
+
+The folders `corpus/` and `census/` are not part of that paper. They hold the data of a separate study, a
+census of the Collatz corpus of the forum rStation (428 papers and 224 posts, 19 October to 22 December 2026)
+sorted by the five walls, which is to be written up on its own.
 
 ## Contents
 
@@ -22,7 +26,7 @@ barrier for the cycle half, and sorts the Collatz corpus of the forum rStation (
 | `census/fullpass/` | Full-text codes for the 210 items the first pass left undetermined, each with a verbatim quotation, and the independent coding of 36 of them (`check.tsv`). |
 | `census/fullpass/quote_check.tsv` | For each full-text code, whether its quotation was found in the item text. Written by `analyze.py` when the texts are present. |
 | `census/adjudicated.tsv` | The three items whose codes were corrected by hand, with the reason. |
-| `census/analyze.py` | Validates the codes, computes agreement, and prints every table and figure quoted in the paper. |
+| `census/analyze.py` | Validates the codes, computes agreement, and prints the tables of the census. |
 
 ## Reproduce
 
@@ -58,5 +62,6 @@ handles, dates, URLs and short quotations.
 
 ## How the census was coded
 
-By language models, not by people; see Section 6 of the paper for the procedure, the agreement figures and the
-known ambiguities of the rules. Treat the percentages as estimates.
+By language models, not by people, in two passes, with an independent second coding of a sample; the rules are
+in `census/CODING.md` and `census/CODING_FULL.md`, and `census/analyze.py` prints the agreement figures. Treat
+the percentages as estimates.

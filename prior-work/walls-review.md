@@ -372,3 +372,9 @@ Two model reviewers also read the draft with the instruction to refute it (2026-
 Verdict for the proposition: partly known. The construction without the condition at S is in rStation paper 250; the bounds behind it are Eliahou 1993 and Halbeisen-Hungerbuhler 1997. Only the residue conditions that keep the denominator prime to S are added, and the paper says so.
 
 Verdict for the paper as a whole, unchanged in kind: the ideas are prior (rStation posts 22 and 44, paper 250; the classical 3x+d literature). Not found elsewhere: the joint statement with definitions (Theorem "joint barrier for cycles") and the census. Re-run this survey, including MathSciNet or zbMATH and the four unread papers, on the day the paper is uploaded anywhere.
+
+## Addendum, 2026-12-22 (third pass: zbMATH)
+
+zbMATH Open searched through its API (queries: rational Collatz cycles; rational cycles 3x+1; 3x+d cycles; Syracuse problem circuits; and by title for the classical papers). Two additions to the paper's references came out of it. Knight, "Collatz high cycles do not exist" (Discrete Math. 349 (2026) 114812; HAL hal-04261183, posted 2023-10-26): compares two members of one cycle whose words differ by exchanging 01 and 10, difference 2^(k-2)/(2^k - 3^x); the same device as the proof of the proposition on large rational cycles, which compares two different cycles. Read from the zbMATH review and the HAL abstract, not the full text. Chisala, "Cycles in Collatz sequences" (Publ. Math. Debrecen 45 (1994)): an upper bound for the least element of a positive rational m-cycle. Neither states a joint control or a condition on proofs. Lagarias 1990, Halbeisen-Hungerbuhler 1997, Eliahou 1993 and Belaga-Mignotte 1998 were read as zbMATH reviews only; the box above stays open for their full texts and for MathSciNet.
+
+The same day the paper was cut down to the five walls and the joint theorem; the census was taken out and is to be a separate paper.

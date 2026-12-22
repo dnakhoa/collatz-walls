@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the paper."
-title: "Five walls for the Collatz conjecture: controls for the cycle half, and a census of AI-written work"
+title: "Five walls for the Collatz conjecture: a formal statement of what a proof must cross"
 type: software
 authors:
   - family-names: Doan
@@ -10,7 +10,7 @@ url: "https://github.com/dnakhoa/collatz-walls"
 license: MIT
 preferred-citation:
   type: report
-  title: "Five walls for the Collatz conjecture: controls for the cycle half, and a census of AI-written work"
+  title: "Five walls for the Collatz conjecture: a formal statement of what a proof must cross"
   authors:
     - family-names: Doan
       given-names: Ngoc Anh Khoa

@@ -385,6 +385,7 @@ for w in (w12, w12b):
     nonint += integers == 0
 check(nonint >= 1, "at least one of the two cycles has no integer element")
 check(Fraction(2 ** (K12 - m12) - 1, D12) < Fraction(1, 2 ** 1000), "Steiner's parameter h = (2^b - 1)/(2^(a+b) - 3^a) of the rational circuit is below 2^-1000")
+check(Fraction(math.comb(K12, m12), D12) < Fraction(1, 10 ** 90), "binom(K, m)/(2^K - 3^m) is below 10^-90 there: the random model expects no cycle with these parameters")
 
 # 13. One more cycle changes no view: Z_{>=1} with the orbit of 187/5 added is closed under U, and the added
 #     points are positive, integral away from 5 and finite in number.

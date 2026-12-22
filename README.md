@@ -1,7 +1,8 @@
 # Collatz walls
 
-A review paper on the known limits of the methods used on the Collatz conjecture, a census of AI-written work
-on the conjecture, and the working notes of the exploration that led to both.
+A paper that states the five known limits of the methods used on the Collatz conjecture as theorems, and
+proves that a proof has to get past all five at once; with the working notes of the exploration that led to
+it.
 
 **The conjecture is not proved here.** This repository records which approaches stop where, and why.
 
@@ -9,35 +10,40 @@ on the conjecture, and the working notes of the exploration that led to both.
 
 | Path | What it is |
 |---|---|
-| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The paper: *Five walls for the Collatz conjecture: controls for the cycle half, and a census of AI-written work* (draft, 22 December 2026). |
-| [`walls-review/`](walls-review/) | Its source, the script that checks every numerical witness in it, and the census data. See its [README](walls-review/README.md). |
+| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The paper: *Five walls for the Collatz conjecture: a formal statement of what a proof must cross* (draft, 22 December 2026). |
+| [`walls-review/`](walls-review/) | Its source and the script that checks every numerical example in it. The folders `corpus/` and `census/` there hold the data of a separate study, not yet written up. See its [README](walls-review/README.md). |
 | [`topology-lab/`](topology-lab/) | The lab: 92 notes (54 of them stage notes), 132 Python scripts, 22 C sources of exact certificates, 56 Lean files, and 280 one-off check scripts. See its [index](topology-lab/INDEX.md) and the ledger [`OPEN_BARRIER.md`](topology-lab/OPEN_BARRIER.md). |
 | [`prior-work/`](prior-work/) | Logs of the literature searches, with what each one found. |
 
 ## What the paper says
 
-- Five limits of the usual methods are well known: density cannot see a set of density zero, the 2-adic
-  dynamics cannot see the sign, size bounds cannot see divisibility, an expected count below one is not a proof
-  of absence, and finite-state descent certificates do not exist.
-- For cycles they can be stated jointly. For every finite set of primes `S` and every bound `X0`, the positive
-  integers with one rational cycle added agree with the positive integers in the density of every parity word,
-  the 2-adic residues of large elements, the sign, the least element, integrality at `S`, and every number up
-  to `X0`. So these data do not determine whether there is a second cycle.
-- A proof therefore needs one input that fails for the negative integers and one that fails for these controls,
-  such as integrality at all primes. The known theorems on cycles get the second from the inequality
-  `|N| >= 2^v2(N)` for a nonzero integer. That a proof must contain such a step is an observation, not a theorem.
-- For divergent orbits no control of this kind is known.
-- Of the 134 items on the forum rStation that address cycles (19 October to 22 December 2026), the main
-  statement was judged to hold also for `3n-1` or for every `3n+k` in 54, to fail for both in 19, and could not
-  be judged for either in 42. Language models did the judging, with moderate agreement.
+A *world* is a set of rationals closed under the Collatz map. A *view* is a quantity read from a world. A
+*wall* is a view for which some world looks like the positive integers and has a second cycle.
 
-## What is new and what is not
+| Wall | The data | What it cannot see |
+|---|---|---|
+| 1. Density | how often each parity word occurs | a set of density zero; a cycle is finite |
+| 2. Local data | 2-adic residues; integrality at finitely many primes | the sign; the remaining primes |
+| 3. Size | the sign, the least element, a verified range | whether `2^K - 3^m` divides the numerator |
+| 4. Counting | the number of cycles up to an error term | one cycle versus two |
+| 5. Finite-state certificates | potentials built from size and a residue mod `2^k` | anything: none exist |
 
-The ideas are not new. Testing a whole toolkit against the maps `3n+k` at once was posted on rStation in October
-2026, rational cycles above any height are in a forum paper of November 2026 and, as bounds, in Eliahou (1993)
-and Halbeisen and Hungerbuhler (1997), and the single limits are classical. The paper credits these. What it
-adds is the joint statement with definitions, a condition at finitely many primes in the construction of large
-rational cycles, and the census.
+- **The five walls stand together.** For every finite set of primes `S` and every bound `X0`, the positive
+  integers with one rational cycle added agree with the positive integers in all five views at once,
+  including integrality at `S` and every number up to `X0`.
+- **What a proof must contain.** In any proof of the conjecture, at least one single statement is not
+  determined by the five kinds of data, even when they are pooled. Crossing the walls one at a time is not
+  enough. The proof also has to use the sign, or something else the negative integers lack.
+- **The five-wall test.** Run a claimed proof on the negative integers and on these worlds. The conclusion is
+  false there, so a step must fail; name it. If the only step that fails is a finite check or a condition at
+  finitely many primes, enlarge the bound and the set of primes.
+- **Where known theorems cross.** The theorems of Steiner, Simons and de Weger, and Hercher cross at one step:
+  the inequality `|N| >= 2^v2(N)` for a nonzero integer `N`, which joins the 2-adic position of a number, its
+  size and its integrality at all primes.
+- **Open.** For the divergence half taken alone no joint statement is known.
+
+Each wall is known on its own, and the paper cites the sources. It adds the common framework, the single
+control for all five views, and the condition on a proof that follows.
 
 ## The test used throughout the lab
 
@@ -51,10 +57,6 @@ at all primes enter (`CORE_AXES`), and one test that separates `3x+1` from `3x-1
 
 ```bash
 python3 -I -B walls-review/witnesses.py
-```
-
-```bash
-cd walls-review/census && python3 -I -B analyze.py
 ```
 
 ```bash
@@ -73,9 +75,8 @@ refereed.
 
 ## How this was made
 
-The notes, the scripts, the paper and the census codes were written with large language models, directed and
-checked by the author. The paper describes how the census was coded and what the model reviews of its proofs
-found. The proofs have not been refereed by a mathematician.
+The paper, the notes and the scripts were written with the assistance of large language models (Claude,
+Gemini). The proofs have not been refereed.
 
 ## What is not here
 

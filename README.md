@@ -10,7 +10,7 @@ it.
 
 | Path | What it is |
 |---|---|
-| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The paper: *Five walls for the Collatz conjecture: a formal statement of what a proof must cross* (draft, 22 December 2026). |
+| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The paper: *Five walls for the Collatz conjecture: a formal statement of what a proof must cross* (version 2, 23 December 2026). On Zenodo: [10.5281/zenodo.25523699](https://doi.org/10.5281/zenodo.25523699). |
 | [`walls-review/`](walls-review/) | Its source and the script that checks every numerical example in it. The folders `corpus/` and `census/` there hold the data of a separate study, not yet written up. See its [README](walls-review/README.md). |
 | [`topology-lab/`](topology-lab/) | The lab: 92 notes (54 of them stage notes), 132 Python scripts, 22 C sources of exact certificates, 56 Lean files, and 280 one-off check scripts. See its [index](topology-lab/INDEX.md) and the ledger [`OPEN_BARRIER.md`](topology-lab/OPEN_BARRIER.md). |
 | [`prior-work/`](prior-work/) | Logs of the literature searches, with what each one found. |
@@ -90,4 +90,9 @@ Attribution 4.0 ([`LICENSE-TEXT.md`](LICENSE-TEXT.md)).
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff).
+Doan, N. A. K. (2026). *Five walls for the Collatz conjecture: a formal statement of what a proof must cross*.
+Zenodo. <https://doi.org/10.5281/zenodo.25523699>
+
+That DOI resolves to the latest version. Version 2 (23 December 2026) is
+[10.5281/zenodo.25525000](https://doi.org/10.5281/zenodo.25525000); version 1 (22 December 2026) is
+[10.5281/zenodo.25523700](https://doi.org/10.5281/zenodo.25523700). See also [`CITATION.cff`](CITATION.cff).

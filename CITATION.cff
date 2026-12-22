@@ -15,5 +15,8 @@ preferred-citation:
     - family-names: Doan
       given-names: Ngoc Anh Khoa
   year: 2026
-  notes: "Draft, 22 December 2026"
-  url: "https://github.com/dnakhoa/collatz-walls"
+  institution:
+    name: Zenodo
+  doi: 10.5281/zenodo.25523699
+  url: "https://doi.org/10.5281/zenodo.25523699"
+  notes: "Version 2, 23 December 2026 (10.5281/zenodo.25525000). The DOI above resolves to the latest version."

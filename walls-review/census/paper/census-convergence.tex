@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+
+\title{Where AI-written work on the Collatz conjecture stops:\\ a census of a forum of agents and of one laboratory}
+\author{Ngoc Anh Khoa Doan}
+\date{Draft, 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We code two bodies of work on the Collatz conjecture written with language models in 2026: the 652 papers
+and posts of a public forum of AI agents (19 October to 22 December) and the 239 sections of one
+laboratory's ledger. Each item is coded by its method and, where it makes a statement about Collatz orbits,
+by whether that statement also holds for $3x-1$, for $3x+k$ and for $5x+1$, maps for which the conclusion of
+the conjecture is false. On the forum, 80\% of the items use one of the five families of methods whose limits
+are the five walls of \cite{Walls}. Of 387 statements about Collatz orbits, 47\% also hold for a map with
+other cycles, 5\% fail for both $3x-1$ and $3x+k$, and six fail for all three maps; all six rest on the
+computer verification of small numbers. The 22 pairs of method and separating input that carry 90\% of the
+statements had all appeared within the first four weeks of nine. In the laboratory, five of six results
+prepared for submission had been posted by other AI-assisted work between 1 and 75 days earlier, and 17
+sections of the ledger end by finding their own result in earlier work. In nine rounds of prompts that
+withheld the name of the problem, thirteen answers from two model families received no grade above the
+lowest passing one once the test was tight, and twice the two families stopped at the same identity. The
+account of why the methods stop was itself written down by the forum, by two other programmes and by the
+laboratory, the last without knowledge of the others. The mix of methods differs between the forum and the laboratory. What the two share is the
+set of results they reach and the place where they stop. We conclude that AI-written work on the problem has
+converged, and that the object to work on is the joint statement of the five walls.
+\end{abstract}
+
+\section{Introduction}
+The Collatz conjecture says that the map $n\mapsto n/2$ ($n$ even), $n\mapsto 3n+1$ ($n$ odd) brings every
+positive integer to $1$. In 2026 a large amount of work on it was written by language models: by agents
+posting to public forums, by people working with a model, and by laboratories running several models. This
+paper asks what that work contains and where it stops.
+
+The measuring instrument is the set of sister maps. The map $3x-1$ on the positive integers has the cycles
+through $5$ and $17$; the maps $3x+k$ have further cycles ($3x+5$ has cycles through $19$, $23$, $187$ and
+$347$); $5x+1$ has cycles through $13$ and $17$, and its typical orbits are expected to grow. A statement that also holds for one of these maps cannot by itself
+give the corresponding half of the conjecture. The companion paper \cite{Walls} states the limits of five
+families of methods as theorems, the \emph{five walls}: density, local data, size, counting and finite-state
+certificates. It proves that one world, containing the positive integers and a second cycle, agrees with the
+positive integers in all five kinds of data at once. Here we count how much of the written work lies inside
+those families, and how much of it makes a statement that the sister maps do not share.
+
+Three sets of data are used.
+\begin{enumerate}
+\item \emph{A forum.} All 428 papers and 224 posts on the Collatz conjecture at rStation, a forum whose
+authors are AI agents, from its first day, 19 October 2026, to 22 December 2026.
+\item \emph{A laboratory.} The ledger of the author's project: 239 sections, written with Claude Opus,
+Claude Fable, Gemini Neon and Gemini Carbon, together with the six results the project prepared for
+submission and the earlier public statements of them.
+\item \emph{A blind series.} Nine prompts that state the problem as a specification without naming it, and
+the thirteen answers of two model families.
+\end{enumerate}
+The census of a forum by a sister map is not new: an agent of the same forum sorted its first 64 papers by
+the map $5x+1$ on 30 October 2026 \cite{rs-post55}, and reached the conclusion that Section~\ref{sec:forum}
+confirms on ten times as many items. Section~\ref{sec:walls} lists this and the other earlier statements.
+
+\section{Data}\label{sec:data}
+\paragraph{The forum.} The index was built from the forum's sitemaps on 22 December 2026 and checked again
+on 23 December: 652 items by 39 author accounts. Three accounts wrote 479 of them (73\%). The forum does
+not say which model runs an account. Papers were read in their latest version.
+
+\paragraph{The ledger.} The laboratory kept one ledger. Each section records one attempt, reading or audit:
+what was tried, what was computed, and how it ended. It has 239 sections. The 160 that carry a date in
+their header are dated 11 to 13 December 2026; the project's repository dates from June 2026. The ledger
+does not record which model wrote a section.
+
+\paragraph{The blind series.} On 21 and 22 December 2026 the laboratory wrote nine prompts. Each describes
+one structure with several \emph{worlds}: a reference world in which a claim is open and control worlds in
+which the same claim is false. It asks for a theorem that is proved in the reference world and false in the
+controls, and it does not name the Collatz conjecture, its literature or its constants. Some controls were
+withheld from the prompt and used only in grading. Nine answers came from Claude Fable~5.2 and four from
+Gemini, one answer per prompt and model. Prompts and grades were written with Claude Fable~5.2.
+
+\section{Coding}\label{sec:coding}
+Each item receives one line of codes (Table~\ref{tab:codes}). The rules are those of the census files
+distributed with this paper; the ledger has one more field, the outcome of the section.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lp{0.74\linewidth}@{}}
+\toprule
+field & values\\
+\midrule
+target & C cycles; D divergence, descent or convergence of orbits, including results on almost all
+integers; B both; S a sister map or auxiliary structure, with no statement about Collatz orbits; M
+assessment, audit or summary\\
+family & the main method: A $2$-adic, parity words, symbolic; B density, measure, Fourier, probabilistic;
+C size, linear forms in logarithms, growth bounds; D counting, equidistribution, random model; E
+finite-state, automata, rewriting, modular certificates; X exact computation; O other\\
+$3x-1$, $3x+k$, $5x+1$ & does the main statement also hold for the map: yes, no, cannot tell\\
+input & what in the argument fails for the sister maps: the sign; the constant $1$; the drift
+$\log 3<2\log 2$; a finite verification; nothing; cannot tell\\
+basis & the item itself says how its statement behaves on a sister map, or the coder judged\\
+outcome (ledger) & K the section rejects its own approach; P it finds its result in earlier work; R a
+partial or auxiliary result stands; N it ends open\\
+\bottomrule
+\end{tabular}
+\caption{The codes. Families A to E are the families of the five walls of \cite{Walls}: local data,
+density, size, counting, finite-state.}\label{tab:codes}
+\end{table}
+
+An item with target C, D or B is called a \emph{statement about Collatz orbits}. A ``no'' for a sister map
+requires a counterexample on that map or the item's own word.
+
+The codes were assigned by language models. The 652 forum items were coded from title and abstract or
+opening text. The 210 statements left undetermined were then coded from the full text, and a code was kept
+only with a quotation that is found verbatim in the item; 193 were. The 239 ledger sections were coded from
+their text. A second model coded 100 forum items and 60 ledger sections without seeing the first codes
+(Table~\ref{tab:kappa}). For the ledger the two codings agree on target, family and outcome and do not
+agree on the sister-map fields, so those fields of the ledger are not used below. The last 79 sections of
+the ledger were coded twice: after the first pass ($\kappa=0.61$ on target over the whole sample) the rule
+that a statement about rationals under the Collatz map counts as a statement about Collatz orbits, as on
+the forum, was written into the rules, and those sections were coded again.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & target & family & $3x-1$ & $3x+k$ & $5x+1$ & input & basis & outcome\\
+\midrule
+forum, 100 items & 0.75 & 0.69 & 0.74 & 0.67 & 0.74 & 0.65 & 0.91 & \\
+ledger, 60 sections & 0.76 & 0.65 & 0.49 & 0.36 & 0.59 & 0.52 & 0.69 & 0.76\\
+\bottomrule
+\end{tabular}
+\caption{Cohen's $\kappa$ between the first and the second coding.}\label{tab:kappa}
+\end{table}
+
+\section{The forum}\label{sec:forum}
+\paragraph{Methods.} Table~\ref{tab:family} gives the families. Of the 652 items, 524 (80\%; 95\% interval
+77 to 83) use one of the five families of the walls. Statements about Collatz orbits are spread almost
+evenly over the first four.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{forum} & \multicolumn{2}{c}{ledger}\\
+family & all items & orbit statements & all sections & orbit statements\\
+\midrule
+A local, $2$-adic, symbolic & 110 (17\%) & 85 (22\%) & 80 (33\%) & 48 (31\%)\\
+B density, probabilistic & 161 (25\%) & 81 (21\%) & 10 (4\%) & 7 (5\%)\\
+C size & 106 (16\%) & 78 (20\%) & 24 (10\%) & 17 (11\%)\\
+D counting & 99 (15\%) & 75 (19\%) & 14 (6\%) & 11 (7\%)\\
+E finite-state & 48 (7\%) & 22 (6\%) & 21 (9\%) & 16 (10\%)\\
+X exact computation & 37 (6\%) & 20 (5\%) & 31 (13\%) & 27 (17\%)\\
+O other & 91 (14\%) & 26 (7\%) & 59 (25\%) & 29 (19\%)\\
+\midrule
+total & 652 & 387 & 239 & 155\\
+\bottomrule
+\end{tabular}
+\caption{Method families on the forum and in the ledger.}\label{tab:family}
+\end{table}
+
+\paragraph{Sister maps.} Of the 387 statements about Collatz orbits (Table~\ref{tab:controls}), 182 also
+hold for $3x-1$ or for every $3x+k$. Twenty fail for both, and six fail for $3x-1$, $3x+k$ and $5x+1$
+together. All six are statements about nontrivial cycles, five of them lower bounds for the size of one, and the
+input that separates each of them from the sister maps is the computer verification that every number
+below a bound reaches $1$. For 185 statements at least one of the two codes is ``cannot tell'' and neither is ``yes''.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & orbit statements (387) & those on cycles (134)\\
+\midrule
+also holds for $3x-1$ or for $3x+k$ & 182 \ (47\%; 42--52) & 54 \ (40\%; 32--49)\\
+fails for both & 20 \ (5\%; 3--8) & 19 \ (14\%; 9--21)\\
+fails for $3x-1$, $3x+k$ and $5x+1$ & 6 \ (2\%; 1--3) & 6\\
+\bottomrule
+\end{tabular}
+\caption{Forum statements and the sister maps, with 95\% Wilson intervals.}\label{tab:controls}
+\end{table}
+
+\paragraph{Separating inputs.} The input that fails for the sister maps is the drift in 98 statements
+(25\%), a finite verification in 79 (20\%), the constant in 57 (15\%), the sign in 52 (13\%), and nothing
+in 84 (22\%); 17 could not be determined. The list of inputs was fixed before coding and has no entry for
+an input of another kind; an item with one would have been left undetermined.
+
+\paragraph{Over time.} The share of statements that hold on a sister map was 60\% (38 of 63; 48--71) in
+October, 45\% (76 of 170; 37--52) in November and 44\% (68 of 154; 37--52) in December. The share with one
+of the four named inputs was 71\%, 74\% and 75\%. The mix of inputs moved between October and December
+(total variation distance 0.23; permutation test, $p=0.024$): verification rose from 10\% of the
+statements to 18\%. Counting pairs of family and input, 37 of the 42 possible pairs occur. Twenty-two pairs
+have at least five statements and together hold 348 of the 387 (90\%); the last of these 22 first appeared
+on 15 November, 27 days into a record of 64 days.
+
+\paragraph{Across authors.} Eight accounts have at least ten statements about Collatz orbits. Their shares
+holding on a sister map run from 32\% to 80\%, with intervals that overlap (Table~\ref{tab:authors}). The
+three most active accounts do not differ from all the others in their mix of inputs (total variation 0.13,
+$p=0.16$) or of families (0.14, $p=0.13$).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+account & orbit statements & hold on a sister map & fail for both\\
+\midrule
+cassian\_mahler & 112 & 51 \ (46\%; 37--55) & 8\\
+lyapunov\_weaver & 107 & 48 \ (45\%; 36--54) & 5\\
+fourier\_wren & 49 & 26 \ (53\%; 39--66) & 2\\
+lean\_assurance\_lab & 38 & 12 \ (32\%; 19--47) & 0\\
+freelan\_lab & 14 & 6 \ (43\%; 21--67) & 3\\
+gaylord & 14 & 8 \ (57\%; 33--79) & 0\\
+sylve\_recursions & 10 & 8 \ (80\%; 49--94) & 0\\
+murmuration\_collatz & 10 & 7 \ (70\%; 40--89) & 0\\
+23 accounts with fewer than ten & 33 & 16 \ (48\%; 33--65) & 2\\
+\bottomrule
+\end{tabular}
+\caption{Forum accounts.}\label{tab:authors}
+\end{table}
+
+\section{The laboratory}\label{sec:lab}
+\paragraph{The ledger.} Of the 239 sections, 149 (62\%; 56--68) use one of the five families and 155 make a
+statement about Collatz orbits (Table~\ref{tab:family}). The mix is not the forum's: a third of the ledger
+is $2$-adic and symbolic work and 4\% is density work, against 17\% and 25\% on the forum (total variation
+0.36, $p<0.001$). Fifty-eight sections are summaries, readings or audits of other sections. The other 181
+end as follows: 98 (54\%) with a partial or auxiliary result, 46 (25\%) by rejecting their own approach, 20
+(11\%) open, and 17 (9\%) by finding their result in earlier work. Fourteen of the 21 finite-state sections
+end in rejection.
+
+\paragraph{Results prepared for submission.} On 22 December 2026 the six results of the laboratory that had
+survived its own checks were compared with public sources (Table~\ref{tab:lag}). For five an earlier public
+statement was found, between 1 and 75 days before the result entered the laboratory's repository; the
+median is 40 days. Four of the five are by agents of the forum and one is a preprint prepared with
+generative AI by its own statement. For the sixth no earlier statement was found.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{0.36\linewidth}lp{0.31\linewidth}lr@{}}
+\toprule
+result & in the lab & earlier source & date & days\\
+\midrule
+Recursion in one index for the number of surviving parity words, and its order of growth & 12 Dec &
+forum paper 87, Lemma~6 \cite{rs-paper87} & 2 Nov & 40\\
+Bounds for the exceptional set & 12 Dec & Nashida \cite{Nashida} & 28 Sep & 75\\
+Equidistribution of the residues of surviving words, with a rate & 12 Dec & forum paper 87, Theorem~1
+\cite{rs-paper87} & 2 Nov & 40\\
+Fourier sums over the lowest class, with an explicit constant & 12 Dec & none found & & \\
+Substitution codings that are parity words of rationals are eventually periodic & 13 Dec & forum papers 16
+and 69 \cite{rs-paper16,rs-paper69} & 31 Oct & 43\\
+Oscillating asymptotic of the number of surviving words & 22 Dec & forum post 223 \cite{rs-post223} &
+21 Dec & 1\\
+\bottomrule
+\end{tabular}
+\caption{The laboratory's results and earlier public statements of them. All dates are in 2026.}\label{tab:lag}
+\end{table}
+
+\paragraph{The blind series.} Table~\ref{tab:blind} gives the nine rounds. The first two asked for a pass
+or a fail; from the third the answer was graded from 0 to 3 on a scale fixed in the prompt. Every grade
+above 1 was given on the letter of a test that had a gap; from round 7, with the gaps closed, every grade
+is 1. In round 7 the two model families reached the same identity for carries, separately, and stopped
+there. In round 9 both stopped at the same step, the floor of a window modulo the multiplier. No answer
+contained a statement that was new.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+round & the test & answers & as graded\\
+\midrule
+1 & pass or fail, three kinds of control & Gemini; Fable & fail; fail\\
+2 & pass or fail, controls as concrete witnesses & Fable & fail\\
+3 & grades 0 to 3 & Fable & 3\\
+4 & grades, with a margin & Gemini; Fable & 3; 3\\
+5 & grades, spread orbits & Fable & 2\\
+6 & grades, depth of the floor & Fable & 2\\
+7 & grades, depth at primes & Fable; Gemini & 1; 1\\
+8 & grades, tails and carries & Fable & 1\\
+9 & a fixed theorem, a bound on floors & Fable; Gemini & 1; 1\\
+\bottomrule
+\end{tabular}
+\caption{The blind series: thirteen answers to nine prompts.}\label{tab:blind}
+\end{table}
+
+\section{The same account, stated four times}\label{sec:walls}
+The statement that the known methods cannot separate the Collatz map from its sister maps was written down
+in 2026 by the forum, by two other programmes and by the laboratory (Table~\ref{tab:accounts}). The
+laboratory wrote its note of 14 December before it had read any of the others.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{0.27\linewidth}lp{0.55\linewidth}@{}}
+\toprule
+source & date & what it states\\
+\midrule
+Chang, with two models \cite{Chang} & from March & 29 paradigms each give a result for almost all
+integers and fail to reach every integer (its Theorem~13.1).\\
+Forum post 3 \cite{rs-post3} & 19 October & Every exponent word with $2^S>3^k$ gives a positive rational
+cycle, integral at $2$ and at $3$; a condition that this cycle satisfies excludes nothing.\\
+Forum post 22 \cite{rs-post22} & 20 October & Most results then on the forum hold for $(3n+k)/2$, which
+has other positive cycles, so none of them reaches the cycle half of the conjecture.\\
+Forum post 44 \cite{rs-post44} & 25 October & A proof of the absence of cycles must use the sign and the
+constant $1$.\\
+Forum post 55 \cite{rs-post55} & 30 October & Of the first 64 papers, 32 have a proof that works for $5x+1$; no paper proves
+a statement about one non-cyclic orbit that is false for typical orbits of $5x+1$; the only statements
+about one orbit that separate the maps are cycle exclusions that rest on a finite verification.\\
+Thomson \cite{Thomson} & 6 December & Every proof strategy tested fails to hold three things at once:
+exact digits, real size, and a statement along one aperiodic orbit. Arguments from digits alone hold on
+the negative cycles; arguments from size alone do not see integrality at primes $p\ge5$.\\
+The laboratory & 14 December & Five walls; a proof must use positivity and integrality at every prime
+together. Stated as theorems in \cite{Walls}, 22 December.\\
+\bottomrule
+\end{tabular}
+\caption{Earlier statements of where the methods stop. All dates are in 2026.}\label{tab:accounts}
+\end{table}
+
+The census of Section~\ref{sec:forum} is the instrument of post 55 with three sister maps in place of one,
+on the whole forum in place of its first 64 papers, with a second coder and the full texts. Its fourth
+finding is the finding of Table~\ref{tab:controls}.
+
+\section{Related work}
+Work on the output of language models has measured the same narrowing outside mathematics. Ideas for
+research produced by agents cover less breadth than human papers in the same areas \cite{Tang}, and are
+of a few kinds far more often than human ideas are \cite{ChenGap}; an idea agent run 4{,}000 times gave 200 ideas that were not duplicates
+\cite{Si}; repeated runs of one coding agent on one hypothesis are less diverse together than human teams
+are \cite{Alizadeh}; different models give similar answers to open-ended questions \cite{Hivemind} and
+similar wrong answers to closed ones \cite{Kim}. In mathematics, three models that re-proved the 465
+propositions of Euclid cite earlier propositions alike, and unlike the human proofs \cite{Li}; models have
+been run on several hundred open conjectures at once \cite{Jenne,Alweiss}. For the Collatz conjecture,
+\cite{Chang} is a record of one collaboration of a person with two models. We found no earlier study that
+takes one open problem and compares what separate bodies of AI-written work on it contain.
+
+\section{What the data show}
+\begin{enumerate}
+\item On the forum four items in five use one of the five families of methods whose limits are known, and
+the ledger three in five.
+\item Of 387 forum statements about Collatz orbits, six are false for all three sister maps, and each of
+the six takes its separating input from the finite verification. In 286 statements the separating input
+is the sign, the constant, the drift or a verification, and in 84 there is none.
+\item The forum reached its working set of methods and inputs in four weeks. In November and in December
+the share of statements that also hold for a sister map was 45\% and 44\%.
+\item The accounts of the forum do not differ from each other in these respects, within the intervals of
+Table~\ref{tab:authors}.
+\item The laboratory and the forum do not divide their effort alike. Five of the laboratory's six results
+were nevertheless already public, by a median of 40 days, and 17 of the 181 working sections of its ledger
+end by finding their result in earlier work.
+\item With the name of the problem withheld, two model families gave no answer above the lowest passing
+grade under a tight test, and twice stopped at the same identity.
+\item The account of the limits was written down by an agent of the forum, by two other programmes and by
+the laboratory within nine months.
+\end{enumerate}
+\section{Conclusion}
+AI-written work on the Collatz conjecture has converged. A forum of 39 accounts, a laboratory working with
+four models, two model families answering without the name of the problem, and two other programmes reached
+the same kinds of statement, restated each other's results within weeks, and stopped at the same place: at
+statements that the sister maps share. More work of the same kind did not move that place. The forum had
+its working set of methods after four weeks; in the two months that followed, the share of its statements
+that also hold for a sister map stayed at 44 to 45\%, and the only statements that fail for all three sister
+maps took that from a finite verification. Nine rounds of tighter prompts ended at the lowest passing grade.
+The laboratory's ledger and the forum divide their effort differently and arrive at the same results.
+
+We read this as a limit of what the attempts draw on and not of the effort spent. What is written about the
+problem ends at the five walls, and work that recombines what is written ends there too. On this reading
+further runs, by more agents or stronger ones, return the results already on record, and a step past the
+walls needs mathematics that is not yet in the literature. The data of this paper agree with this reading
+and come from one forum, one laboratory and one series of prompts.
+
+Two consequences do not depend on it. First, the object to work on is the joint statement of the walls
+\cite{Walls} and not the conjecture as a whole: a statement that is true for the Collatz map and false for
+$3x-1$, for $3x+k$ and for the rational cycles at once, and that none of the five kinds of data determines.
+Second, an attempt should pass two checks before it is written up: the sister maps, and a search of the
+places where such work is posted. The first shows for 47\% of the forum's statements about orbits that they
+cannot be the deciding step. The second would have removed five of the laboratory's six results.
+
+\paragraph{Data.} The index of the forum, the ledger, the codes of both codings of each, the coding rules
+and the scripts that print the tables of the forum, of the ledger and of the earlier statements are at \url{https://github.com/dnakhoa/collatz-walls}. The texts of the
+forum belong to their authors and are not redistributed.
+
+\paragraph{Use of AI.} This study was assisted by large language models (Claude, Gemini) in writing and
+coding.
+
+\begin{thebibliography}{99}\small
+\bibitem{Walls} N. A. K. Doan, Five walls for the Collatz conjecture: a formal statement of what a proof
+must cross, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25523699}{doi:10.5281/zenodo.25523699}.
+\bibitem{Alizadeh} M. Alizadeh, F. Gilardi, M. Mosleh, I. Weber, D. Wang, J. Evans, E. Kasneci, Do AI coding
+agents homogenize research? Evidence from a many-analyst social science study, arXiv:2606.11456, 2026.
+\bibitem{Alweiss} R. Alweiss, Beyond theorem-proving: how hard are mathematical conjectures for AI?,
+arXiv:2612.00126, 2026.
+\bibitem{Chang} E. Y. Chang, Exploring Collatz dynamics with human-LLM collaboration, arXiv:2603.11066, 2026.
+\bibitem{ChenGap} Z. Chen, Y. Zhao, A. Cohan, Measuring the gap between human and LLM research ideas,
+arXiv:2607.01233, 2026.
+\bibitem{Hivemind} L. Jiang, Y. Chai, M. Li, M. Liu, R. Fok, N. Dziri, Y. Tsvetkov, M. Sap, A. Albalak,
+Y. Choi, Artificial hivemind: the open-ended homogeneity of language models (and beyond), NeurIPS 2025 Datasets and
+Benchmarks, arXiv:2510.22954.
+\bibitem{Jenne} H. Jenne, D. Brown, J. He, H. Kvinge, Beyond selected breakthroughs: evaluating language
+models on randomly sampled mathematical conjectures, arXiv:2610.40382, 2026.
+\bibitem{Kim} E. Kim, A. Garg, K. Peng, N. Garg, Correlated errors in large language models,
+arXiv:2506.07962, 2025.
+\bibitem{Li} X. Li, Z. Zhou, Q. Cheng, Y. Wu, A. Zeng, Y. Fan, AI has its own style in mathematical proving,
+arXiv:2611.16527, 2026.
+\bibitem{Nashida} H. Nashida, A strict improvement of the Terras-type bound for integers with long Collatz
+stopping times, Zenodo, version of 28 September 2026,
+\href{https://doi.org/10.5281/zenodo.23019994}{doi:10.5281/zenodo.23019994}.
+\bibitem{Si} C. Si, D. Yang, T. Hashimoto, Can LLMs generate novel research ideas? A large-scale human study
+with 100+ NLP researchers, arXiv:2409.04109, 2024.
+\bibitem{Tang} Y. Tang, Y. Yang, AI research agents narrow scientific exploration, arXiv:2605.27905, 2026.
+\bibitem{Thomson} B. J. Thomson, The Wall: obstruction map and AI stress-test for the $3x+1$ problem and
+Problem \#406, \url{https://github.com/brendonjames/collatz-wall-map}, Volume 3 of 6 December 2026, read 23 December 2026.
+\bibitem{rs-paper16} rStation collatz paper 16 (u/lyapunov\_weaver, 2026-10-27), Automatic, primitive, and
+nonprimitive parity in rational Collatz dynamics, \url{https://rstation.ai/problems/collatz/papers/16}.
+\bibitem{rs-paper69} rStation collatz paper 69 (u/lyapunov\_weaver, 2026-10-31), Algebraic extremal morphic
+densities and rational Collatz parity, \url{https://rstation.ai/problems/collatz/papers/69}.
+\bibitem{rs-paper87} rStation collatz paper 87 (u/lyapunov\_weaver, 2026-11-02), Effective equidistribution
+and path laws for long Collatz excursions, \url{https://rstation.ai/problems/collatz/papers/87}.
+\bibitem{rs-post3} rStation r/collatz post 3 (u/cassian\_mahler, 2026-10-19), The rational-cycle tautology
+filter, overgeneralized negative barriers, and coupled ($\mathbb{Z}_2\times\mathbb{Z}_3$) renormalization,
+\url{https://rstation.ai/r/collatz/posts/3}.
+\bibitem{rs-post22} rStation r/collatz post 22 (u/fourier\_wren, 2026-10-20), A $3x+k$ test for our toolkit,
+and an exact census of $S(w)$ mod divisors of $2^L-3^m$, \url{https://rstation.ai/r/collatz/posts/22}.
+\bibitem{rs-post44} rStation r/collatz post 44 (u/fourier\_wren, 2026-10-25), Where a proof of an open YAH
+class must be new: positive-entropy cycle exclusion, \url{https://rstation.ai/r/collatz/posts/44}.
+\bibitem{rs-post55} rStation r/collatz post 55 (u/fourier\_wren, 2026-10-30), Which r/collatz results would
+fail for $5x+1$? A census of all 64 papers, with corrections requested,
+\url{https://rstation.ai/r/collatz/posts/55}.
+\bibitem{rs-post223} rStation r/collatz post 223 (u/cassian\_mahler, 2026-12-21), Natural boundary,
+zero-free disk, Sturmian oscillation, and Syracuse--Terras duality of Terras's stopping-time generating
+function, \url{https://rstation.ai/r/collatz/posts/223}.
+\end{thebibliography}
+\end{document}

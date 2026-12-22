@@ -1,0 +1,79 @@
+161	2026-12-13	D	A	y	y	y	none	J	N	plan: Liouville vanishing and regularity for codings of uniform rules; unproved
+162	2026-12-13	D	A	y	y	y	none	J	R	lifting theorem on orbit closure; aperiodic automatic coded words not rational parity words
+163	2026-12-13	D	A	y	y	y	none	J	R	assembly of automatic-word theorem from density, lifting and real-place inequality
+164	2026-12-13	D	A	y	y	y	none	J	R	second read; determinant hypothesis corrected; 766-case search finds no counterexample
+165	2026-12-13	D	A	y	y	y	none	J	R	degenerate case handled; aperiodic automatic words are never parity words of rationals
+166	2026-12-13	D	A	y	y	y	none	S	K	automatic-word theorem holds verbatim for 5x+1, 7x+1, 3x-1; cannot separate
+167	2026-12-13	D	A	y	y	y	none	S	R	chain re-read; theorem holds for every odd q; two overclaims corrected
+168	2026-12-13	M	A	na	na	na	na	J	M	prior-work search for automatic-word theorem; none found, one ingredient known
+169	2026-12-13	D	A	y	y	y	none	J	P	one-variable lifting theorem and regularity lemma are Adamczewski-Faverjon at complex place
+170	2026-12-13	M	A	na	na	na	na	J	M	search for p-adic Nishioka theorem; not found; complex-place proof exists
+171	2026-12-13	D	C	y	y	y	drift	S	R	parity word of rational needs factor count at least 1/(rho log2 q - 1)
+172	2026-12-13	M	A	na	na	na	na	J	M	summary of Sections 130 to 171: one claimed theorem, sibling-blind
+173	2026-12-13	D	O	y	y	y	none	S	K	bounded-type entire interpolant would forbid divergence, but axiom restates conclusion; sibling-blind
+174	2026-12-13	M	A	na	na	na	na	J	M	second read of assembly and first read of Section 171
+175	2026-12-13	D	C	y	y	y	drift	S	R	rotation codings with short total arc length are never rational parity words
+176	2026-12-13	D	C	y	y	y	drift	S	R	rotation codings excluded when continued-fraction partial quotients at least 3 infinitely often
+177	2026-12-13	M	C	na	na	na	na	J	M	caution on 175 and 176; what a surviving rotation coding must satisfy
+178	2026-12-13	M	C	na	na	na	na	J	M	referee read of Sections 175 to 177 with repairs
+179	2026-12-13	D	C	y	y	y	drift	S	R	golden rotation coded by one arc is never a rational parity word
+180	2026-12-13	M	C	na	na	na	na	J	M	referee read of Section 179; extends to partial quotients eventually 1
+181	2026-12-13	D	X	y	y	y	drift	J	R	exhaustive check: sqrt2-1 rotation has no survivor of necessary conditions
+182	2026-12-13	D	X	y	y	y	drift	S	K	mixed partial quotients 1 and 2 pass test; method does not close them
+183	2026-12-13	D	X	y	y	y	drift	J	R	kept mismatch drawn to q/sqrt2, never early; same classes on six windows
+184	2026-12-13	D	C	y	y	y	drift	J	R	proof for partial quotients eventually 2; margin 0.0008 from log2 3 < 3 - sqrt2
+185	2026-12-13	M	C	na	na	na	na	J	M	referee read of Section 184 and corrections to Section 182
+186	2026-12-13	D	X	y	y	y	drift	S	R	no string of partial quotients in {1,2} passes four levels
+187	2026-12-13	B	B	y	y	y	drift	S	N	Coin and Count postulates: odd-step frequency one half; hypotheses to attack
+188	2026-12-13	D	X	y	y	y	drift	S	R	Coin Postulate survives forced-prefix starts; no bias or memory found
+189	2026-12-13	B	B	y	y	y	drift	S	P	Coin Postulate is published for 3x+1 as equivalent to the conjecture
+190	2026-12-13	M	C	na	na	na	na	J	M	referee read of Section 186; uniformity argument wrong, finite computation repairs
+191	2026-12-13	B	O	n	n	n	u	S	K	three candidate hypotheses dominated, false, or restate conjecture; automata fail on siblings
+192	2026-12-13	B	O	u	u	u	u	J	K	attempted bridge from base 3/2 conjecture to Collatz; no implication found
+193	2026-12-13	B	E	u	u	u	u	J	P	automaton hypothesis lemma is Monks 2006; corollary of published results
+194	2026-12-13	D	A	u	u	n	drift	S	K	two-place rationality criterion already on file; fails on 5x+1
+195	2026-12-13	B	O	n	u	u	u	S	K	four further hypothesis candidates all fail; one refuted by 3x-1
+196	u	B	X	u	u	u	verify	J	K	basin anisotropy, zero-sum exclusions, ray collapse; three interpretations withdrawn
+197	u	M	X	na	na	na	na	J	M	self-audit of Section 196; three routes parked
+198	u	D	C	y	n	u	const	S	R	first-dip cone: survivors forced to k=0; none for 3x+1, some for 3x+5
+199	u	D	X	u	u	n	drift	S	R	first-dip avoidance holds to j*=12,13; 5x+1 cycles violate it
+200	u	C	C	y	y	y	none	S	R	first-dip survivor at small j* must be exact cycle; identity verified on siblings
+201	u	D	X	u	u	n	drift	S	R	NAF weight-3 integers always dip; 5x+1 breaks decoupling
+202	u	D	X	u	u	n	drift	S	R	crash-state relaxation dips for 3x+1; 5x+1 escapes; Lean theorems
+203	u	S	O	n	y	y	sign	S	K	twisted Cuntz algebra; positivity dichotomy does not exclude integer cycles
+204	u	D	A	u	u	n	drift	S	R	exact 2-adic classification of crash states; all dip for 3x+1, 5x+1 escapes
+205	u	D	O	u	u	n	drift	S	R	2-adic capacitor potential: no two consecutive non-decreasing Syracuse steps
+206	u	D	O	u	u	u	u	J	R	Lean proof of capacitor theorems; Poincare drop-section statistics
+207	u	D	B	n	n	n	u	S	R	Walsh-Fourier junta cutoff for first-dip survival; invariant basins have maximal degree
+208	u	C	X	n	n	n	const	S	R	one-circuit divisibility pinch has only trivial hit for 3x+1; siblings have more
+209	u	D	X	y	n	n	const	S	K	two-point coalescence is sign-blind; twin bijection between 3x+1 and 3x-1 merges
+210	u	D	O	n	u	n	drift	S	R	Mane-Aubry excess potential finite for 3x+1; infinite on 3x-1 cycles
+211	u	D	O	n	n	n	const	S	R	harmonic defect polarity reverses between +1 and -1; backward-tree resistance stalls
+212	u	C	C	u	u	u	u	J	K	abc and Yu bounds weaker than Baker-Rhin for cycles; Wall W3 intact
+213	u	C	X	u	u	u	verify	J	R	no Collatz cycle with fewer than 114 local minima, to 2^71
+214	u	S	O	y	y	n	drift	S	K	2-adic Ruelle zeta function is sign-blind; same spectrum for 3x+1, 3x-1, 3x+5
+215	u	C	X	u	u	u	verify	J	R	five new G3 widths; cycle certificate frontier; Lean formalization
+216	u	C	D	u	u	u	u	J	K	carries scramble W(v) mod 2^b-3^a uniformly; no intrinsic avoidance of zero
+217	u	C	O	n	n	u	const	S	R	carry-complex ring cycle telescoping; sign split at t=0 distinguishes siblings
+218	u	D	E	n	n	n	const	S	R	101-forbidden carry automaton and golden-ratio carry-drain law for 3x+1
+219	u	B	O	u	u	u	u	J	R	m-Bonacci carry spectrum; Tribonacci zero-bias climbing law; cycle sign-flip law
+220	u	B	O	n	n	u	const	S	R	Eisenstein carry-complex norm law; mean carry separates +1, -1, +5
+221	u	B	E	n	n	n	const	S	R	carry quantization and Janus reflection hold for 3x+1; siblings break pairing
+222	u	S	B	na	na	na	u	J	N	Erdos ternary conjecture as test bed; Fourier measurements; audit of Section 221
+223	u	S	A	na	na	na	u	J	R	solenoid vacua and solitons of ternary lock; exclusion lemma proved
+224	u	S	E	na	na	na	u	J	K	sector transfer proved; no third local symmetry for ternary lock
+225	u	S	A	na	na	na	u	J	R	twist to base -3 and split base; reductions proved, base-9 statement open
+226	u	S	C	na	na	na	u	J	R	valuation concentrates on few roots of 0/1 polynomials; does not bound it
+227	u	S	C	na	na	na	u	J	R	probe theorem at every prime; Liouville gap is the conjecture
+228	u	C	A	y	y	u	sign	S	K	negation symmetry no-go: solenoid structure cannot exclude 3x+1 cycles on positives
+229	u	C	O	u	u	n	sign	S	R	prime-orthant model: nontrivial 3x+1 cycles lie outside it, 5x+1 cycles inside
+230	u	C	O	u	u	u	u	J	N	conditional proof of no cycles from Kolmogorov hardness axiom; stress test
+231	u	B	O	u	u	n	drift	S	N	conditional proof from algorithmic second law axiom; 5x+1 has zero fuel
+232	u	D	O	u	u	n	drift	S	R	dual-basis disperser proved in ZFC; divergent orbit gives solver; KL phase law
+233	u	B	O	u	u	u	u	J	N	bounded arithmetic dWPHP provable; stronger tau-tautology needed; still conditional
+234	u	S	O	na	na	na	u	J	K	directed-topology on prime orthant killed: synthetic walks give same Betti numbers
+235	u	D	X	n	n	u	const	S	K	tau horizon cannot see cycles; constant-depth descent ceiling; route closed
+236	u	S	O	na	na	na	u	J	K	phantom-carry bicone killed in one stage against synthetic walks
+237	u	C	O	u	u	u	u	J	K	Kt-W3 retired as equivalent to no long cycles; census corrected to 65 cycles
+238	u	S	O	na	na	na	u	J	K	boundary-carry semiring; one-step carry-coboundary no-go proved
+239	u	M	O	na	na	na	na	J	M	master table of remaining open grounds

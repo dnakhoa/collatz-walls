@@ -1,0 +1,79 @@
+161	2026-12-13	S	A	y	u	y	none	J	N	Plan: lifting vanishing and regularity for any coding of primitive uniform rule
+162	2026-12-13	S	A	y	u	y	none	J	R	Lifting theorem on orbit closure for codings of primitive uniform substitutions
+163	2026-12-13	S	A	y	u	y	none	J	R	Assembly: aperiodic coded automatic word is never the parity word of a rational
+164	2026-12-13	S	A	y	u	y	none	J	R	Hypothesis corrected to nonvanishing determinant; 766-case search finds no counterexample
+165	2026-12-13	S	A	y	u	y	none	J	R	Determinant condition removed: aperiodic automatic words are never rational parity words
+166	2026-12-13	S	A	y	u	y	none	S	K	Automatic-word theorem holds verbatim for 5x+1, 7x+1, 3x-1; cannot separate
+167	2026-12-13	S	A	y	u	y	none	S	R	Chain re-read; holds for every odd q; sibling search agrees
+168	2026-12-13	M	O	na	na	na	na	na	M	Prior-work search for automatic-word theorem; regularity lemma is known
+169	2026-12-13	M	O	na	na	na	na	na	M	Adamczewski-Faverjon read: lifting theorem and regularity lemma are theirs at complex place
+170	2026-12-13	M	O	na	na	na	na	na	M	No p-adic Nishioka theorem found; 2022 direct proof is what is transposed
+171	2026-12-13	S	C	y	u	y	none	S	R	Density-complexity trade-off refines Dubickas; strictly stronger for 3 than 5
+172	2026-12-13	M	O	na	na	na	na	na	M	Standing summary of Sections 130 to 171
+173	2026-12-13	D	O	u	u	n	none	S	K	Bounded-type entire interpolant of the map is as hard as its conclusion
+174	2026-12-13	M	O	na	na	na	na	na	M	Second read of assembly and first read of Section 171
+175	2026-12-13	S	C	y	u	y	none	S	R	Rotation coded by short arcs is never the parity word of a rational
+176	2026-12-13	S	C	y	u	y	none	S	R	Long-arc rotation excluded when partial quotients are large infinitely often
+177	2026-12-13	M	O	na	na	na	na	na	M	Caution on almost every angle; what a surviving rotation coding must satisfy
+178	2026-12-13	M	O	na	na	na	na	na	M	Sections 175 to 177 read; repairs and one case closed
+179	2026-12-13	S	C	y	u	u	drift	S	R	Golden rotation coded by one arc is never a rational's parity word
+180	2026-12-13	M	O	na	na	na	na	na	M	Section 179 read; extends to partial quotients eventually 1
+181	2026-12-13	S	X	u	u	u	drift	J	R	Rotation by sqrt2-1: exhaustive check finds no survivor of necessary conditions
+182	2026-12-13	S	X	u	u	u	drift	J	K	Mixed 1-2 partial quotients pass five levels; method does not close them
+183	2026-12-13	S	X	u	u	u	drift	J	R	Silver rotation: kept mismatch drawn to q over sqrt2; no survivor on six windows
+184	2026-12-13	S	C	u	u	u	drift	J	R	Partial quotients eventually 2 excluded by third-level bound with thin margin
+185	2026-12-13	M	O	na	na	na	na	na	M	Section 184 read: holds; four-level version widens margin
+186	2026-12-13	S	X	u	u	u	drift	J	R	No string of partial quotients 1 and 2 passes four levels; computation only
+187	2026-12-13	B	B	u	y	y	none	S	P	Coin Postulate: odd-step frequency one half; tested on sibling maps
+188	2026-12-13	D	B	u	u	y	none	S	R	Starts forced to shadow a rational cycle show no bias afterwards
+189	2026-12-13	M	O	na	na	na	na	na	M	Coin Postulate is published for 3x+1 and equivalent to the conjecture
+190	2026-12-13	M	O	na	na	na	na	na	M	Section 186 read: last one-arc case holds by different finite computation
+191	2026-12-13	B	O	n	u	n	u	S	P	Three further hypotheses dominated by published equivalent or unsupported on siblings
+192	2026-12-13	B	A	u	u	u	u	J	K	No bridge from base-3/2 conjecture to Collatz found
+193	2026-12-13	M	O	na	na	na	na	na	M	Automaton hypothesis lemma is Monks 2006; Büchi paper treats different object
+194	2026-12-13	B	A	u	u	n	u	S	K	Two-place rationality criterion already on file; fails on 5x+1
+195	2026-12-13	B	O	n	u	u	u	S	K	Four further candidate hypotheses special to multiplier 3 all die
+196	u	B	X	n	u	u	sign	S	K	Basin anisotropy and zero-sum probes; three claims withdrawn on audit
+197	u	M	O	na	na	na	na	na	M	Self-audit of Section 196; three routes parked
+198	u	D	X	n	n	u	const	S	R	First-dip cone forces k=0 for 3x+1; 3x+5 has survivors
+199	u	B	X	n	u	n	drift	S	R	First-dip axiom survives to j=13; sibling tests break on 5x+1 and 3x-1
+200	u	C	X	u	n	n	const	S	R	Exact first-dip surplus identity forces any survivor to be a cycle
+201	u	D	A	u	u	n	drift	S	R	Weight-3 NAF integers always dip under 3x+1; 5x+1 escapes
+202	u	D	A	u	u	n	drift	S	R	Crash states relax under 3x+1; weight-4 cascade and Lean theorems
+203	u	C	O	n	n	n	sign	S	K	Semigroup positivity dichotomy does not exclude sibling expanding cycles
+204	u	D	A	u	u	n	drift	S	R	2-adic valuation classification of crash states; Lean-checked caps
+205	u	D	O	n	n	n	const	S	R	Dual-base carry conservation and 2-adic potential; base-3 injection separates siblings
+206	u	D	O	u	u	u	drift	J	R	Lean-proved capacitor contraction and Poincaré drop section; super-jump idea killed
+207	u	D	B	n	n	n	u	S	R	Boolean Fourier: first-dip survival is a light-cone junta; basins noisy
+208	u	C	A	u	n	n	const	S	R	Carryless contrast and exact one-circuit divisibility pinch to L=5000
+209	u	D	X	y	n	n	const	S	K	High-altitude two-point coalescence is sign-blind by J-twin theorem; closed
+210	u	B	E	u	n	n	drift	S	R	Two-tag systems and excess potential; Cramér-Lundberg root theta equals 1
+211	u	B	O	n	n	n	sign	S	K	Electrical network and Martin boundary: harmonic defect reverses with sign; no exclusion
+212	u	C	C	y	y	y	none	J	K	Yu 2-adic and abc quality audit: weaker than Baker-Rhin bounds
+213	u	C	X	n	n	n	verify	J	R	No nontrivial cycle with up to 113 local minima, verified to 2^71
+214	u	B	A	y	y	n	none	S	K	Ruelle zeta on 2-adic cylinders is sign-blind; cannot separate siblings
+215	u	C	X	n	n	n	verify	J	R	Cached G_3 widths extend frontier map; Lean three-block carry collapse
+216	u	C	D	u	u	u	none	J	K	Carries scramble W mod D uniformly; no intrinsic avoidance of zero
+217	u	C	A	n	n	u	const	S	R	Carry-complex ring cycle identity; roots and constants split the siblings
+218	u	D	A	n	n	n	const	S	R	Golden-ratio carry drain and 101-forbidden carry automaton for 3x+1
+219	u	C	A	u	y	u	none	S	R	m-Bonacci carry spectrum with exact cycle sign-flip law, Lean-checked
+220	u	C	A	n	n	u	sign	S	R	Eisenstein carry ring: resultant norm law; carry means separate +1, -1, +5
+221	u	C	A	n	n	n	const	S	R	Cooper-pair carry quantization and Janus reflection cycle identity
+222	u	S	A	na	na	na	na	J	N	Ternary Erdős conjecture as test bed; audit of Section 221
+223	u	S	A	na	na	na	na	J	R	Vacua and solitons of ternary lock on solenoid; exclusion lemma proved
+224	u	S	A	na	na	na	na	J	R	Sector transfer proved; no third local symmetry for ternary lock
+225	u	S	A	na	na	na	na	J	R	Twist to base minus 3 and split base 3j; reductions proved
+226	u	S	A	na	na	na	na	J	R	2-adic root clustering near 3 locates valuation but does not bound it
+227	u	S	A	na	na	na	na	J	R	Probe theorem at every prime; Liouville gap equals the conjecture
+228	u	C	A	y	y	u	sign	S	K	Solenoid negation conjugates 3x+1 to 3x-1; mechanism ports only to Erdős
+229	u	C	O	u	y	n	const	S	R	Prime-orthant model puts nontrivial cycles outside orthant; anti-linearity theorem
+230	u	C	O	u	u	u	u	J	N	Time-bounded Kolmogorov hardness axiom would close cycles conditionally
+231	u	B	O	u	u	n	drift	S	N	Algorithmic second law axiom gives conditional proof; 5x+1 has zero fuel
+232	u	B	O	u	u	n	drift	S	R	Dual-basis disperser proved injective and stretching; Collatz stays conditional
+233	u	C	O	u	u	u	u	J	R	PV1 proves dWPHP for the disperser; Collatz needs stronger tau tautologies
+234	u	C	O	u	u	u	u	J	K	Directed orthant dihomotopy killed: synthetic surrogates reproduce Betti numbers
+235	u	B	O	u	y	u	none	S	K	Tau horizon cannot see cycles; constant-depth ceiling collapses; both clauses killed
+236	u	S	O	u	u	n	u	S	K	Phantom-carry bicone killed on synthetic walks; ring map not homomorphic
+237	u	C	C	u	n	u	const	S	K	Kt-W3 axiom retired; cycle census corrected to 65 with two 3x+29 cycles
+238	u	C	O	u	n	u	const	S	K	Boundary-carry semiring: one-step coboundaries collapse onto synthetic walks
+239	u	M	O	na	na	na	na	na	M	Master table of seven remaining open grounds

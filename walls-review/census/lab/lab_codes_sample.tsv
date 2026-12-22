@@ -1,0 +1,60 @@
+1	u	M	A	na	na	na	na	J	M	Ledger table of lab modules, dead ends and verified laws
+6	u	D	A	y	y	y	none	J	K	2-adic survivor set is a perfect Cantor set; pruning cannot exclude divergence
+8	u	C	C	n	u	u	sign	S	R	No positive L-circuit for L up to 102/104 above 2^68/2^71
+9	u	B	A	n	u	u	sign	S	R	Cycle spread bound 1.409 for 3x+1 cycles, violated by 3x-1 cycle {5,7}
+11	u	B	X	u	u	u	verify	J	R	No nontrivial {1,2}-cycles for a up to 17; 3-adic IFS measurements
+12	u	D	C	u	u	u	verify	J	R	Divergent orbit above 2^71 must stay supercritical for 1.1e11 steps
+18	u	D	X	u	u	u	u	J	R	No integer of binary weight at most 9 can minimize a divergent orbit
+20	u	D	B	y	y	u	u	J	R	Krasikov-Lagarias exponents certified to level 19, gamma_19 = 0.909
+25	u	D	B	y	y	u	u	J	P	Exact KL certificates to level 20; level-20 certificate already in earlier preprint
+26	u	D	D	y	y	u	none	J	R	Averaged bounds on count of integers with long stopping times
+27	u	B	E	y	u	u	none	S	K	No matrix interpretation orients Collatz rewriting system; second-block ideas fail
+31	u	B	O	u	u	u	u	J	P	Literature covers multi-block cycle ladder and density reduction; routes retried
+43	2026-12-12	D	X	y	y	n	drift	S	N	Axiom X'' holds on all 3x+q both signs, fails 5x+q; implies no divergence
+46	2026-12-12	C	D	u	y	u	none	S	N	Count axiom Cy: no 3x+q cycle where expected count below 0.2
+55	2026-12-12	S	D	na	na	na	u	J	R	Cycle counts of 3x+d by length match model times path self-avoidance share
+65	2026-12-12	B	E	y	u	u	none	S	K	No path order with filtering orients a pair, as for 3n-1
+71	2026-12-12	B	E	y	u	u	none	S	K	No small arctic interpretation orients a pair, as for 3n-1
+75	2026-12-12	S	E	na	na	na	u	J	R	Arctic method certifies seven of eleven one-rule-removed rewriting systems
+76	2026-12-12	B	E	u	u	u	u	J	K	Arctic certificates need entries at least 10, so earlier searches were forced
+77	2026-12-13	S	O	na	na	na	u	J	N	Carry-depth ladder T_d from polynomial map to Collatz; boundedness open
+79	2026-12-13	B	E	y	u	u	none	S	P	Automaton no-go for invariant sets confirmed; already in a public GitHub issue
+88	2026-12-13	S	O	na	na	na	u	J	R	T_d sends odd n to 0 only at odd depth, n=(2^(d+1)-1)/3
+92	2026-12-13	D	D	y	y	u	none	J	R	Small-cofactor run counts match equidistribution model exactly; no separation from random
+108	2026-12-13	D	A	y	y	y	none	J	R	Parity words with run lengths affine in 2^k give irrational values
+109	2026-12-13	M	A	na	na	na	na	J	M	Bundschuh-Nishioka 2004 does not contain the needed transcendence step
+118	2026-12-13	D	X	u	u	u	verify	J	R	Three substitution words are not integers below 2^3995 nor small fractions
+120	2026-12-13	D	A	y	u	y	none	S	R	Primitive substitution fixed points with irrational eigenvalue are not rational parity words
+126	2026-12-13	D	A	y	y	y	none	J	R	Same-first-letter substitution case: transport determinant nonzero for incomparable blocks
+127	2026-12-13	D	A	y	y	y	none	J	R	Primitive binary substitution fixed point is a rational's parity word iff periodic
+130	2026-12-13	D	A	u	u	u	u	J	P	Equal-length substitution case already known via Molchanov 1983 and another repository
+131	2026-12-13	D	A	y	u	y	none	S	P	Lopez-Stoll proof flawed; subcritical case already follows from Monks-Yazinski
+132	2026-12-13	D	A	u	u	u	u	J	K	Parity-flipping map Omega reformulates divergence of rationals; gives no leverage
+133	2026-12-13	D	A	y	u	y	none	S	R	Real sum differs from the rational for supercritical aperiodic words; gap real
+137	2026-12-13	M	A	na	na	na	na	J	M	Adamczewski-Faverjon lifting theorem read: stated at complex place only
+141	2026-12-13	D	A	u	u	u	u	J	N	Sketch of 2-adic linear-relation lifting; non-vanishing step is the named gap
+142	2026-12-13	M	A	na	na	na	na	J	M	Corvaja-Zannier vanishing theorem read: holds at arbitrary place, applies 2-adically
+143	2026-12-13	S	A	na	na	na	u	J	R	Lifting theorem proof transfers to 2-adic place with six modifications, one read
+148	2026-12-13	M	A	na	na	na	na	J	M	Summary table of Periodicity Conjecture results, Sections 131 to 147
+161	2026-12-13	D	A	u	u	u	u	J	N	Plan for codings of primitive uniform rules via Liouville vanishing; not a result
+163	2026-12-13	D	A	y	y	y	none	J	R	Coded uniform substitution words are not aperiodic parity words of rationals
+166	2026-12-13	D	A	y	u	y	none	S	K	Automatic-word theorem holds verbatim for 5x+1, 7x+1, 3x-1; cannot separate
+167	2026-12-13	D	A	y	u	y	none	S	R	Second read: chain correct; theorem holds for every odd q and r=+-1
+171	2026-12-13	D	A	u	u	y	drift	S	R	Aperiodic rational parity word needs complexity at least n/(rho log2 q - 1)
+175	2026-12-13	D	A	u	u	y	drift	S	R	Rotation codings with short interval total are never rational parity words
+182	2026-12-13	D	A	u	u	u	u	J	K	Mixed partial-quotient angles not excluded by five-level chain; alley stops paying
+183	2026-12-13	D	A	u	u	u	u	J	R	Silver rotation one-arc coding has no survivor; mechanism computed, proof unwritten
+188	2026-12-13	S	B	na	na	na	u	J	R	5x+1, 7x+1, 9x+1 orbits forced near cycles show no parity bias afterwards
+191	2026-12-13	B	O	u	u	u	u	J	K	Three candidate hypotheses fail: dominated, false, or conjecture restated
+193	2026-12-13	B	E	u	u	u	u	J	P	Automaton hypothesis lemma follows from Monks 2006 and Cobham
+194	2026-12-13	D	A	u	u	n	u	S	K	Two-place rationality hypothesis already on file and refuted by 5x+1
+202	u	D	X	u	u	n	verify	S	R	Crash-state and NAF seeds all dip under 3x+1, escape under 5x+1
+205	u	D	O	u	u	n	drift	S	R	2-adic capacitor potential contracts every climbing step; no two non-decreasing steps
+212	u	C	C	u	u	u	u	J	K	abc-type bounds weaker than Baker/Rhin; cycle wall W3 remains intact
+215	u	C	X	u	u	u	verify	J	R	New G_3 widths verified; no Collatz cycle with L up to 113
+219	u	C	O	u	y	u	none	S	R	m-Bonacci carry identities and cycle sign-flip law hold on 3x+1 and 3x+5 cycles
+221	u	C	O	n	n	n	const	S	N	3x+1 carries avoid 101 and 010 patterns; siblings fail; splice problem open
+223	u	S	A	na	na	na	u	J	N	Ternary lock on solenoid: vacua and solitons classified; Erdos sector open
+224	u	S	O	na	na	na	u	J	K	No third local symmetry of 0/1 words; transfer to parity grammar
+233	u	D	O	u	u	u	u	J	N	Divergence exclusion reduced to Krajicek tau-formulas in bounded arithmetic; conditional
+239	u	M	O	na	na	na	na	J	M	Master table of seven open grounds after Stage 237

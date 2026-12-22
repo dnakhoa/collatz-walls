@@ -5,6 +5,11 @@ __pycache__/
 walls-review/paper/*.aux
 walls-review/paper/*.log
 walls-review/paper/*.out
+walls-review/census/paper/*.aux
+walls-review/census/paper/*.log
+walls-review/census/paper/*.out
+# built from the ledger by census/lab/build_extracts.py
+walls-review/census/lab/extract_*.txt
 # other authors' texts, downloaded for local checks only
 walls-review/corpus/papers/
 walls-review/corpus/posts_full.jsonl

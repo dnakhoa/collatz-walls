@@ -9,7 +9,9 @@ least one of its statements is not determined by the five kinds of data, even po
 
 The folders `corpus/` and `census/` are not part of that paper. They hold the data of a separate study, a
 census of the Collatz corpus of the forum rStation (428 papers and 224 posts, 19 October to 22 December 2026)
-sorted by the five walls, which is to be written up on its own.
+sorted by the five walls, and of the laboratory's ledger. The study is the paper in
+[`census/paper/census-convergence.tex`](census/paper/census-convergence.tex)
+([PDF](census/paper/census-convergence.pdf)).
 
 ## Contents
 
@@ -27,6 +29,12 @@ sorted by the five walls, which is to be written up on its own.
 | `census/fullpass/quote_check.tsv` | For each full-text code, whether its quotation was found in the item text. Written by `analyze.py` when the texts are present. |
 | `census/adjudicated.tsv` | The three items whose codes were corrected by hand, with the reason. |
 | `census/analyze.py` | Validates the codes, computes agreement, and prints the tables of the census. |
+| `census/convergence.py` | Prints the tables of the second paper: the forum by month and by author with intervals, the saturation of methods, the ledger, the ledger against the forum, and the laboratory's results against earlier public statements. |
+| `census/lab/LAB_CODING.md` | The coding rules for the laboratory's ledger (`../topology-lab/OPEN_BARRIER.md`, 239 sections). |
+| `census/lab/build_extracts.py`, `census/lab/index.tsv` | Splits the ledger into sections and writes the files the coders read; the index of sections. |
+| `census/lab/lab_codes_shard*.tsv`, `census/lab/lab_codes_sample.tsv` | Codes for all 239 sections, and the independent second coding of 60. `pilot_shard3.tsv` is the first coding of sections 161 to 239, replaced after the rule on statements about rationals was written into the rules. |
+| `census/lab/anticipated.tsv` | The laboratory's six results, their dates, and the earlier public statement of each. |
+| `census/paper/` | The second paper: LaTeX source and PDF. |
 
 ## Reproduce
 
@@ -36,6 +44,7 @@ python3 -I -B witnesses.py
 
 ```bash
 cd census && python3 -I -B analyze.py
+cd census && python3 -I -B convergence.py
 ```
 
 ```bash

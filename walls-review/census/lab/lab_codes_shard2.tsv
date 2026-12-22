@@ -1,0 +1,80 @@
+81	2026-12-13	M	B	na	na	na	na	J	M	Independent read of 77 and 80: repairs; equal-density result already published stronger.
+82	2026-12-13	S	E	u	u	u	u	J	K	Termination search on limited-carry rewriting systems; main reading later withdrawn (loop).
+83	2026-12-13	S	A	u	u	u	u	J	R	Contracting carry-free polynomial map has a proved unbounded orbit.
+84	2026-12-13	M	A	na	na	na	na	J	M	Reader confirms section 83 theorem; method is Matthews and Leigh's.
+85	2026-12-13	D	C	y	y	y	none	J	R	Two consecutive odd runs with tiny cofactors are finite; Baker bounds.
+86	2026-12-13	S	E	u	u	u	u	J	R	Corrected rewriting system has no loop; search certifies polynomial depth-0 theorem.
+87	2026-12-13	S	E	u	u	u	u	J	N	Corrected depth-3 system: no rule removed by search; open.
+88	2026-12-13	S	A	u	u	u	u	J	R	Only odd carry depths send an odd number to zero; proved.
+89	2026-12-13	S	X	u	y	n	u	S	R	Extra limited-carry cycles at even depth are a tendency, not a law.
+90	2026-12-13	S	E	u	u	u	u	J	R	Machine termination certificate weights the same zero run as the hand proof.
+91	2026-12-13	M	D	na	na	na	na	J	M	Reader's verdict on 85 to 89: one correct, three repaired, items withdrawn.
+92	2026-12-13	D	D	y	y	y	none	J	R	Corrected run-cofactor count matches data at five ranges.
+93	2026-12-13	S	O	u	u	u	u	J	K	Leading-bits bound for depth-3 ladder stays positive; proof attempt fails.
+94	2026-12-13	S	X	u	u	u	u	J	K	Worst-case leading-bit gain is real; bounding T3 from top bits closed.
+95	2026-12-13	B	O	n	y	u	sign	S	K	Smooth extension separates cycle sign of q but only restates cycle equation.
+96	2026-12-13	M	O	na	na	na	na	J	M	Standing after sections 77 to 95: holds, withdrawn, open.
+97	2026-12-13	D	A	y	y	y	none	J	K	Run-doubling parity words as Fredholm series; Statement M wrong, replaced in 98.
+98	2026-12-13	D	A	y	y	y	none	S	R	No rational with odd denominator has a run-doubling parity word; 2-adic Mahler.
+99	2026-12-13	M	A	na	na	na	na	J	M	Reader: proof of 98 correct after wording repairs.
+100	2026-12-13	D	A	y	y	y	none	J	R	Substitution words: Mahler formula versus what Lemma S already excludes.
+101	2026-12-13	D	A	y	y	y	none	J	P	Parity-word complexity bound found published (Dubickas 2009).
+102	2026-12-13	D	A	y	y	y	none	J	P	Dubickas Theorem 5 equals lab's complexity bound; Sturmian exclusion follows.
+103	2026-12-13	M	A	na	na	na	na	J	M	Reader's verdict on 90, 92 to 95, 100: computations reproduce, claims overstated.
+104	2026-12-13	D	A	y	y	y	drift	J	R	Scaled Lemma S excludes uniform equal-count morphism words below density 0.92.
+105	2026-12-13	D	X	y	y	y	drift	J	R	All 7765 small growing primitive substitution words violate scaled lemma.
+106	2026-12-13	D	A	y	y	y	none	J	R	Odd runs doubling across fixed even gaps excluded by one-variable Mahler.
+107	2026-12-13	M	A	na	na	na	na	J	M	Reader's verdict on 104 to 106: proposition corrected, proof of 106 written out.
+108	2026-12-13	D	A	y	y	y	none	J	R	Run lengths affine in 2^k: no rational has such parity word.
+109	2026-12-13	M	A	na	na	na	na	J	M	Bundschuh and Nishioka 2004 lacks the transcendence step; earlier guess corrected.
+110	2026-12-13	M	A	na	na	na	na	J	M	Reader's verdict on 108: correct after repairs, no zero coefficient.
+111	2026-12-13	D	A	y	y	y	none	J	P	Three forms of value identity classical; rationality route already closed in ledger.
+112	2026-12-13	M	A	na	na	na	na	J	M	Standing after 97 to 111: structured parity words excluded, unstructured untouched.
+113	2026-12-13	D	A	y	y	y	none	J	P	Public repository already has machine-checked Lemma S and Mahler step.
+114	2026-12-13	M	O	na	na	na	na	J	M	Map of public repository results against the lab's threads.
+115	2026-12-13	D	A	y	y	y	drift	J	P	Mismatch-tolerant repetition bound re-derived; repository has it in Lean.
+116	2026-12-13	D	X	y	y	y	drift	J	R	112,492 substitution rules tested; none survives 8 letters.
+117	2026-12-13	M	X	na	na	na	na	J	M	Reader: counts reproduce; three substitution rules survive for fixed points starting 0.
+118	2026-12-13	D	X	u	u	u	verify	J	N	Three surviving words' values not small integers or fractions; matrix Mahler route.
+119	2026-12-13	D	A	y	y	y	none	J	R	Matrix Mahler: substitution word with irrational growth is not a rational's parity word.
+120	2026-12-13	M	A	na	na	na	na	J	M	Reader: proof of 119 correct after repairs.
+121	2026-12-13	D	A	y	y	y	none	J	R	Non-periodicity by right special factors; ties broken by second eigenvalue.
+122	2026-12-13	M	A	na	na	na	na	J	M	Reader: 121 correct; thread stated exactly with open cases.
+123	2026-12-13	D	A	y	y	y	none	J	R	Eigenvalue zero case closed by reduction to one variable.
+124	2026-12-13	D	A	y	y	y	none	J	N	Eigenvalue plus-minus one and equal blocks by sketches; unread, weakest steps named.
+125	2026-12-13	M	A	na	na	na	na	J	M	Reader: theorem for binary primitive substitutions with different first letters.
+126	2026-12-13	D	A	y	y	y	none	J	R	Same-first-letter blocks: transport determinant non-zero when blocks incomparable.
+127	2026-12-13	D	A	y	y	y	none	J	R	Prefix case by conjugation; fixed point is a rational's word iff periodic.
+128	2026-12-13	M	A	na	na	na	na	J	M	Reader: 126 and 127 correct; substitution theorem read once.
+129	2026-12-13	M	A	na	na	na	na	J	M	Standing after 113 to 128: needs structure in the word; wall unchanged.
+130	2026-12-13	D	A	y	y	y	none	J	P	Prior work: Molchanov and repository cover equal-weight case; Periodicity Conjecture named.
+131	2026-12-13	D	A	u	u	n	drift	S	K	López and Stoll step identifying real and 2-adic limits invalid; 5x+1 counterexample.
+132	2026-12-13	D	A	u	u	u	u	J	K	Parity-flipping symmetry in two series; reformulation gives no leverage.
+133	2026-12-13	M	A	na	na	na	na	J	M	Second opinion: gap in preprint real; one inequality of mine false.
+134	2026-12-13	D	A	y	y	y	none	J	R	Substitution theorem and proof consolidated: rational word iff periodic.
+135	2026-12-13	M	A	na	na	na	na	J	M	Reader: 134 correct after repairs; missing pieces supplied.
+136	2026-12-13	D	A	y	y	y	none	J	N	More letters: transport of rationality fails; a 2-adic lifting theorem needed.
+137	2026-12-13	M	A	na	na	na	na	J	M	Adamczewski-Faverjon lifting theory read: complex place only, 2-adic unproved.
+138	2026-12-13	D	A	y	y	y	none	S	N	Assuming 2-adic lifting, many-letter case follows; relation module unsolved.
+139	2026-12-13	D	A	y	y	y	none	J	K	3-adic mirror view already on file; walls recorded; nothing added.
+140	2026-12-13	D	X	y	y	y	none	J	R	Census of 154,476 coded three-letter words: rational exactly when periodic.
+141	2026-12-13	D	A	y	y	y	none	J	N	Sketch for proving 2-adic lifting for linear relations; non-vanishing gap named.
+142	2026-12-13	M	A	na	na	na	na	J	M	Corvaja-Zannier vanishing theorem holds at 2-adic place; gap traced.
+143	2026-12-13	M	A	na	na	na	na	J	M	Referee: lifting theorem proof transfers to 2-adic place with six modifications.
+144	2026-12-13	D	A	y	y	y	none	S	N	Place switching: one-variable many-letter result, conditional on 2-adic lifting.
+145	2026-12-13	M	A	na	na	na	na	J	M	Referee: 144 correct in one variable after repairs.
+146	2026-12-13	D	A	y	y	y	none	J	N	Several variables: norm of lifted relation gives real relation only up to conjugation.
+147	2026-12-13	D	X	y	y	y	none	J	R	Short 2-adic relations between values also hold at real place; four rules.
+148	2026-12-13	M	A	na	na	na	na	J	M	Summary table of 131 to 147 statuses.
+149	2026-12-13	D	C	y	y	y	none	J	K	Subspace Theorem route cannot replace lifting; elementary form is Lemma S.
+150	2026-12-13	D	A	y	y	y	none	J	R	One-variable 2-adic lifting theorem written out; uniform equal-count words rational only if periodic.
+151	2026-12-13	D	A	y	y	y	none	J	N	Degenerate determinant case reduced by infinite product; sub-cases left open.
+152	2026-12-13	M	A	na	na	na	na	J	M	Second read of lifting proof: no error; 151 device correct.
+153	2026-12-13	M	A	na	na	na	na	J	M	Addendum read: uniform equal-count statement proved without determinant hypothesis.
+154	2026-12-13	M	A	na	na	na	na	J	M	Fourth reader: chain proved as stated; primitivity not needed.
+155	2026-12-13	D	A	y	y	y	none	J	R	Block length of coding need not equal rule length; any automatic word balanced.
+156	2026-12-13	D	A	y	y	y	none	J	N	Scope map: unbalanced automatic words need rank-two point lifting theorem.
+157	2026-12-13	D	A	y	y	y	none	J	N	Counts depending on code: conditional on a two-variable 2-adic lifting theorem.
+158	2026-12-13	D	A	y	y	y	none	J	R	Two-variable 2-adic lifting theorem written and read once, restricted eigenvalue range.
+159	2026-12-13	D	A	y	y	y	none	J	R	Join for two-variable class by hand; needs finiteness of zeros along orbit.
+160	2026-12-13	M	A	na	na	na	na	J	M	Second read of two-variable file; S-unit citation replaced by 3-adic argument.

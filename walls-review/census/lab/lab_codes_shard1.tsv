@@ -1,0 +1,80 @@
+1	u	M	O	na	na	na	na	J	M	Ledger table of dead ends and exact laws per lab module
+2	u	M	O	na	na	na	na	J	M	Frames the two open barriers: large circuits and divergent orbits
+3	u	M	O	na	na	na	na	J	M	Lists four deterministic approaches tested in the bounds script
+4	u	C	C	n	n	u	const	S	R	No positive 2-circuit for 3n+1; 3n-1 and 3n+5 have them
+5	u	C	C	n	n	u	const	S	R	Audited L=2 and L=3 circuit eliminations and cycle length bounds
+6	u	D	A	u	u	u	u	J	R	Survivor set is a perfect Cantor set; 3-adic images do not prune it
+7	u	C	D	u	u	u	u	J	R	Unitary transfer operator recovers cycle counts; Parseval floor blocks proof
+8	u	C	C	n	u	u	verify	S	R	L-circuit bound to 102 using 2-adic carry collapse and verified range
+9	u	B	O	n	u	u	sign	S	R	Cycle spread theorem and mechanisms for L to infinity; 3n-1 violates it
+10	u	B	O	u	u	u	sign	J	R	Real-shadow linearization, abc loophole and 3-adic skew diagnostics on climbers
+11	u	B	O	u	u	u	u	J	R	Mahler 3/2 link, 3-adic Cantor set, exhaustive scan of {1,2} cycles
+12	u	B	O	u	u	u	u	J	R	Exact bridge between circuits and divergence; adelic product and entropy checks
+13	u	B	A	u	u	u	u	J	R	Siegel numen checks and certified Krasikov-Lagarias exponents to level 5
+14	u	D	E	u	u	u	sign	J	K	No finite-modulus Lyapunov function can resolve divergence because of negative cycles
+15	u	D	X	u	u	u	verify	J	R	Exact stopping-time ceilings for odd integers of Hamming weight at most 8
+16	u	D	O	u	u	u	u	J	R	Dual amplifiers, multi-stage chaining no-go and larger core scaling
+17	u	D	A	u	u	u	u	J	R	Ballot survival equals stopping time; finite-bit extinction and pinch points
+18	u	D	X	u	u	u	verify	J	R	Weight 9 ceiling verified exhaustively; single-bit brittleness measured
+19	u	B	O	n	n	u	const	S	R	Chirality of c=+1 versus -1 and +5; light cone and Morse topology
+20	u	D	X	u	u	u	u	J	R	Krasikov-Lagarias exponents to level 19; Stage 19 headlines audited as re-descriptions
+21	u	C	C	u	u	u	verify	J	R	Independent audit confirms the L-circuit bound
+22	u	C	C	u	u	u	verify	J	R	Second implementation hardens L-circuit bound to 102 and 104
+23	u	D	D	u	u	u	u	J	K	Direct proof attempt on the Global Carry finds no lever
+24	u	D	D	u	u	u	verify	J	R	Size of target theorem; weight 11 ceiling; Global Carry equals conjecture
+25	u	D	X	u	u	u	u	J	P	Exact density exponent certificate to level 20; found earlier in preprints
+26	u	D	B	u	u	u	u	J	R	Ballot residues equidistribute on average over lengths, not for single integers
+27	u	B	E	y	u	u	none	S	K	Rewriting probe stalls at once; sister system fails the same way
+28	u	M	O	na	na	na	na	J	M	Route audit finds no open route; Lean-checked core lemmas
+29	u	D	X	u	u	u	none	J	R	Counting recursion checked in Lean; extent bound conditional on abc type input
+30	u	D	D	u	u	u	u	J	P	Density route retried; entropy reduction already in Tao's note
+31	u	B	O	u	u	u	u	J	P	Literature search finds prior work for ladder and density reduction
+32	u	D	X	u	u	u	verify	J	R	Certified bound beta at most 1.04 and checks of cycle ladder
+33	u	D	X	u	u	u	u	J	R	Syracuse density minimum data to level 35; nothing proved about beta
+34	u	D	B	u	u	u	u	J	R	Second moments and positivity of Syracuse density as self-similar measure
+35	u	D	D	u	u	u	u	J	P	Uniform atom lower bound re-derived from a preprint; gamma tends to 1
+36	2026-12-11	D	D	y	u	u	none	J	P	Uniform linear predecessor count derived; claimed earlier in unrefereed sources
+37	2026-12-11	B	O	u	u	u	u	J	R	Named hypotheses imply the conjecture; implications machine-checked, none discharged
+38	2026-12-12	S	B	u	u	u	u	J	R	Random labelled maps have no divergence for bias range; zero-one law
+39	2026-12-12	B	D	n	u	u	sign	S	N	Axiom of independent generations implies conjecture; fails for 3x-1
+40	2026-12-12	S	O	u	u	u	u	J	R	Universality would refute conjecture; labelled family is undecidable
+41	2026-12-12	D	O	y	u	u	none	S	K	Merging orbits gains constant factor only; 3x-1 gives same numbers
+42	2026-12-12	M	O	na	na	na	na	J	M	Independent read finds errors in axiom survey, undecidability and merging items
+43	2026-12-12	D	X	y	y	n	none	S	N	Survival axiom for fractions with denominators; holds on 3x+q, fails 5x+q
+44	2026-12-12	M	O	na	na	na	na	J	M	Independent read of fraction axiom section with corrections
+45	2026-12-12	M	O	na	na	na	na	J	M	Standing table of axioms and what each would give
+46	2026-12-12	C	D	u	u	u	u	J	R	Cycle count axiom tested on denominators; census matches uniform model
+47	2026-12-12	M	O	na	na	na	na	J	M	Pointer note on the cycle gap and open observation
+48	2026-12-12	S	D	u	u	u	u	J	R	Census to denominators one million shows suppression, not a hard edge
+49	2026-12-12	M	O	na	na	na	na	J	M	Independent read explains suppression by member packing condition
+50	2026-12-12	C	D	u	u	u	u	J	R	Packing condition applied to 3x+1 leaves few shapes; known heuristic
+51	2026-12-12	S	A	u	u	u	u	S	K	Plain survival axiom fails on 3x+q family at arbitrarily large sizes
+52	2026-12-12	C	O	u	u	u	u	J	P	Cycle census and slow cycles are rediscoveries of published work
+53	2026-12-12	M	O	na	na	na	na	J	M	Independent read plus new threads on shadowing and random-map model
+54	2026-12-12	M	O	na	na	na	na	J	M	Independent read; random-map reading of cycle numbers is wrong
+55	2026-12-12	S	D	u	u	u	u	J	R	Cycle counts by length match per-shape count times path survival share
+56	2026-12-12	M	O	na	na	na	na	J	M	Independent read finds the argument wrong and survival factor circular
+57	2026-12-12	M	O	na	na	na	na	J	M	Search for untried techniques; one claimed proof read and found wrong
+58	2026-12-12	M	O	na	na	na	na	J	M	Survey of routes, five walls and five candidate routes
+59	2026-12-12	C	C	y	y	y	none	J	P	One-parameter cycle families are elementary; published theory of m-cycles
+60	2026-12-12	B	E	u	u	u	u	J	K	Rewriting system is self-embedding, excluding direct simplification orders
+61	2026-12-12	D	B	u	u	u	u	J	K	Counting rationals near survivor set ends at expected count below one
+62	2026-12-12	C	O	u	u	u	u	J	K	Algebraic number field formulation only restates the congruence
+63	2026-12-12	M	O	na	na	na	na	J	M	Independent read finds four errors and reopens two closures
+64	2026-12-12	B	E	y	u	u	none	S	K	Dependency pairs with matrices orient nothing, same as for 3n-1
+65	2026-12-12	B	E	y	u	u	none	S	K	No lexicographic path order with filtering orients a pair, for either system
+66	2026-12-12	C	C	y	y	u	none	S	R	Two-block cycle words have finitely many integer cycles
+67	2026-12-12	M	O	na	na	na	na	J	M	Independent read corrects two-block statement to m and n at least 1
+68	2026-12-12	B	E	y	u	u	none	S	K	No weight function or Knuth-Bendix order orients a pair
+69	2026-12-12	B	E	u	u	u	u	J	K	Necessary condition on certificates; tried families cannot meet it
+70	2026-12-12	M	O	na	na	na	na	J	M	Independent read of weight and condition sections with corrections
+71	2026-12-12	B	E	y	u	u	none	S	K	Arctic matrices at small sizes orient no pair, same for 3n-1
+72	2026-12-12	B	E	y	u	u	none	S	K	Reversed strings turn pairs into step counts; no small certificate
+73	2026-12-12	B	E	y	u	u	none	S	K	Arctic reversed pairs certify neighbour system but not the Collatz system
+74	2026-12-12	M	O	na	na	na	na	J	M	Independent read confirms method; corrects comparison claims
+75	2026-12-12	B	E	u	u	u	u	J	R	Seven of eleven one-rule-removed systems certified by arctic method
+76	2026-12-12	B	E	u	u	u	u	J	K	Counting bound shows small arctic searches could not succeed
+77	2026-12-13	S	O	u	u	u	u	J	N	Carry-limited ladder of maps; boundedness at depth 2 unsettled
+78	2026-12-13	B	E	y	u	u	none	S	K	No finite automaton recognises an invariant set except empty or everything
+79	2026-12-13	M	O	na	na	na	na	J	M	Independent read confirms automata no-go; earlier public source found
+80	2026-12-13	D	B	y	u	u	none	S	P	Invariant set has equal density in every residue class; already in arXiv

@@ -24,7 +24,7 @@
 
 \title{Five walls for the Collatz conjecture:\\ a formal statement of what a proof must cross}
 \author{Ngoc Anh Khoa Doan}
-\date{Draft, 22 December 2026}
+\date{Draft, 23 December 2026}
 
 \begin{document}
 \maketitle
@@ -274,7 +274,11 @@ $\prod_{x\in O}U(x)/x=1$, and $U(x)/x$ is $\tfrac12$ for even $x$ and $\tfrac12(
 If every element of a cycle exceeds $X_0$, then $\log_23<K/m<\log_2(3+1/X_0)$, and the continued fraction of
 $\log_23$ gives a lower bound for $K$. This is the method of \cite{Eliahou}; see \cite{Chisala,HH,Belaga} for
 bounds of the same kind for rational cycles and for $3n+d$. The method gives a bound on the length of a cycle
-and cannot give more, because rational cycles with every such property exist.
+and cannot give more, because rational cycles with every such property exist. Halbeisen and Hungerb\"uhler
+made this point \cite[Sec.~5]{HH}: their bounds hold for rational cycles, the largest least element among the
+rational cycles of length $K$ grows at least linearly in $K$, and so the absence of integer cycles needs an
+arithmetic argument. The next proposition adds that such cycles can be taken integral at any finite set of
+primes.
 
 \begin{proposition}[Cycles above any bound, integral at any finite set of primes]\label{prop:large}
 Let $S$ be a finite set of primes, $X_0\ge1$ and $\varepsilon>0$. There is a cycle $O$ of $U$ in $\Q_{>0}$,
@@ -342,10 +346,12 @@ The cycles of $\cW_+\cup O$ are those of $\cW_+$ and $O$, so the two counting fu
 \end{proof}
 
 \emph{Behind this wall.} Any estimate of the number of cycles that consists of a main term and an error term
-that does not tend to zero. The standard main term comes from the random model \cite{KL}. There are
+that does not tend to zero. The standard main term comes from the random model of Lagarias
+\cite[Sec.~3.5]{Lagarias90}, in which the numerators $c(w)$ are treated as random residues modulo $2^K-3^m$;
+see also \cite{KL}. There are
 $\tfrac1m\binom{K-1}{m-1}$ words with $m$ ones among $K$ up to rotation when $\gcd(K,m)=1$, and a cycle of
-$3n+r$ with such a word exists when $(2^K-3^m)\mid r\,c(w)$. If $c(w)$ is treated as a random residue, the
-expected number of such cycles is
+$3n+r$ with such a word exists when $(2^K-3^m)\mid r\,c(w)$. In the model the expected number of such cycles
+is
 \[
 E(m,K;r)=\frac1m\binom{K-1}{m-1}\frac{\gcd(2^K-3^m,\,r)}{2^K-3^m}.
 \]
@@ -515,12 +521,14 @@ The first would give a joint wall for the divergence half. The second is at leas
 
 \section{Earlier work}\label{sec:related}
 Lagarias's surveys and annotated bibliographies \cite{Lagarias85,LagariasOverview} are the reference for the
-problem, \cite{KL} for the stochastic models, and \cite{Lagarias90,BelagaMignotte} for rational cycles and the
-maps $3x+d$. Each wall is known on its own, and the sources are cited with it. The idea of testing a whole
+problem, \cite{KL} for the stochastic models, and \cite{Lagarias90,BelagaMignotte} for rational cycles, the
+random model for them and the maps $3x+d$. Each wall is known on its own, and the sources are cited with it. The idea of testing a whole
 toolkit against the maps $3n+k$ at once is in a forum post of 20 October 2026 \cite{rs-post22}, and the
 conclusion that a proof of the absence of cycles must use the sign and the constant $1$ is in
-\cite{rs-post44}. Rational cycles above a given height appear in \cite{Eliahou,Chisala,HH} as bounds and in
-\cite[Sec.~5]{rs-paper250} as a construction; the comparison of two words that differ by moving one $1$,
+\cite{rs-post44}. Halbeisen and Hungerb\"uhler \cite{HH} determine, for each length, the rational cycle with
+the largest least element, and observe that bounds on the length of a cycle therefore cannot exclude cycles:
+this is Wall 3 without a condition at primes. Bounds of the same kind are in \cite{Eliahou,Chisala}, and
+\cite[Sec.~5]{rs-paper250} constructs rational cycles above a given height; the comparison of two words that differ by moving one $1$,
 used in the proof of Proposition~\ref{prop:large}, is also the argument of Knight's theorem that a high cycle
 is not integral \cite{Knight}. Akin \cite{Akin} asks why the problem is hard through the $2$-adic conjugacy of
 the $ax+1$ maps. Chang \cite{Chang} lists paradigms that reach density-one statements but not the pointwise

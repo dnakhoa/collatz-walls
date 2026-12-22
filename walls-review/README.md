@@ -11,7 +11,7 @@ The folders `corpus/` and `census/` are not part of that paper. They hold the da
 census of the Collatz corpus of the forum rStation (428 papers and 224 posts, 19 October to 22 December 2026)
 sorted by the five walls, and of the laboratory's ledger. The study is the paper in
 [`census/paper/census-convergence.tex`](census/paper/census-convergence.tex)
-([PDF](census/paper/census-convergence.pdf)).
+([PDF](census/paper/census-convergence.pdf); [doi:10.5281/zenodo.25526597](https://doi.org/10.5281/zenodo.25526597)).
 
 ## Contents
 

@@ -1,0 +1,76 @@
+[
+ {
+  "system": "collatz_minus_r10",
+  "kind": "mixed",
+  "d": 4,
+  "b": 1,
+  "timeout": 60,
+  "solver_opts": "--phase=false",
+  "solver_s": 96.61,
+  "result": "certificate",
+  "rounds": 8,
+  "file": "collatz_minus_r10__mixed_d4_b1.json",
+  "checker_ok": true,
+  "checker": "ACCEPTED collatz_minus_r10__mixed_d4_b1.json: Collatz system without <2 -> <ft; 8 rounds (arctic d=4, natural d=4); 3000 semantic samples per round"
+ },
+ {
+  "system": "collatz_minus_r07",
+  "kind": "natural",
+  "d": 4,
+  "b": 2,
+  "timeout": 60,
+  "solver_opts": "--phase=false",
+  "solver_s": 120.03,
+  "result": "stalled",
+  "stalled_at": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "last_calls": [
+   {
+    "kind": "natural",
+    "rev": false,
+    "remaining": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "status": "TIMEOUT",
+    "solve_s": 60.018
+   },
+   {
+    "kind": "natural",
+    "rev": true,
+    "remaining": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "status": "TIMEOUT",
+    "solve_s": 60.016
+   }
+  ]
+ }
+]

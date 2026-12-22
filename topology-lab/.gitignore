@@ -1,0 +1,5 @@
+# Compiled C certificates (rebuild with: cc -O3 -o <name> <name>.c)
+core_hamming_cert
+core9_dfs_cert
+g2_exact
+__pycache__/

@@ -1,0 +1,1535 @@
+{
+ "swap:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "certificate",
+   "rounds": 1,
+   "proof_solve_s": 0.01,
+   "file": "swap__natural_d1_b2.json",
+   "checker_ok": true,
+   "checker": "ACCEPTED swap__natural_d1_b2.json: swap; 1 rounds (natural d=1); 3000 semantic samples per round"
+  }
+ ],
+ "swap:arctic": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.03
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.03
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.05
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.06
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.1
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.05
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.07
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.29
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.59
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.08
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.3
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.55
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.96
+  }
+ ],
+ "ex216_rel:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "certificate",
+   "rounds": 1,
+   "proof_solve_s": 0.01,
+   "file": "ex216_rel__natural_d2_b1.json",
+   "checker_ok": true,
+   "checker": "ACCEPTED ex216_rel__natural_d2_b1.json: ex216_rel; 1 rounds (natural d=2); 3000 semantic samples per round"
+  }
+ ],
+ "ex216_rel:arctic": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "certificate",
+   "rounds": 1,
+   "proof_solve_s": 0.0,
+   "file": "ex216_rel__arctic_d2_b1.json",
+   "checker_ok": true,
+   "checker": "ACCEPTED ex216_rel__arctic_d2_b1.json: ex216_rel; 1 rounds (arctic d=2); 3000 semantic samples per round"
+  }
+ ],
+ "collatz_minus_B:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "certificate",
+   "rounds": 3,
+   "proof_solve_s": 0.01,
+   "file": "collatz_minus_B__natural_d1_b2.json",
+   "checker_ok": true,
+   "checker": "ACCEPTED collatz_minus_B__natural_d1_b2.json: collatz_minus_B; 3 rounds (natural d=1); 3000 semantic samples per round"
+  }
+ ],
+ "collatz_minus_DT:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "certificate",
+   "rounds": 3,
+   "proof_solve_s": 0.04,
+   "file": "collatz_minus_DT__natural_d1_b2.json",
+   "checker_ok": true,
+   "checker": "ACCEPTED collatz_minus_DT__natural_d1_b2.json: collatz_minus_DT; 3 rounds (natural d=1); 3000 semantic samples per round"
+  }
+ ],
+ "z086:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.04
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.17
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.77
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.02
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.07
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.02
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 5.2
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.01
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "result": "not tried (budget)"
+  }
+ ],
+ "z086:arctic": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.03
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.14
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 2.68
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 23.13
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.15
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 10.84
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.02
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 2.06
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.01
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "result": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 20.77
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "result": "not tried (budget)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "result": "not tried (budget)"
+  }
+ ],
+ "swap_both:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  }
+ ],
+ "swap_both:arctic": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.02
+  }
+ ],
+ "collatz_3nm1:natural": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.05
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.05
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 2.25
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.64
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.02
+  }
+ ],
+ "collatz_3nm1:arctic": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.01
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.08
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.86
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 3.18
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 40.02
+  }
+ ],
+ "collatz_3nm1:mixed": [
+  {
+   "d": 1,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "spent_s": 0.0
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "result": "stalled",
+   "stalled_at": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "stall_status": [
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT",
+    "TIMEOUT"
+   ],
+   "spent_s": 0.0
+  }
+ ]
+}

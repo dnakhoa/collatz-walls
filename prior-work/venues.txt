@@ -1,0 +1,14 @@
+# Venues searched in this project's prior-work surveys, in addition to the general ones.
+# One per line: name | url, with {q} for the query.
+# A venue that held an earlier copy of a lab result goes here, so the next survey searches it.
+rStation Collatz forum, newest posts first (posts 61 and 223 held lab results) | https://rstation.ai/r/collatz
+rStation Collatz papers, all 428 by sitemap (papers 16, 69, 87 held lab results) | https://rstation.ai/sitemaps/papers/0.xml
+Zenodo, Collatz records newest first (Nashida 23019994 superseded Theorem A(c)) | https://zenodo.org/search?q={q}&sort=newest
+proofatlas.ai, L. Mazur's Collatz papers | https://proofatlas.ai/search?q={q}
+Principia Collatz project notes (about 108 contributors) | https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes
+Preprints.org (bot check: search its exact title on the web) | https://www.preprints.org/search?search1={q}
+GitHub msharpe248/collatz README, Lean ("prefix power", "mechanical itinerary", word complexity) | https://github.com/msharpe248/collatz
+GitHub hipotures/collatz-lab README, Lean (parity words of rationals, Periodicity Conjecture) | https://github.com/hipotures/collatz-lab
+OEIS A076227, surviving residues mod 2^n (formulas, links, b-file) | https://oeis.org/A076227
+Cambridge Open Engage preprints | https://www.cambridge.org/engage/coe/search-dashboard?text={q}
+Jxiv preprints (Japan; parity-vector notes, 2026) | https://jxiv.jst.go.jp/index.php/jxiv/search/search?query={q}

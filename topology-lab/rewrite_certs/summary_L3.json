@@ -1,0 +1,58 @@
+{
+ "natural:2:3:rev": {
+  "status": "UNSAT",
+  "solve_s": 13.396,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 16187,
+  "nclauses": 53502
+ },
+ "arctic:2:4:rev": {
+  "status": "UNSAT",
+  "solve_s": 11.304,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 7747,
+  "nclauses": 24694
+ },
+ "natural:2:4:fwd": {
+  "status": "UNSAT",
+  "solve_s": 107.024,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 29431,
+  "nclauses": 97551
+ },
+ "natural:3:2:fwd": {
+  "status": "UNSAT",
+  "solve_s": 227.198,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 24101,
+  "nclauses": 79922
+ },
+ "arctic:3:2:fwd": {
+  "status": "UNSAT",
+  "solve_s": 32.171,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 16816,
+  "nclauses": 53324
+ },
+ "natural:4:1:fwd": {
+  "status": "UNSAT",
+  "solve_s": 22.097,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 12095,
+  "nclauses": 39670
+ },
+ "arctic:4:1:fwd": {
+  "status": "UNSAT",
+  "solve_s": 24.461,
+  "timeout": 240,
+  "solver": "kissat",
+  "nvars": 25894,
+  "nclauses": 81269
+ }
+}

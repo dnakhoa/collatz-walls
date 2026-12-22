@@ -1,0 +1,27 @@
+== sec159 (r_S=1), pi=[1, 1, 0], q0=1, K_Lambda=1; precision 110 terms (NBITS = 110*l^K)
+   K=0: NBITS=400, generic ~2^100; log2 norms of LLL basis [2.2, 132.4, 132.6, 132.9]; short: [[3, -1, -1, 3]]
+   K=1: NBITS=550, generic ~2^138; log2 norms of LLL basis [7.9, 180.0, 180.8, 181.4]; short: [[-81, 49, 49, -207]]
+          formal relations on S_0 (deg<=2, trunc 24, 69 eqs, 24 unknowns): Q-dim 3, rank of specialisations at z^(K) = 1
+   K=2: NBITS=2750, generic ~2^688; log2 norms of LLL basis [31.2, 905.8, 906.1, 907.0]; short: [[387420489, -353866057, -353866057, 2330488503]]
+          formal relations on S_0 (deg<=2, trunc 24, 69 eqs, 24 unknowns): Q-dim 3, rank of specialisations at z^(K) = 1
+     relation [3, -1, -1, 3] at level 0 -> level 1: in the span of formal relations on S: True
+     relation [3, -1, -1, 3] at level 0 -> level 2: in the span of formal relations on S: True
+     relation [-81, 49, 49, -207] at level 1 -> level 1: in the span of formal relations on S: True
+     relation [-81, 49, 49, -207] at level 1 -> level 2: in the span of formal relations on S: True
+     relation [387420489, -353866057, -353866057, 2330488503] at level 2 -> level 2: in the span of formal relations on S: True
+== full torus, eigenvalues 4, (3+-sqrt5)/2, pi=[1, 0, 0], q0=1, K_Lambda=0; precision 110 terms (NBITS = 110*l^K)
+   K=0: NBITS=400, generic ~2^100; log2 norms of LLL basis [2.4, 132.1, 132.8, 132.8]; short: [[3, -1, 3, 3]]
+          formal relations on S_0 (deg<=2, trunc 14, 76 eqs, 40 unknowns): Q-dim 4, rank of specialisations at z^(K) = 1
+   K=1: NBITS=440, generic ~2^110; log2 norms of LLL basis [7.1, 143.7, 144.6, 144.7]; short: [[9, 7, 135, 39]]
+          formal relations on S_0 (deg<=2, trunc 14, 76 eqs, 40 unknowns): Q-dim 4, rank of specialisations at z^(K) = 1
+     relation [3, -1, 3, 3] at level 0 -> level 0: in the span of formal relations on S: True
+     relation [3, -1, 3, 3] at level 0 -> level 1: in the span of formal relations on S: True
+     relation [9, 7, 135, 39] at level 1 -> level 1: in the span of formal relations on S: True
+== full torus, eigenvalues 4, -1/2+-i sqrt15/2, pi=[1, 0, 0], q0=1, K_Lambda=0; precision 110 terms (NBITS = 110*l^K)
+   K=0: NBITS=400, generic ~2^100; log2 norms of LLL basis [2.4, 128.7, 130.4, 138.5]; short: [[3, -1, 3, 3]]
+          formal relations on S_0 (deg<=2, trunc 14, 76 eqs, 40 unknowns): Q-dim 4, rank of specialisations at z^(K) = 1
+   K=1: NBITS=440, generic ~2^110; log2 norms of LLL basis [7.4, 143.3, 144.6, 144.7]; short: [[-27, -117, -117, 11]]
+          formal relations on S_0 (deg<=2, trunc 14, 76 eqs, 40 unknowns): Q-dim 4, rank of specialisations at z^(K) = 1
+     relation [3, -1, 3, 3] at level 0 -> level 0: in the span of formal relations on S: True
+     relation [3, -1, 3, 3] at level 0 -> level 1: in the span of formal relations on S: True
+     relation [-27, -117, -117, 11] at level 1 -> level 1: in the span of formal relations on S: True

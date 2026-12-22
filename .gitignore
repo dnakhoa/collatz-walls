@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build files
+walls-review/paper/*.aux
+walls-review/paper/*.log
+walls-review/paper/*.out
+# other authors' texts, downloaded for local checks only
+walls-review/corpus/papers/
+walls-review/corpus/posts_full.jsonl

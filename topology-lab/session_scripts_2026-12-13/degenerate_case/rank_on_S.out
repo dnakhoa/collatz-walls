@@ -1,0 +1,36 @@
+== i_r0 (01,20,20) pi=001 q 1
+  class 0: r=0; N(e) for e=(4, 5, 6, 7): [7, 9, 11, 13]; increments [2, 2, 2] => rank 2
+     subfamily [0, 1] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 3] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+== i_r2 (01,03,03,21) pi=1110 q 1
+  class 0: r=2; N(e) for e=(4, 5, 6, 7): [8, 10, 12, 14]; increments [2, 2, 2] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 3] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 2, 4] (0 = the constant 1, a+1 = G_a): N(e) = [3, 4, 5, 6]
+     subfamily [0, 1, 2, 3] (0 = the constant 1, a+1 = G_a): N(e) = [3, 4, 5, 6]
+== ii (02,31,30,12) pi=0001 q 2
+  class 0: r=1; N(e) for e=(4, 5, 6, 7): [7, 9, 11, 13]; increments [2, 2, 2] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 3] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 4] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 2, 3] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+     subfamily [0, 1, 2, 4] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+  class 1: r=1; N(e) for e=(4, 5, 6, 7): [4, 5, 6, 8]; increments [1, 1, 2] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 3] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 4] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 2, 3] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+     subfamily [0, 1, 2, 4] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+== iii (011,013,031,032) pi=0001 q 1
+  class 0: r=0; N(e) for e=(4, 5, 6, 7): [7, 9, 11, 13]; increments [2, 2, 2] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+     subfamily [0, 1, 4] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+     subfamily [0, 1, 2, 3] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+     subfamily [0, 1, 2, 4] (0 = the constant 1, a+1 = G_a): N(e) = [2, 3, 4, 5]
+== nondeg sigma2 (0112,2010,0021) pi=100 q 2
+  class 0: r=0; N(e) for e=(4, 5, 6, 7): [4, 5, 6, 7]; increments [1, 1, 1] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]
+  class 1: r=0; N(e) for e=(4, 5, 6, 7): [4, 5, 6, 7]; increments [1, 1, 1] => rank 3
+     subfamily [0, 1, 2] (0 = the constant 1, a+1 = G_a): N(e) = [0, 0, 0, 0]

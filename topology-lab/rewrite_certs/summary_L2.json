@@ -1,0 +1,551 @@
+{
+ "natural/fwd": [
+  {
+   "d": 1,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.005,
+   "nvars": 254,
+   "nclauses": 792
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.026,
+   "nvars": 1141,
+   "nclauses": 3666
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 0.033,
+   "nvars": 2667,
+   "nclauses": 8687
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "status": "UNSAT",
+   "solve_s": 0.097,
+   "nvars": 4748,
+   "nclauses": 15561
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.025,
+   "nvars": 1544,
+   "nclauses": 4939
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 1.019,
+   "nvars": 7499,
+   "nclauses": 24670
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 15.321,
+   "nvars": 16716,
+   "nclauses": 55276
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 29431,
+   "nclauses": 97551
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.359,
+   "nvars": 5134,
+   "nclauses": 16709
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 24101,
+   "nclauses": 79922
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.015,
+   "nvars": 12095,
+   "nclauses": 39670
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 25713,
+   "nclauses": 84976
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  }
+ ],
+ "natural/rev": [
+  {
+   "d": 1,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.004,
+   "nvars": 251,
+   "nclauses": 782
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.022,
+   "nvars": 1135,
+   "nclauses": 3646
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 0.03,
+   "nvars": 2615,
+   "nclauses": 8512
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "status": "UNSAT",
+   "solve_s": 0.063,
+   "nvars": 4631,
+   "nclauses": 15168
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.024,
+   "nvars": 1515,
+   "nclauses": 4842
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.833,
+   "nvars": 7299,
+   "nclauses": 23998
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 16187,
+   "nclauses": 53502
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.511,
+   "nvars": 5017,
+   "nclauses": 16316
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "status": "TIMEOUT",
+   "solve_s": 20.014,
+   "nvars": 23387,
+   "nclauses": 77522
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.012,
+   "nvars": 11781,
+   "nclauses": 38616
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.014,
+   "nvars": 25043,
+   "nclauses": 82716
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  }
+ ],
+ "arctic/fwd": [
+  {
+   "d": 1,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.004,
+   "nvars": 198,
+   "nclauses": 609
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.007,
+   "nvars": 340,
+   "nclauses": 1062
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 0.009,
+   "nvars": 481,
+   "nclauses": 1512
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "status": "UNSAT",
+   "solve_s": 0.013,
+   "nvars": 622,
+   "nclauses": 1962
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.037,
+   "nvars": 2811,
+   "nclauses": 8757
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.393,
+   "nvars": 4532,
+   "nclauses": 14314
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 2.619,
+   "nvars": 6253,
+   "nclauses": 19871
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "status": "UNSAT",
+   "solve_s": 12.573,
+   "nvars": 7974,
+   "nclauses": 25428
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 1.636,
+   "nvars": 10456,
+   "nclauses": 32735
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "status": "TIMEOUT",
+   "solve_s": 20.016,
+   "nvars": 16816,
+   "nclauses": 53324
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.012,
+   "nvars": 25894,
+   "nclauses": 81269
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.017,
+   "nvars": 51855,
+   "nclauses": 162987
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  }
+ ],
+ "arctic/rev": [
+  {
+   "d": 1,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.004,
+   "nvars": 204,
+   "nclauses": 629
+  },
+  {
+   "d": 1,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.008,
+   "nvars": 345,
+   "nclauses": 1079
+  },
+  {
+   "d": 1,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 0.01,
+   "nvars": 486,
+   "nclauses": 1529
+  },
+  {
+   "d": 1,
+   "b": 4,
+   "status": "UNSAT",
+   "solve_s": 0.014,
+   "nvars": 627,
+   "nclauses": 1979
+  },
+  {
+   "d": 2,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 0.036,
+   "nvars": 2743,
+   "nclauses": 8542
+  },
+  {
+   "d": 2,
+   "b": 2,
+   "status": "UNSAT",
+   "solve_s": 0.68,
+   "nvars": 4411,
+   "nclauses": 13926
+  },
+  {
+   "d": 2,
+   "b": 3,
+   "status": "UNSAT",
+   "solve_s": 3.419,
+   "nvars": 6079,
+   "nclauses": 19310
+  },
+  {
+   "d": 2,
+   "b": 4,
+   "status": "TIMEOUT",
+   "solve_s": 20.012,
+   "nvars": 7747,
+   "nclauses": 24694
+  },
+  {
+   "d": 3,
+   "b": 1,
+   "status": "UNSAT",
+   "solve_s": 1.505,
+   "nvars": 10122,
+   "nclauses": 31679
+  },
+  {
+   "d": 3,
+   "b": 2,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 16251,
+   "nclauses": 51515
+  },
+  {
+   "d": 3,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 3,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.013,
+   "nvars": 24987,
+   "nclauses": 78402
+  },
+  {
+   "d": 4,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 4,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 1,
+   "status": "TIMEOUT",
+   "solve_s": 20.019,
+   "nvars": 49954,
+   "nclauses": 156979
+  },
+  {
+   "d": 5,
+   "b": 2,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 3,
+   "status": "skipped (smaller b timed out)"
+  },
+  {
+   "d": 5,
+   "b": 4,
+   "status": "skipped (smaller b timed out)"
+  }
+ ]
+}

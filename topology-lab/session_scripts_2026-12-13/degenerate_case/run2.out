@@ -1,0 +1,7 @@
+ii class 0 e [4, 6, 8, 10, 12, 14, 16] N [7, 11, 15, 19, 23, 27, 31] incr/2 [2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+ii class 1 e [4, 6, 8, 10, 12, 14, 16] N [4, 6, 10, 14, 18, 22, 26] incr/2 [1.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+  i_r0 (01,20,20) pi=001 class 0: independent subfamilies of size 2 containing 1: [[0, 1], [0, 2], [0, 3]]
+  i_r2 (01,03,03,21) pi=1110 class 0: independent subfamilies of size 3 containing 1: [[0, 1, 2], [0, 1, 3], [0, 1, 4], [0, 2, 3], [0, 2, 4], [0, 3, 4]]
+  ii (02,31,30,12) pi=0001 class 0: independent subfamilies of size 3 containing 1: [[0, 1, 2], [0, 1, 3], [0, 1, 4], [0, 2, 3], [0, 2, 4]]
+  ii (02,31,30,12) pi=0001 class 1: independent subfamilies of size 3 containing 1: [[0, 1, 2], [0, 1, 3], [0, 1, 4], [0, 2, 3], [0, 2, 4], [0, 3, 4]]
+  iii (011,013,031,032) pi=0001 class 0: independent subfamilies of size 3 containing 1: [[0, 2, 3], [0, 2, 4], [0, 3, 4]]

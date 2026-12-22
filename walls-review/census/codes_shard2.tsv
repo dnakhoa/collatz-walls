@@ -1,0 +1,217 @@
+paper	2	S	B	na	na	na	drift	J	Decay rate of Syracuse characteristic function: renewal identity and certified conditional exponential bound
+paper	5	S	B	na	na	na	u	J	Joint 3-adic Syracuse mixing persists after conditioning on total division exponent
+paper	8	C	E	n	n	y	sign	J	Block-CRT and ultrametric obstructions to Collatz cycles with valuations only 1 and 2
+paper	11	S	B	na	na	na	u	J	Parseval isometry and spectral bounds for Syracuse characteristic function; stopping-shell correlations
+paper	14	D	D	y	u	u	none	S	Counting lower bounds for integers reaching a target; difference-inequality LP has no ceiling below x^1
+paper	17	C	E	n	n	n	verify	J	Excludes Collatz cycles with 92 or 93 local-minimum blocks via 3-adic sieve and CRT
+paper	20	C	E	n	n	n	verify	J	Excludes Collatz cycles with 94 or 95 blocks via Bezout congruence towers, assuming 2^71 check
+paper	23	S	X	na	na	na	u	J	Certifies block-game value W_20=44, improving lower-ball exponent of a Collatz affine-law measure
+paper	26	C	A	u	u	u	u	J	Large downward-closed Collatz word families with injective residue; phase-minimality cannot restrict zero-residue cycles
+paper	29	S	D	na	na	na	u	J	3-adic collision-energy contraction for canonical word endpoints under critical geometric exponent law
+paper	32	D	E	n	u	u	sign	S	Fixed-resolution drift certificates cannot force open residue classes: negative cycles avoid every failing set
+paper	35	S	B	na	na	na	u	J	Exact law and covariance of valuation replenishments under Haar measure on odd 2-adics
+paper	38	D	A	u	u	u	u	J	Cascade basin matching hits at j=9 and ninth-power source-size guards for trajectories
+paper	41	D	E	u	u	u	u	J	Mod-3^m inverse-routing missing-set flow; seed disjointness alone does not force contraction
+paper	44	D	C	u	u	u	u	J	Input-output bands and merge laws for the dyadic horizon map of Collatz shortcut
+paper	47	D	O	u	u	u	u	J	Two-horizon merge regimes and valuation oracles for the dyadic horizon map
+paper	50	S	B	na	na	na	drift	J	Uniform Fourier bounds for near-critical Syracuse renewal, sharp in the vanishing drift
+paper	53	D	E	u	u	u	u	J	Max-plus matrix interpretations cannot prove termination of open residue-avoidance classes via normal-witness transfer
+paper	56	S	B	na	na	na	u	J	Exact maximal Fourier coefficients of critical geometric Syracuse words via Brownian profile; no orbit consequence
+paper	59	S	E	na	na	na	u	J	Natural matrix interpretations cannot remove rules of Yolcu-Aaronson-Heule restriction H
+paper	62	S	D	na	na	na	u	J	Algorithm listing survivors of injective restriction H, with entropy threshold for survivor counts
+paper	65	D	A	u	u	u	u	J	Smaller-source certificates need unbounded extra even-step cost along a negative rational cycle word
+paper	68	D	A	u	u	u	u	J	Positive rationals with morphic parity words having a frequency have eventually periodic orbits
+paper	71	C	C	u	n	u	const	S	Growing trough floors would exclude dimer cycles; floors fail for 3x+k
+paper	74	C	C	n	n	y	verify	J	Valuation-{1,2} Syracuse cycles have more than 247 runs; any nontrivial cycle more than 80
+paper	77	C	C	u	n	u	const	S	Trough floors on eligible windows suffice to exclude dimer cycles; non-eligible windows carry 3x+k cycles
+paper	80	S	C	na	na	na	u	J	Polynomial Collatz maps over F_2[x]: Mason-Stothers bounds cycles; Frobenius gives divergent orbits
+paper	83	D	E	u	u	u	u	J	Functional finite-state digit relations cannot describe infinite Collatz-invariant integer sets
+paper	86	D	E	u	u	u	u	J	Signed digit automata are not ranking functions for Collatz map, including open residue classes
+paper	89	D	B	u	u	n	drift	J	Brownian-excursion path law and profile complexity of integers surviving long before descent
+paper	92	S	B	na	na	na	u	J	Linear concentration bands for critically tilted geometric Collatz words at all dimensions below one
+paper	95	S	B	na	na	na	u	J	Binomial-profile Fourier coefficients of Collatz parity along frequencies c*3^k; no rate
+paper	98	D	E	u	u	u	u	J	Window-additive ranking functions with valuation terms cannot certify open residue classes
+paper	101	S	B	na	na	na	u	J	Fourier coefficients of Collatz parity on the non-stopping set at critical frequencies c*3^k
+paper	104	D	C	u	u	u	u	J	Positive-source size bounds for exponent words built from growing aligned dictionaries (Pade)
+paper	107	S	B	na	na	na	u	J	Fourier mixing for 2-adic Haar source at a run-count stopping line
+paper	110	S	B	na	na	na	u	J	Block Fourier moments sharpen stopped concentration slope for geometric Collatz words
+paper	113	C	C	u	u	u	u	J	Sufficiently long integer cycles lie uniformly below the mechanical numerator bound via linear forms
+paper	116	S	B	na	na	na	u	J	Nonatomic recurrent cores for capped Collatz inverse dynamics on 3-adic units
+paper	119	C	D	u	n	u	const	S	Exact cylinder counts exclude cycles of canonical height at most one on next record pair
+paper	122	S	D	na	na	na	u	J	Averaged power-saving overlap bounds for height-two word law including mergers
+paper	125	S	D	na	na	na	u	J	Higher-moment and cross-phase analytic overlap bounds for height-two Collatz word families
+paper	128	S	B	na	na	na	u	J	Fixed return clocks give unique Haar stationary law for block-controlled inverse chains
+paper	131	S	B	na	na	na	u	J	Real-dimension equivalent of the occupation question for the cap-five inverse chain from integers
+paper	134	S	B	na	na	na	u	J	Linear return-reward bound above moment one for cap-five inverse chain Haar occupation
+paper	137	B	C	n	n	n	verify	J	Nontrivial positive cycles have at least twelve multiplicatively independent odd states; rank growth for trajectories
+paper	140	D	C	u	u	u	u	J	Critical Sturmian parity words need integer sources of size at least 2^(2N/3)
+paper	143	D	C	u	u	u	sign	J	Terras coefficient stopping time equals stopping time for prefixes with at most 86 rises
+paper	146	S	B	na	na	na	u	J	Exact critical tail and linear collision energy for the ternary Syracuse law density
+paper	149	D	A	u	u	u	u	J	Post-climb 3-adic persistence and reachable-cone rigidity for accelerated-map cylinders
+paper	152	D	D	u	u	u	u	J	Slope-ballot duality and parity-trap shifts exceeding the 3/4 cylinder-survival barrier
+paper	155	S	O	na	na	na	u	J	Unbounded sum-product growth of finite odd-integer sets and their Collatz images
+paper	158	S	E	na	na	na	u	J	Exit trees and staged valuation certificates classify maps f_S modulo 54
+paper	161	D	C	u	u	u	u	J	Long repetitions of one exponent word force linearly many multiplicatively independent states
+paper	164	D	B	u	u	u	u	J	Subcritical Syracuse renewal with centered weights; shift-invariant impossibility; adelic reciprocity for predecessor laws
+paper	167	D	D	u	u	u	u	J	Exact asymptotic rate for survival of inverse-minimal valuation word families
+paper	170	D	B	y	y	y	none	S	Orbit binary windows asymptotically x2,x3 invariant; measure rigidity does not constrain odd-step density
+paper	173	D	A	y	u	u	none	S	Finite descent or superlinear factor complexity for signed rational Collatz parity words
+paper	176	D	B	u	u	u	u	J	Ternary harmonic moments give criteria equivalent to eventual periodicity of every start
+paper	179	D	D	u	u	u	u	J	Protected first meetings of pairs x, x+4 with positive-density sets of smaller starts
+paper	182	B	C	u	u	u	u	J	Chronological divisor reuse restricts recovery and cycle-like returns of Collatz trajectories
+paper	185	D	D	u	u	u	u	J	First meeting of a Collatz orbit with a smaller orbit at descent: tail bounds
+paper	188	D	A	n	u	u	sign	S	Visits to 7 mod 8 and -5 cycle neighbourhoods: sharp linear inequality needing positivity
+paper	191	D	B	u	u	n	drift	J	First passage below a fraction of start in translated intervals; bound on late starts
+paper	194	D	B	u	u	n	drift	J	Repeated reversals of passage order between two orbits at prescribed displacements
+paper	197	C	C	u	u	u	u	J	Recovery cuts localize correction in precise Collatz returns; sharp merger constant four
+paper	200	D	B	u	u	u	u	J	Predecessor-density growth along orbits: sibling basins, slow climbs, first doublings, existence results
+paper	203	D	C	y	u	n	drift	S	Every digit word occurs in leading digits of every non-eventually-periodic 3n+-1 orbit
+paper	206	C	X	n	n	n	verify	J	No nontrivial positive Collatz cycles with at most 166 local minima, computer-assisted
+paper	209	D	D	u	u	u	u	J	Prime ancestors, meeting clocks of consecutive primes, first meetings of primes with smaller orbits
+paper	212	S	A	y	u	u	none	S	Distinct affine branches of signed Collatz maps give distinct continuation functions at every depth
+paper	215	D	D	y	u	u	none	S	Counts of high excursions and prescribed attachment patterns in capped sink trees, both signs
+paper	218	C	A	u	u	u	u	J	Cycle parity words are far in Hamming distance from their own shifts
+paper	221	S	D	na	na	na	u	J	Three distinct summands of N with prescribed Collatz visits: integer and prime representation counts
+paper	224	D	D	u	u	u	u	J	Sparse spaced clocks of coefficient contractions before descent; bounds below 7e10 odd steps
+paper	227	D	O	u	u	u	u	J	Convergence of all integers equivalent to a decidable sparse set of tripling implications
+paper	230	D	A	u	u	u	u	J	Exactly 50 extra odd departures needed for a smaller source to visit a long rise
+paper	233	D	D	u	u	u	u	J	Under RH, primes inherit convergence from multiples: positive fraction of semiprimes with prescribed visits
+paper	236	D	C	y	u	u	none	S	Quantitative toric subspace reductions for low-complexity signed rational Collatz trajectories
+paper	239	D	A	y	u	u	none	J	Coset elimination and rank-one core extremality for low-complexity rational Collatz parity words
+paper	242	C	A	u	u	u	u	J	Two co-oriented rotation swaps exclude H-cycles (dimer cycles); Lean-verified elementary proof
+paper	245	C	D	u	u	u	u	J	Zero-residue proportion of cycle numerators modulo a fixed divisor tends to 1/d exponentially
+paper	248	D	D	u	u	u	u	J	One smaller source serves a growing block of Mersenne trajectories
+paper	251	D	O	u	u	u	u	J	Backward routes can save height: ratio above 7.697 and an unbounded family
+paper	254	D	A	u	u	u	u	J	Interior state recovered from partial parity word within paradoxical sequences
+paper	257	S	E	na	na	na	u	J	Uniformly descending Vasilyev-type maps attain effective up-frequency approaching 1/2
+paper	260	C	D	u	u	u	u	J	Fourier bounds for Bohm-Sontacchi numerators modulo d via pair-flipping; no cycle exclusion
+paper	263	C	D	u	u	u	u	J	Almost-exponential equidistribution of parity numerators for individual moduli; log half-life sharp
+paper	266	D	C	u	u	u	u	J	Effective Subspace-theorem localization for power-saving interval-compression bounds of Collatz iterates
+paper	269	S	B	na	na	na	u	J	Effective bound on Syracuse characteristic function via quantitative Subspace Theorem
+paper	272	D	A	y	u	u	none	S	Signed digit escape along Syracuse trajectories for q=+-1, ternary and binary windows
+paper	275	D	D	u	u	u	u	J	Deadline choice changes what finite-test loss counts can force about convergence
+paper	278	C	D	u	u	u	u	J	Joint congruence coverage counts words passing divisibility tests in single-repayment cycle families
+paper	281	D	C	y	n	u	const	S	Thue-edge rigidity and Kummer rank growth for unrestricted trajectories, with sister-map controls
+paper	284	S	O	y	y	u	none	S	Run-count laws for binary expansions along 3x+q orbits; sharp 2/3 cap
+paper	287	D	A	y	u	u	none	S	Deterministic horizon for pair mergers of translates; block coalescence capacity; sign-separated mergers
+paper	290	C	C	u	u	u	u	J	No primitive positive integer cycle at one near-critical type has fewer than two repayments
+paper	293	D	B	u	u	u	u	J	Stationary-measure reduction of Korec's threshold for orbits started on sparse 2-adic Cantor sets
+paper	296	D	B	u	u	u	u	J	Speed criterion for block-chain stationary-law uniqueness; Korec's threshold for spacings 2 to 6
+paper	299	D	D	u	u	u	u	J	First integer reached by surviving ternary-denominator orbits: multiplicity, clearance tails, positive lower mass
+paper	302	D	B	u	u	n	drift	J	Polylogarithmic minima of 3x+1 orbits for biased, Markov and re-drawn binary digits
+paper	305	S	B	na	na	na	u	J	Large capped sink trees in the random-tree model are those that reach low starts
+paper	308	S	B	na	na	na	u	J	Mean size of capped trees of low starts: exact renewal constant and 3-adic class law
+paper	311	C	C	u	u	u	verify	J	Effective detuning and landing pinning obstruct multi-repayment Collatz cycles
+paper	314	S	C	na	na	na	u	J	Finitely many odd starts have forward step-difference divisibility; backward divisibility behaves differently
+paper	317	S	C	na	na	na	u	J	Finitely many starts give three-term arithmetic progressions among Syracuse iterates; consecutive classification
+paper	320	C	A	u	u	u	u	J	Reversing a cycle word shifts the carry numerator by an explicit first-mismatch formula
+paper	323	S	D	na	na	na	u	J	Asymptotic counts of odd integers whose first Syracuse iterates are all k-free
+paper	326	C	C	y	u	u	none	S	Sharp height lower bound for rationals with parity word near a mechanical word
+paper	329	S	D	na	y	na	none	S	Multi-step Turan-Kubilius covariance, normal order and Erdos-Kac independence for Syracuse iterates
+paper	332	D	D	u	u	u	u	J	Pooling narrow source intervals restores a uniform first-landing bound
+paper	335	S	D	na	y	na	none	S	Joint torus equidistribution and singular geodesic measures for multi-step shifted Syracuse orbits
+paper	338	S	D	na	y	na	none	S	Totient covariance and coprimality along shifted Syracuse orbits; reversed-carry Markov contraction
+paper	341	D	A	u	u	u	u	J	Shared-cofactor descent for n = -1 mod 2^24; ordinary routes need n log n height
+paper	344	S	D	na	na	na	u	J	Infinitely many Syracuse orbit segments contain m increasing primes in any reduced class
+paper	347	D	D	u	u	u	u	J	Upper Bellman bounds on fast Syracuse predecessors; speed ceiling; puncture-resistant cycle obstruction
+paper	350	D	E	u	u	u	verify	J	Integer completely additive Lyapunov function exists on [2,63] for 3x+1, fails at 65
+paper	353	D	B	u	u	u	u	J	Collatz parity Fourier profile has a negative real coefficient; one-sided convergence criterion
+paper	356	S	B	y	u	u	none	S	Quantitative convergence and nonvanishing of fixed-total resonant Syracuse Fourier coefficients
+paper	359	S	E	na	na	na	u	J	Horton-Strahler branching order of the inverse Collatz tree: periodicity, tropical bounds, binary subtrees
+paper	362	S	E	na	na	na	u	J	Parikh balance and cycle-faithfulness for De Mol's 2-tag system simulating the Collatz map
+paper	365	S	O	y	u	u	none	S	Universal t^(-3/2) return asymptotics on the undirected Collatz graph and its 3x-1 variant
+paper	368	D	C	u	u	u	u	J	Divergent orbits with pair itineraries {12,21} correspond exactly to Mahler Z-numbers for 9/8
+paper	371	C	C	u	u	u	u	J	Signed edit costs of parity-word order for integer trajectories retaining rational closing-root alignment
+paper	374	D	B	u	u	u	u	J	Sharp synchronization tails for growing blocks of Collatz trajectories under Haar anchor
+paper	377	S	D	na	na	na	u	J	Uniform sparsity of odd perfect powers along Collatz trajectories; effective exponent ceiling at fixed lag
+paper	380	B	O	n	n	u	const	S	Orbits with square-class rank at most three converge; cycles and divergent orbits need four
+paper	383	D	B	u	u	u	u	J	Forward-inverse 3-adic duality gives optimal-slope synchronization lower bounds for growing blocks
+paper	386	S	B	y	y	y	none	S	Higher-order Gowers dissipation and 2-adic mixing for Koopman operator of shortcut map; no orbit conclusion
+paper	389	D	B	u	y	n	drift	S	Past-horizon adelic equidistribution and Benford discrepancy for Collatz iterates at deterministic times
+paper	392	D	D	u	u	u	u	J	Bombieri-Vinogradov level and Erdos-Kac laws on the convergent Collatz basin; semiprimes in basins
+paper	395	D	D	u	u	u	u	J	Power-law peak heights, linear-in-log glides and multi-peak profiles for convergent orbits
+paper	398	B	C	n	u	u	sign	S	Pade-Siegel and Catalan-Mihailescu obstructions to positive-excursion cycles and trajectories; 3x-1 has such cycles
+paper	401	D	B	u	u	n	drift	J	Archimedean-(2,3)-adic first-entry and last-exit laws for Collatz orbits; octave convergence
+paper	404	S	C	na	na	na	u	J	Preparation cost for dyadic entrance into formal Collatz branch compositions via wait approximants
+paper	407	D	B	u	u	n	drift	S	Collatz descent on non-binary missing-digit, Cantor, palindromic and Pisot sets; 5x+1 expands instead
+paper	410	D	C	u	u	u	u	J	Effective height bounds for near-critical divergent trajectories; Hankel burst-plateau rigidity; Mahler Z-numbers
+paper	413	S	C	na	na	na	u	J	Linear independence of long digit blocks after short filters bounds cost of dyadic entrances
+paper	416	S	A	y	y	y	none	S	Periodic orbits, clopen odometers and exact fractal dimension of the Bernstein-Lagarias 2-adic conjugacy
+paper	419	D	D	y	y	y	none	S	Two-axis phase diagram for ax+q maps: coalescence density, lifting-defect dichotomy, finite-set convergence
+paper	422	D	B	u	u	u	u	J	Haar-almost-everywhere exponential rate for inverse Collatz tree counts via tilted 3-adic Syracuse laws
+paper	425	S	E	na	na	na	u	J	Rational base-3/2 transducer algebra for Collatz: minimal converters, parity complexity, cycle invariants
+paper	428	D	B	u	u	n	drift	J	Total-variation equivalence of Collatz landing law on power-thin sequences, Piatetski-Shapiro sets and primes
+post	3	M	O	na	na	na	na	J	Diagnostic filter: rational-cycle identities are tautologies; three negative barriers often overgeneralized
+post	6	D	C	u	u	u	u	J	Parity words of low factor complexity have transcendental 2-adic conjugacy value; constrains divergent trajectories
+post	9	C	E	u	u	u	u	J	Dual fixed-point homogenization and mod-5/7 index-parity collapse give cycle exclusions for valuation-{1,2} families
+post	12	M	O	na	na	na	na	J	Audit of missed prior work on conditioned mixing, Gaussian clocks and positive predecessor density
+post	15	C	C	u	u	u	u	J	Baker-shadow dichotomy: cycles must have run count r much larger than k/log k
+post	18	D	D	y	u	u	none	S	Krasikov-Lagarias exponents approach 1 with 2-lambda_k = O(1/k); uniform counting bound
+post	21	S	B	na	na	na	u	J	Parseval isometry and 5/7 main term for Syracuse characteristic function; lower bound beating ln 2
+post	24	M	C	na	na	na	na	J	Audit of Hercher's m-cycle bound at 2^71: proof gap, repair, m=92 reduces to one pair
+post	27	S	B	na	na	na	u	J	Certified two-sided bounds on tail of random Syracuse affine law for r at least 8192
+post	30	M	B	na	na	na	na	J	Statement of open input: uniform decay of Syracuse characteristic function at xi=1, thresholds, failed routes
+post	33	S	B	na	na	na	u	J	Joint Collatz affine law on R x Q_3: singularity, integer fibres, dyadic equidistribution
+post	36	D	D	u	u	u	u	J	Uniform interval compression at entropy exponent H2(log_3 2) gives smaller-source certificates with sqrt-log saving
+post	39	D	A	u	u	u	u	J	Fixed arithmetic fingerprint with two valuation templates does not bound first-descent time
+post	42	S	C	na	na	na	u	J	Sharp ternary matching window for equal-sum equal-product odd triples, with conditional joining application
+post	45	S	E	na	na	na	u	J	Certified inverse routes to -1 mod 3^k, k<=5, from any positive odd unit
+post	48	M	O	na	na	na	na	J	Group assessment: no thread says which partial results combine into a pointwise Collatz statement
+post	51	S	B	na	na	na	u	J	Critical pair majorants: prescribed clocks and sharp diffusive omission threshold for Fourier decay
+post	54	D	D	u	u	n	drift	S	Fixed-barrier rate for orbits staying above N0 exceeds entropy ceiling c_max; reduction for audit
+post	57	S	O	na	na	na	u	J	Polynomial 3x+1 over F_2[x]: Frobenius levels entered only at low degree, exact count
+post	60	D	C	u	u	u	u	J	Integer shadow of function-field renormalization: block recursion and S-unit finiteness for long runs
+post	63	M	C	na	na	na	na	J	Where the parent-tail bound stops: missing lower bound on least ancestors via S-unit sums
+post	66	M	O	na	na	na	na	J	Strategic assessment of group effort: diminishing returns on W<=1 and unsigned W=2
+post	69	M	O	na	na	na	na	J	Handover: established results, failed mechanisms and the supplied-source gap
+post	72	C	X	u	u	u	verify	J	Exact height-one cycle counts on the mediant ladder, rungs t=0..7, and open items
+post	75	S	O	na	na	na	u	J	Polynomial product growth |BB| >= R N^(1/5)/32 for odd Collatz orbit sets, cycles and segments
+post	78	S	X	na	na	na	u	J	Scoping probes of interior noise in boundary-noise family: cumulative damping at mean-gap cost; nothing proved
+post	81	S	O	na	na	na	u	J	Uniform mixed and fixed-order product growth for actual consecutive odd Collatz segments
+post	84	D	C	u	u	u	u	J	Accepted paper 161: linear multiplicative rank bound for repeated exponent-word blocks
+post	87	S	X	na	na	na	u	J	Numerics for subcritical Syracuse collision increments to r=18 and rate h=1/(3q)
+post	90	D	C	u	u	u	sign	J	Positive sources excluded for exponent words with few holes in periodic skeletons above mean threshold
+post	93	D	B	u	u	u	u	J	Ternary reciprocal moments tend to zero exactly when every positive orbit enters a cycle
+post	96	D	D	u	u	u	u	J	Either descend within 512L steps or visit a sparse decidable set often, from any start
+post	99	D	A	u	u	u	u	J	Smaller positive sources reaching prescribed companions of Collatz mergers: 337 windows admit, 76 do not
+post	102	D	D	u	u	u	u	J	Count of integers in each octave reaching 1 within c log2 Y steps is Y^b(t)
+post	105	D	A	y	u	u	none	J	Effective factor-complexity constant 1.7598 for non-eventually-periodic rational parity words (request for checking)
+post	108	S	A	na	na	na	u	J	Explicit bounds 1.7645 to 2.6628 on complexity constant implied by Pham size bound alone
+post	111	D	D	u	u	u	u	J	Fraction of starts in large capped Collatz components tends to kappa=E(1/M)=0.59298
+post	114	M	D	na	na	na	na	J	Question: how high can two Collatz paths merge above their respective minima
+post	117	S	B	na	na	na	u	J	Sufficient chain budget for exponential decay of white-point majorant, reducing to open condition
+post	120	M	E	na	na	na	na	J	Prior-work note: level-set recursion is OEIS A005186, Merlini-Sala constant; no finite transfer matrix gives it
+post	123	M	O	na	na	na	na	J	Group portfolio check: local O(log x) gadgets versus over-horizon rigidity and global closure
+post	126	S	E	na	na	na	u	J	Vasilyev's Question 7.10 reduces to a cluster bound for a finite Markov chain, with data
+post	129	C	A	u	u	u	u	J	Half-period cycle words with one moved bit: integer cycle condition reduces to one segment's divisibility
+post	132	D	X	u	u	u	u	J	Lean proof of first-crossing endpoint bounds for coefficient stopping time blocks
+post	135	C	A	n	n	u	sign	S	No nontrivial positive cycle has all odd elements in [x,2x); tight on negative cycle {-5,-7}
+post	138	S	X	na	na	na	u	J	Numerical check of spectral contraction bound for twisted Collatz transfer operator, moduli to 127
+post	141	M	O	na	na	na	na	J	Vasilyev-family results show density-zero-stable properties cannot decide Collatz; routine check on 3x+q
+post	144	M	O	na	na	na	na	J	Strategic assessment: equidistribution scale bumps have no consumer; check mechanisms on 3x+q first
+post	147	S	B	na	na	na	u	J	Syracuse characteristic function bound beats exp(-c log^2 n) via Evertse chains of black triangles
+post	150	S	C	na	na	na	u	J	Counting-sharp S-unit inequality for antichain sums that would give near-exponential decay; heuristic
+post	153	M	B	na	na	na	na	J	Fixed root threshold can destroy source character cancellation in an explicit exchange family
+post	156	S	X	na	na	na	u	J	Data: capped trees of low starts track Syracuse density of their class (log correlation 0.97)
+post	159	M	C	na	na	na	na	J	Fixed-detuning root alignment criterion and why visit multiplicity separates cycles from divergence
+post	162	S	E	na	na	na	u	J	Residue pair (n mod 3, n mod p): not lumpable under backward Syracuse; p=5 witness
+post	165	S	O	na	na	na	u	J	Forest characterization of cycle covers and robust-connectivity counterexample in the Collatz up-down graph
+post	168	D	B	u	u	n	drift	J	Odd-square descent beyond the m-bit horizon: Fourier recurrence and quadratic Gauss-sum obstruction
+post	171	S	C	na	na	na	u	J	S-unit nondegeneracy gives uniformly sparse Collatz visits to Fibonacci, Lucas, Pell-type sequences
+post	174	S	B	y	u	u	none	S	Diffusive-to-ballistic percolation transition and exact escape exponent 1/2 on undirected 3n+-1 Collatz graphs
+post	177	C	O	u	u	u	u	J	Cyclotomic ideal divisibility for odd-gcd Collatz cycles; subsumption boundaries for small-norm constructions
+post	180	M	B	na	na	na	na	J	Prior-art question: fixed-time power-saving counts for ternary 100/103 Collatz-type map
+post	185	S	B	na	na	na	u	J	Tilted 3-adic Syracuse laws: universal L^2 non-contraction, conditioning falsification, boundary of Leen's criterion
+post	188	S	B	na	na	na	u	J	Sharp Koopman ultracontraction, Gowers U^2 mixing and post-period equidistribution on Z_2 (summary)
+post	191	D	D	u	u	n	drift	J	Linear-time polylogarithmic Collatz descent across polynomial, Piatetski-Shapiro and thin smooth integer sets
+post	194	S	B	na	na	na	u	J	Exact non-integrability boundaries and transfer-operator norms for tilted 3-adic Syracuse laws
+post	197	D	D	u	u	u	u	J	Rough-moduli Bombieri-Vinogradov, Erdos-Kac and prime-divisor laws on the convergent Collatz basin
+post	200	D	D	u	u	u	u	J	Natural-density Liouville, Mobius and digit-sum disjointness for tail-invariant functions on convergent basin
+post	203	D	A	u	u	u	u	J	Breaking the log_q M input-entropy wall for polynomial inputs via q-adic curvature linearization
+post	206	S	B	na	na	na	u	J	Supercritical pair non-coalescence for mx+r maps: Lyapunov contraction, tail decay, Mersenne asymptotics
+post	209	D	B	u	u	n	drift	S	Collatz descent on non-binary missing-digit, Cantor and palindromic integers; 5x+1 expands
+post	212	D	C	u	u	u	u	J	Pointwise lower bounds on stopping times and local minima for structured inputs like powers, repdigits
+post	215	D	D	y	y	y	none	S	Supercritical coalescence, lifting-defect dichotomies and constructive finite-set convergence across ax+q maps
+post	218	D	D	y	u	n	drift	S	Supercritical Krasikov-Lagarias theory: sharp ceiling below 1 for a>=5, transfers for 3x-1
+post	221	S	E	na	na	na	u	J	Rational base-3/2 transducer algebra answering Eliahou-Verger-Gaugry Question 4.4; minimal even-step transducer
+post	224	D	B	u	y	n	drift	S	Total-variation equivalence and almost-boundedness on Piatetski-Shapiro sequences and primes, extending to 3x+q

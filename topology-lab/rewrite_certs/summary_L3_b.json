@@ -1,0 +1,50 @@
+{
+ "natural:5:1:fwd": {
+  "status": "TIMEOUT",
+  "solve_s": 180.017,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 25713,
+  "nclauses": 84976
+ },
+ "arctic:5:1:fwd": {
+  "status": "TIMEOUT",
+  "solve_s": 180.008,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 51855,
+  "nclauses": 162987
+ },
+ "natural:3:2:rev": {
+  "status": "TIMEOUT",
+  "solve_s": 180.016,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 23387,
+  "nclauses": 77522
+ },
+ "arctic:3:3:fwd": {
+  "status": "TIMEOUT",
+  "solve_s": 180.008,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 23176,
+  "nclauses": 73913
+ },
+ "natural:4:2:fwd": {
+  "status": "TIMEOUT",
+  "solve_s": 180.012,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 55539,
+  "nclauses": 184830
+ },
+ "arctic:4:2:fwd": {
+  "status": "TIMEOUT",
+  "solve_s": 180.012,
+  "timeout": 180,
+  "solver": "kissat",
+  "nvars": 41620,
+  "nclauses": 132235
+ }
+}

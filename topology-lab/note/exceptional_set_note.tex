@@ -1,0 +1,844 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setup}[theorem]{Setup}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hgt}{\mathrm{ht}}
+\DeclareMathOperator{\Low}{Low}
+\DeclareMathOperator{\Bin}{Bin}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\E}{\mathbf{E}}
+
+\title[Ballot residues and the exceptional set]{Ballot residues, Syracuse sums over ballot classes,\\ and the exceptional set of the $3x+1$ stopping time}
+% \author{}
+\date{}
+
+
+
+\begin{document}
+\begin{abstract}
+Let $E(X)$ be the number of $n\le X$ whose $3x+1$ trajectory never falls below $n$. The classical bound is $E(X)\ll X^{1-\eta}$ with $\eta=1-H_2(\log_3 2)=0.05004\ldots$. We give an exact recursion for the number $|S_K|$ of residues modulo $2^K$ whose coefficient stopping time exceeds $K$ and deduce $|S_K|\asymp 2^{(1-\eta)K}K^{-3/2}$, hence $E(X)\ll X^{1-\eta}(\log X)^{-3/2}$. Assuming one published lower bound for linear forms in two $3$-adic logarithms (due to Bugeaud and Laurent, used here in the form quoted by later authors), we prove an effective bound $\exp(-c_*\log K/\log\log K)$ for normalised Fourier sums of Syracuse residues over a ballot class, and deduce that the ballot residues are equidistributed in $[0,2^K)$ at every large length with an explicit rate, and that $E(X)\ll X^{1-\eta}(\log X)^{-3/2}\exp(-c'\log\log X/\log\log\log X)$. Nothing is claimed about any individual integer.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The setting}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. The \emph{stopping time} of $n\ge1$ is $\sigma(n)=\min\{t\ge1:T^t(n)<n\}$ ($\sigma(n)=\infty$ if there is no such $t$); the $3x+1$ conjecture is equivalent to $\sigma(n)<\infty$ for every $n\ge2$. Put
+\[
+E(X)=\#\{1\le n\le X:\ \sigma(n)=\infty\}.
+\]
+For $t\ge1$ let $a_t(n)$ be the number of odd integers among $n,T(n),\dots,T^{t-1}(n)$. The \emph{coefficient stopping time} is $\sigma_c(n)=\min\{t\ge1:3^{a_t(n)}<2^t\}$ (never $3^{a}=2^t$); one has $\sigma_c(n)\le\sigma(n)$ (see \eqref{eq:formula1} below). Let $H_2(p)=-p\log_2p-(1-p)\log_2(1-p)$ and
+\[
+\eta=1-H_2(\log_3 2)=0.05004447\ldots .
+\]
+A residue $r\in[0,2^K)$ is a \emph{ballot residue} if $3^{a_t(r)}>2^t$ for $1\le t\le K$; let $S_K$ be the set of ballot residues modulo $2^K$ ($|S_0|=1$). Since $a_t(n)$ for $t\le K$ depends only on $n\bmod 2^K$ (Lemma~\ref{lem:parity}), $\sigma_c(n)>K$ if and only if $n\bmod 2^K\in S_K$. The bound $|S_K|\le 2^{(1-\eta)K}$ gives the classical estimate $E(X)\ll X^{1-\eta}$, which is Theorem~F of Lagarias's survey \cite{Lag85}; Lagarias calls it the sharpest known result on the size of the exceptional set. (The sequence $|S_K|$ is OEIS A076227 \cite{OEIS}.)
+
+\subsection{Results}
+Let $N_k=\#\{w\in\{0,1\}^k: 3^{|w|}>2^k\}=\sum_{\alpha>k\log_32}\binom k\alpha$, where $|w|$ is the number of ones of $w$.
+
+\begin{mainthm}[unconditional]\label{thm:A}
+\textup{(a)} For $K\ge1$, $\ K|S_K|=\sum_{k=1}^{K}N_k\,|S_{K-k}|$.
+
+\textup{(b)} There are constants $0<c<C$ with $c\,K^{-3/2}\le |S_K|\,2^{-(1-\eta)K}\le C\,K^{-3/2}$ for all $K\ge1$.
+
+\textup{(c)} $E(X)\ll X^{1-\eta}(\log X)^{-3/2}$.
+\end{mainthm}
+
+Parts (a) and (b) are elementary. Part (c) uses, in addition, a lower bound $|t\log2-a\log3|\ge t^{-O(1)}$ (Theorem~\ref{thm:R}(iii) and Remark~\ref{rem:rhin}); see Section~\ref{sec:EX}.
+
+For the next statements we need some notation, which is recalled in Sections~\ref{sec:address}--\ref{sec:lowest}. A word $w\in\{0,1\}^t$ (the letter $1$ marking an odd step) is \emph{ballot} if $3^{a_\tau(w)}>2^\tau$ for $1\le\tau\le t$, where $a_\tau(w)$ is the number of ones among its first $\tau$ letters. For integers $t\ge1$ and $\alpha$ with $3^\alpha>2^t$, $B(t,\alpha)$ is the set of ballot words of length $t$ with $\alpha$ ones. For a word $w$ of length $t$, $r(w)\in[0,2^t)$ is the integer whose first $t$ parities are $w$, and $x(w)=T^t(r(w))$; for $w$ with $\alpha$ ones, $0\le x(w)<3^\alpha$ (Theorem~\ref{thm:address}). For $\xi\in\Z/3^\alpha\Z$ put
+\[
+F_{t,\alpha}(\xi)=\sum_{w\in B(t,\alpha)} e\Big(\frac{\xi\,x(w)}{3^\alpha}\Big),\qquad e(y)=e^{2\pi i y};
+\]
+for integers $h$ and $s$, $F_{t,\alpha}(h2^s)$ means $F_{t,\alpha}$ at the class of $h\cdot 2^s$, where $2^s$ for $s<0$ is the inverse of $2^{|s|}$ modulo $3^\alpha$.
+
+The theorem below assumes the inequality
+
+\smallskip
+\noindent\textbf{(P)} \emph{For all integers $B\ge1$, $h'\ge1$ coprime to $6$ and $m$ coprime to $6$,}
+\[
+v_3\big(2^Bm-h'\big)\le 5430\cdot\log\max(|m|,h',3)\cdot\big(\log\max(B,3)\big)^2 .
+\]
+(P) is the specialisation of a theorem of Bugeaud and Laurent \cite{BL96} on linear forms in two $p$-adic logarithms; its sources are discussed in Section~\ref{sec:padic}.
+
+\begin{mainthm}[effective, given (P)]\label{thm:B}
+Assume \textup{(P)}. There is an effectively computable absolute constant $c_*>0$ \textup{(}one may take $c_*=4\cdot10^{-9}$\textup{)}, and for every $A\ge1$ an effectively computable $K_0(A)$, such that for all $K\ge K_0(A)$, all $h=3^eh'\le K^A$ with $h'\ge1$ coprime to $6$, and all integers $t,s,\alpha$ with
+\[
+K-\sqrt K\le t\le K,\qquad |s|\le\sqrt K,\qquad 0<\alpha\log_23-t<3,
+\]
+we have
+\[
+\big|F_{t,\alpha}(h\,2^s)\big|\le |B(t,\alpha)|\,\exp\Big(-c_*\frac{\log K}{\log\log K}\Big).
+\]
+\end{mainthm}
+
+The classes with $0<\alpha\log_23-t<1$ are the \emph{lowest classes}; they are the ones that occur in the application, but the theorem is stated, and proved, for the band $0<\alpha\log_23-t<3$.
+
+Let $\mu_K$ be the uniform probability measure on the points $r/2^K$, $r\in S_K$, and for $K\ge0$, $j\ge0$ let
+\begin{gather*}
+\hat\mu_K(l)=\frac1{|S_K|}\sum_{r\in S_K}e\Big(\frac{lr}{2^K}\Big),\qquad D_K=\sup_{I\subset[0,1)}\big|\mu_K(I)-|I|\big|,\\
+W(K,j)=\#\{0\le n<2^K:\ \sigma_c(n)>K+j\},
+\end{gather*}
+the supremum being over intervals; $W(K,j)$ is the number of integers of at most $K$ bits whose ballot path continues $j$ steps past their bit length.
+
+\begin{mainthm}[consequences, given (P)]\label{thm:C}
+Assume \textup{(P)} and put $\delta_K=\exp(-c_*\log K/\log\log K)$ with $c_*$ as in Theorem~\ref{thm:B}. For every $A\ge1$ there is an effectively computable $K_0'(A)$ such that for all $K\ge K_0'(A)$:
+\begin{enumerate}
+\item[(a)] $|\hat\mu_K(l)|\le 3\,l\,\delta_K$ for $1\le l\le K^A$;
+\item[(b)] $D_K\le C\sqrt{\delta_K}$, and $W(K-j,j)=\big(2^{-j}+O(\sqrt{\delta_K})\big)|S_K|$ for $0\le j\le K$, with $C$ and the implied constant absolute;
+\item[(c)] $E(X)\le C\,X^{1-\eta}(\log X)^{-3/2}\exp\big(-c'\log\log X/\log\log\log X\big)$ for $X\ge X_0$, where $c'=\eta c_*/3$ and $X_0$ is effective.
+\end{enumerate}
+\end{mainthm}
+
+Part (b) says that the first-order ``coin model'' value $2^{-j}|S_K|$ of the number of integers below $2^{K-j}$ with $\sigma_c>K$ is correct at every large length; it is informative for $j\le c\log K/\log\log K$. Part (c), like Theorem~\ref{thm:A}(c), also uses Theorem~\ref{thm:R}(iii).
+
+\subsection{What is not claimed}
+\begin{itemize}
+\item Nothing is said about any single integer. All statements concern the distribution of the set $S_K$, or the size of the exceptional set.
+\item The saving over Theorem~\ref{thm:A}(c) in Theorem~\ref{thm:C}(c) is the factor $(\log X)^{-c'/\log\log\log X}$, which tends to zero more slowly than any fixed power of $\log X$.
+\item The constants are of no practical size: $c_*=4\cdot10^{-9}$, so the bound of Theorem~\ref{thm:B} is below $\tfrac12$ only when $\log K/\log\log K>10^8$, and $K_0(A)$ is astronomically large.
+\item Numerically, the truth appears to be square-root cancellation, which would give a power saving in $X$ (Section~\ref{sec:verif}). Nothing of that kind is proved here.
+\end{itemize}
+
+\subsection{Plan}
+Section~\ref{sec:address} sets up parity words and the address identity. Section~\ref{sec:size} proves Theorem~\ref{thm:A}(a),(b). Section~\ref{sec:EX} reduces $E(X)$ to Fourier coefficients of $\mu_K$ and these to sums over lowest classes, and proves Theorem~\ref{thm:A}(c). Sections~\ref{sec:lowest}--\ref{sec:prefix} prepare the proof of Theorem~\ref{thm:B}, given in Section~\ref{sec:proofB}; Theorem~\ref{thm:C} is proved in Section~\ref{sec:proofC}. Section~\ref{sec:remarks} contains remarks and Section~\ref{sec:verif} the verification status. Appendix~\ref{app:map} gives the correspondence with the numbering of the working document from which the results are taken.
+
+\subsection*{Conventions}
+$\log$ is the natural logarithm; $\norm{y}$ is the distance from $y$ to the nearest integer; $v_p$ is the $p$-adic valuation; $|I|$ is the length of an interval and $|S|$ the cardinality of a finite set. The symbol $B(t,\alpha)$ (with arguments) is a ballot class; a plain $B$ is an integer exponent. Calligraphic letters $\cB,\cE,\dots$ are events. $C_1,C_2,\dots$ are absolute positive constants, fixed where introduced.
+
+\section{Parity words and the address identity}\label{sec:address}
+
+A \emph{word} of length $K$ is $w=w_0w_1\cdots w_{K-1}\in\{0,1\}^K$. Let $a_t(w)$ be the number of ones among $w_0,\dots,w_{t-1}$, $a=a(w)=a_K(w)$, and $k_0<k_1<\dots<k_{a-1}$ the positions of the ones. The parity word of length $K$ of an integer $n\ge0$ is $(T^i(n)\bmod 2)_{0\le i<K}$.
+
+\begin{lemma}\label{lem:parity}
+\textup{(a)} If $n$ has parity word $w$ of length $K$, then $2^KT^K(n)=3^{a}n+C_w$ with $C_w=\sum_{i=0}^{a-1}3^{a-1-i}2^{k_i}$.
+\textup{(b)} The map $n\bmod 2^K\mapsto$ \textup{(}parity word of length $K$\textup{)} is a well-defined bijection $\Z/2^K\Z\to\{0,1\}^K$.
+\end{lemma}
+
+\begin{proof}
+(a) By induction on $t$, $T^t(n)=(3^{a_t}n+C_t)/2^t$ with $C_{t+1}=C_t$ after an even step and $C_{t+1}=3C_t+2^t$ after an odd one; unrolling gives $C_K=C_w$. (b) is classical (Terras \cite{Ter76}, Everett; it is Theorem~B of \cite{Lag85}).
+\end{proof}
+
+Writing $c_t=C_t/3^{a_t}=\sum_{i<a_t}2^{k_i}/3^{i+1}$, part (a) reads
+\begin{equation}\label{eq:formula1}
+T^t(n)=\frac{3^{a_t}}{2^t}\,(n+c_t),\qquad c_t\ge0;
+\end{equation}
+so $T^t(n)<n$ forces $3^{a_t}<2^t$, which is $\sigma_c(n)\le\sigma(n)$.
+
+For a word $w$ of length $K$ let $r(w)\in[0,2^K)$ be the unique integer with parity word $w$, and
+\[
+x(w)=T^K(r(w)),\qquad u(w)=\frac{x(w)}{3^{a}} .
+\]
+The set $B(K)$ of ballot words of length $K$ is in bijection with $S_K$ by $w\mapsto r(w)$, and $\sigma_c(n)>K$ exactly when the parity word of length $K$ of $n$ is ballot.
+
+\begin{theorem}[address identity]\label{thm:address}
+For every $w\in\{0,1\}^K$:
+\begin{enumerate}
+\item[(a)] $2^Kx(w)-3^ar(w)=C_w$;
+\item[(b)] $0\le x(w)<3^a$; so $x(w)$ is the least non-negative residue of $C_w2^{-K}$ modulo $3^a$;
+\item[(c)] with the gaps read from the end, $b_1=K-k_{a-1}$ and $b_m=k_{a-m+1}-k_{a-m}$ for $2\le m\le a$,
+\[
+x(w)\equiv\sum_{m=1}^{a}3^{m-1}2^{-(b_1+\dots+b_m)}\pmod{3^a},
+\]
+which is the Syracuse sum of Tao \cite{Tao22} on the reversed gap sequence;
+\item[(d)] if $w$ is ballot, then $\dfrac{1}{3\cdot2^K}\le u(w)-\dfrac{r(w)}{2^K}\le\dfrac{a}{3\cdot2^K}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is Lemma~\ref{lem:parity}(a) for $n=r(w)$.
+
+(b) Induction on $K$; for $K=0$, $x=r=0<1$. Let $w'$ have length $K+1$, $r'=r(w')<2^{K+1}$, and let $w$ be its first $K$ letters, $r=r(w)=r'\bmod 2^K$, so $r'=r+m2^K$ with $m\in\{0,1\}$. Since $r'$ and $r$ have the same parity word of length $K$, (a) gives $T^K(r')=x(w)+m3^a\le 2\cdot3^a-1$ by the induction hypothesis. If the next step is even, $T^K(r')$ is even, hence at most $2\cdot3^a-2$, and $T^{K+1}(r')\le3^a-1$. If it is odd, $T^{K+1}(r')\le(3(2\cdot3^a-1)+1)/2=3^{a+1}-1$.
+
+(c) The term $i$ of $C_w2^{-K}$ is $3^{a-1-i}2^{-(K-k_i)}$; put $m=a-i$ and note $b_1+\dots+b_m=K-k_{a-m}$.
+
+(d) By (a), $u-r/2^K=C_w/(3^a2^K)=2^{-K}\sum_i2^{k_i}/3^{i+1}$. A ballot word starts with an odd step ($3^{a_1}>2$), so $k_0=0$ and the term $i=0$ is $1/3$. For $i\ge1$ the ballot condition at $t=k_i$, where $a_t=i$, gives $3^i>2^{k_i}$, so the term is below $1/3$.
+\end{proof}
+
+Part (d) says that on ballot words the $2$-adic address $r/2^K$ and the $3$-adic address $x/3^a$ are the same real number up to $K/2^K$: the position of a ballot residue in $[0,2^K)$ is the archimedean position of a Syracuse residue in $[0,3^a)$.
+
+\begin{proposition}\label{prop:W}
+For $K,j\ge1$ and $K'=K+j$,
+\begin{multline*}
+\#\{w\in B(K'):u(w)<2^{-j}\}\le W(K,j)=\#\{w\in B(K'):r(w)<2^K\}\\
+\le\#\Big\{w\in B(K'):u(w)<2^{-j}+\frac{K'}{3\cdot2^{K'}}\Big\}.
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+$n\mapsto$ (its parity word of length $K'$) is a bijection from $[0,2^{K'})$ to $\{0,1\}^{K'}$, and $\sigma_c(n)>K'$ iff that word is ballot; so $W(K,j)$ counts the ballot words of length $K'$ with $r(w)<2^K$, that is $r(w)/2^{K'}<2^{-j}$. Apply Theorem~\ref{thm:address}(d), with $a\le K'$.
+\end{proof}
+
+So the count $W$ is an equidistribution question for Syracuse residues over the ballot set; the bound $W(K,j)\le|S_K|$ is what one gets from knowing nothing about $u$.
+
+\section{The size of the ballot set}\label{sec:size}
+
+Give the letter $1$ the weight $\log3-\log2$ and the letter $0$ the weight $-\log2$; for a word $u$ let $\Sigma_j(u)$ be the sum of its first $j$ weights ($\Sigma_0=0$). Then $\Sigma_j(u)=a_j(u)\log3-j\log2$, and $u$ is ballot iff $\Sigma_j(u)>0$ for $1\le j\le|u|$, where $|u|$ here is the length.
+
+\begin{lemma}[cycle lemma]\label{lem:cycle}
+If $3^\alpha>2^s$ then $|B(s,\alpha)|\ge\binom s\alpha/s$.
+\end{lemma}
+
+\begin{proof}
+A word with $\alpha$ ones has positive total weight. Rotating it to start just after the last position where the partial sum is minimal makes all partial sums positive, so every cyclic class contains a ballot word, and a class has at most $s$ elements.
+\end{proof}
+
+\begin{theorem}\label{thm:recursion}
+With $|S_0|=1$,
+\[
+\sum_{K\ge0}|S_K|z^K=\exp\Big(\sum_{n\ge1}\frac{N_n}{n}z^n\Big),\qquad\text{equivalently}\qquad K|S_K|=\sum_{k=1}^KN_k|S_{K-k}|\quad(K\ge1).
+\]
+\end{theorem}
+
+\begin{proof}
+Call $j\ge1$ a \emph{record} of $u$ if $\Sigma_j>\Sigma_i$ for all $0\le i<j$; let $L_n$ be the set of words of length $n$ for which $n$ is a record, and $\rho(u)$ the number of records of $u\in L_n$.
+
+\emph{Step 1 (reversal).} For the reversed word $\bar u$, $\Sigma_j(\bar u)=\Sigma_n(u)-\Sigma_{n-j}(u)$, so $n$ is a record of $\bar u$ iff $\Sigma_t(u)>0$ for $1\le t\le n$. Hence $|S_n|=|L_n|$.
+
+\emph{Step 2 (cutting at records).} Let $f_m$ be the number of words of length $m\ge1$ with $\Sigma_j\le0$ for $0<j<m$ and $\Sigma_m>0$, and $F(z)=\sum_mf_mz^m$. Between two consecutive records the partial sums stay at or below the earlier record value, and each record exceeds the one before; so cutting $u\in L_n$ at its records writes it as a concatenation of $\rho(u)$ words counted by $f$, and conversely the records of such a concatenation are exactly the junctions. Hence $\#\{u\in L_n:\rho(u)=r\}=[z^n]F^r$, and as formal power series
+\[
+\sum_{n\ge0}|L_n|z^n=\frac1{1-F},\qquad\sum_{n\ge1}\Big(\sum_{u\in L_n}\frac1{\rho(u)}\Big)z^n=\sum_{r\ge1}\frac{F^r}{r}=\log\frac1{1-F}.
+\]
+
+\emph{Step 3 (cyclic lemma): $\sum_{u\in L_n}1/\rho(u)=N_n/n$.} Fix $w$ of length $n$ with $\Sigma_n(w)>0$ and extend it periodically, so that $\Sigma_{t+n}=\Sigma_t+\Sigma_n(w)>\Sigma_t$. Let $R$ be the set of records of the infinite word.
+\begin{enumerate}
+\item[(i)] For $t\ge n$: $t\in R\iff t+n\in R$. If $t+n\in R$ and $i<t$, then $\Sigma_t-\Sigma_i=\Sigma_{t+n}-\Sigma_{i+n}>0$. If $t\in R$: for $n\le i<t+n$, $\Sigma_{t+n}-\Sigma_i=\Sigma_t-\Sigma_{i-n}>0$; for $i<n$, $\Sigma_i<\Sigma_t<\Sigma_{t+n}$. So every window $[m,m+n)$ with $m\ge n$ contains the same number $r(w)$ of records, and $r(w)\ge1$ because $\Sigma_t\to\infty$.
+\item[(ii)] For $0\le i<n$ let $w^{(i)}=w_{i+1}\cdots w_{i+n}$ (letters of the periodic extension, indexed from $1$). Since $\Sigma_j(w^{(i)})=\Sigma_{i+j}-\Sigma_i$, the index $j$ is a record of $w^{(i)}$ iff $\Sigma_{i+j}>\Sigma_s$ for $i\le s<i+j$. For $j=n$ the remaining $s<i$ are automatic ($\Sigma_s<\Sigma_{s+n}$ and $i\le s+n<i+n$), so $w^{(i)}\in L_n\iff i+n\in R$. If $i+n\in R$, then every $s<i+n$ has $\Sigma_s<\Sigma_{i+n}$, so adding $\Sigma_n(w)$ shows that $j$ is a record of $w^{(i)}$ iff $i+n+j\in R$. Hence exactly $r(w)$ of the $n$ rotations lie in $L_n$, and each of them has exactly $r(w)$ records.
+\item[(iii)] Count the pairs $(w,i)$ with $\Sigma_n(w)>0$, $0\le i<n$, $w^{(i)}\in L_n$, each with weight $1/r(w)$. Summing over $w$ first gives $N_n$ by (ii). Summing over $u=w^{(i)}$ first: each $u\in L_n$ arises from exactly one $w$ for each $i$, with $\Sigma_n(w)=\Sigma_n(u)>0$ and $r(w)=\rho(u)$, so the total is $n\sum_{u\in L_n}1/\rho(u)$. Counting pairs, not distinct rotations, makes periodic words harmless.
+\end{enumerate}
+
+\emph{Step 4.} By Steps 2 and 3, $\log\frac1{1-F}=\sum_nN_nz^n/n$, and by Step 1, $\sum_K|S_K|z^K=\frac1{1-F}$. The recursion is the logarithmic derivative.
+\end{proof}
+
+This is the combinatorial form of Sparre Andersen's identity for sums of independent variables \cite{SA53,Spi56,Fel71}. Only strict inequalities are used; the irrationality of $\log_23$ is not needed.
+
+\begin{corollary}\label{cor:size}
+There are constants $0<c<C$ such that for all $K\ge1$:
+\begin{enumerate}
+\item[(a)] $c\,K^{-3/2}\le|S_K|\,2^{-(1-\eta)K}\le C\,K^{-3/2}$;
+\item[(b)] $|S_{K+j}|\le(C/c)\,2^{-\eta j}\cdot2^j|S_K|$ for every $j\ge0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Put $a_n=N_n2^{-(1-\eta)n}/n$ and $b_n=|S_n|2^{-(1-\eta)n}$, so that $nb_n=\sum_{k=1}^nka_kb_{n-k}$ and $b_0=1$. Let $\theta^*=\log_32$ and $\alpha_0=\lceil n\theta^*\rceil$. For $\alpha\ge\alpha_0$ the ratio $\binom n{\alpha+1}/\binom n\alpha=(n-\alpha)/(\alpha+1)$ is at most $(1-\theta^*)/\theta^*=0.585$, so $\binom n{\alpha_0}\le N_n\le2.41\binom n{\alpha_0}$. For $1\le k\le n-1$,
+\[
+\sqrt{\tfrac{n}{8k(n-k)}}\;2^{nH_2(k/n)}\le\binom nk\le\sqrt{\tfrac{n}{2\pi k(n-k)}}\;2^{nH_2(k/n)}
+\]
+\cite[Ch.~10, Lemma~7]{MS77}. For $n\ge3$ we have $\alpha_0\le n-1$ and $\alpha_0/n\in(\theta^*,0.97]$, so $\alpha_0(n-\alpha_0)/n\asymp n$ and $\binom n{\alpha_0}\asymp n^{-1/2}2^{nH_2(\alpha_0/n)}$; the cases $n=1,2$ go into the constants. Since $0<\alpha_0/n-\theta^*<1/n$ and $|H_2'|\le\log_2(0.97/0.03)$ on that range, the mean value theorem gives $2^{nH_2(\alpha_0/n)}\asymp2^{nH_2(\theta^*)}=2^{(1-\eta)n}$. Hence $c_1n^{-1/2}\le na_n\le c_2n^{-1/2}$ with constants $0<c_1<c_2$.
+
+\emph{Lower bound.} All terms are non-negative, so $nb_n\ge na_nb_0$.
+
+\emph{Upper bound.} $\sum_na_n=:\mathcal A<\infty$, so $\sum_nb_n=e^{\mathcal A}=:\mathcal B$ by Theorem~\ref{thm:recursion} at $z=2^{-(1-\eta)}$ (all coefficients are non-negative, so the formal identity may be evaluated there term by term; numerically $\mathcal A\approx1.90$, $\mathcal B\approx6.7$). Suppose $b_m\le Cm^{-3/2}$ for $1\le m<n$. Splitting the recursion at $k=n/2$,
+\[
+nb_n\le C(n/2)^{-3/2}\sum_{k\le n/2}c_2k^{-1/2}+c_2(n/2)^{-1/2}\mathcal B\le\frac{4c_2C}n+\frac{\sqrt2\,c_2\mathcal B}{\sqrt n},
+\]
+which is at most $Cn^{-1/2}$ once $C\ge2\sqrt2\,c_2\mathcal B$ and $n\ge(8c_2)^2$. That threshold does not depend on $C$, so $C$ may be enlarged to cover the smaller $n$.
+
+(b) is (a) at $K+j$ and at $K$, with $(K+j)^{-3/2}\le K^{-3/2}$.
+\end{proof}
+
+\begin{remark}\label{rem:sizenum}
+Computed: $|S_K|K^{3/2}2^{-(1-\eta)K}$ lies in $[9.76,10.83]$ for $600\le K\le1200$ and in $[10.18,11.05]$ for $2000\le K\le3000$; over all $K\ge1$ it ranges from $0.518$ (at $K=1$) to $11.05$, so $C/c\approx21$ globally and about $1.07$ for large $K$. It does not appear to converge (numerical; not proved): the step law of the walk is lattice, supported on $-\log2+(\log3)\Z$, but non-arithmetic, and the normalised count depends on $\{K\log_32\}$. The shape $\rho^nn^{-3/2}$ for the survival probability of a walk with negative drift is classical (Iglehart 1974, Doney 1989; recalled, not checked in the original papers).
+\end{remark}
+
+\section{From \texorpdfstring{$E(X)$}{E(X)} to Fourier sums over lowest classes}\label{sec:EX}
+
+\subsection{Theorem R}
+For $t\ge2$ let $a^*(t)=\lfloor t\log_32\rfloor$, the largest $a$ with $3^a<2^t$, and
+\[
+n^*(t)=\frac{a^*(t)/2}{2^t/3^{a^*(t)}-1},\qquad n^*(1)=0.
+\]
+
+\begin{theorem}[Theorem R]\label{thm:R}
+\textup{(i)} If $\sigma_c(n)=t$ and $n\ge n^*(t)$, then $\sigma(n)=t$.
+
+\textup{(iii)} If $t\log2-a\log3\ge t^{-13.3}$ whenever this quantity is positive \textup{(}Rhin's bound, see Remark~\ref{rem:rhin}\textup{)}, then $n^*(t)<t^{14.3}/2$ for all $t$.
+\end{theorem}
+
+(The numbering follows the working document, whose part (ii) is a computation not needed here.)
+
+\begin{proof}
+(i) For $s<t$ we have $3^{a_s}/2^s>1$, so by \eqref{eq:formula1} $T^s(n)>n$ and $\sigma(n)\ge t$. The step at time $t$ is even: an odd step raises $3^{a}/2^{\tau}$, so $3^{a_t}<2^t$ after an odd step would give $3^{a_{t-1}}<2^{t-1}$. Hence every odd step $k_i<t$ has $k_i+1<t$ and $3^{i+1}/2^{k_i+1}>1$; since $2^{k_i}/3^{i+1}=\tfrac12(3^{i+1}/2^{k_i+1})^{-1}$, each term of $c_t$ is below $\tfrac12$ and $c_t<a_t/2$. Now $T^t(n)<n$ iff $(3^{a_t}/2^t)c_t<n(1-3^{a_t}/2^t)$ iff $n>c_t/(2^t/3^{a_t}-1)$. The right side is increasing in $a_t$ and in $c_t$, and $a_t\le a^*(t)$, so $n\ge n^*(t)$ suffices.
+
+(iii) With $\Lambda=t\log2-a^*(t)\log3>0$: $2^t/3^{a^*}-1=e^\Lambda-1>\Lambda\ge t^{-13.3}$, and $a^*<t$.
+\end{proof}
+
+\begin{remark}\label{rem:rhin}
+The exponent $13.3$ comes from Rhin's lower bound $|u_0+u_1\log2+u_2\log3|>H^{-13.3}$ \cite{Rhi87}. Rhin's paper was not read. Simons and de Weger \cite{SdW05} (preprint version, Lemma~12) apply ``the Proposition on p.~160'' of it in exactly this form, with $H$ the larger coefficient, and Rozier and Terracol \cite[Prop.~6.3]{RT25} quote the form $|j\log2-q\log3|\ge j^{-13.3}$; the range of $H$ and the absence of a constant were not confirmed at the source. Another form in circulation carries a constant, $\exp(-13.3(0.46057+\log a))$; with it $n^*(t)<229\,t^{14.3}$. The constant-free form was confirmed numerically for $t\le30{,}000$. The proof of (iii) uses the hypothesis only through $2^t/3^{a^*}-1>\Lambda$; a hypothesis $\Lambda\ge c_0t^{-\kappa}$ gives $n^*(t)<t^{\kappa+1}/(2c_0)$ in the same way. Below, only $n^*(t)\le t^{O(1)}$ is used, and $K^{O(1)}=o(2^{(1-\eta)K}K^{-3/2})$; so no statement of this note depends on the value $13.3$. Theorem~R(i) is in the spirit of Terras \cite{Ter76} and Garner \cite{Gar81}; Garner proved $\sigma=\sigma_c$ for all $n\ge2$ with $\sigma_c(n)<105{,}000$ (as reported in \cite{LagBib}). Garner's result is not used here.
+\end{remark}
+
+\begin{lemma}\label{lem:EW}
+Assume the hypothesis of Theorem~\ref{thm:R}\textup{(iii)}. For $K\ge1$ and $j\ge0$,
+\[
+E(2^K)\le W(K,j)+(K+j)^{14.3},\qquad W(K,0)=|S_K|,
+\]
+and for $0\le j\le K$, $W(K-j,j)=|S_K|\,\mu_K([0,2^{-j}))$.
+\end{lemma}
+
+\begin{proof}
+Let $1\le n\le2^K$ with $\sigma(n)=\infty$; then $n<2^K$, since $\sigma(2^K)=1$. Either $\sigma_c(n)>K+j$, and $n$ is counted by $W(K,j)$; or $\sigma_c(n)=t\le K+j$ and $T^t(n)\ge n$, so $\sigma(n)\ne t$, and Theorem~\ref{thm:R}(i),(iii) force $n<n^*(t)<t^{14.3}/2\le(K+j)^{14.3}/2$. Next, $\sigma_c(n)>K$ iff $n\bmod2^K\in S_K$, so $W(K,0)=|S_K|$, and $W(K-j,j)$ counts the $r\in S_K$ with $r<2^{K-j}$.
+\end{proof}
+
+\begin{corollary}[Theorem~\ref{thm:A}(c)]\label{cor:EX}
+$E(X)\ll X^{1-\eta}(\log X)^{-3/2}$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:EW} with $j=0$, $E(2^K)\le|S_K|+K^{14.3}$. For $2^{K-1}<X\le2^K$, since $E$ is monotone and $K\ge\log_2X$, Corollary~\ref{cor:size}(a) gives
+\[
+E(X)\le E(2^K)\le CK^{-3/2}2^{(1-\eta)K}+K^{14.3}\le2C\,X^{1-\eta}(\log_2X)^{-3/2}+O\big((\log X)^{14.3}\big).\qedhere
+\]
+\end{proof}
+
+\subsection{Erd\H{o}s--Tur\'an}
+\begin{lemma}[{Erd\H{o}s--Tur\'an, \cite[Ch.~2, Thm.~2.5]{KN74}}]\label{lem:ET}
+For every integer $H\ge1$, $D_K\le\dfrac6{H+1}+\dfrac4\pi\displaystyle\sum_{h=1}^H\frac{|\hat\mu_K(h)|}h$.
+\end{lemma}
+
+\subsection{Lifting and the lowest class}
+Let $M_K(l)=\sum_{r\in S_K}e(lr/2^K)=|S_K|\hat\mu_K(l)$, and
+\[
+\Low_K=\{r\in S_K:\ 3^{a(r)}<2^{K+1}\},
+\]
+the ballot residues whose even continuation dies at step $K+1$; here $a(r)$ is the number of odd steps in the first $K$ steps of $r$. Since $3^{a}>2^K$ on $S_K$, $\Low_K$ is empty if no power of $3$ lies in $(2^K,2^{K+1})$, and otherwise, identifying residues with words, $\Low_K=B(K,\alpha)$ for the unique $\alpha$ with $0<\alpha\log_23-K<1$. For $r\in S_K$ write $x(r)=T^K(r)$.
+
+\begin{theorem}\label{thm:lift}
+For every integer $l$ and $K\ge0$,
+\[
+M_{K+1}(l)=\big(1+(-1)^l\big)\sum_{r\in S_K}e\Big(\frac{lr}{2^{K+1}}\Big)-\sum_{r\in\Low_K}(-1)^{l\,x(r)}e\Big(\frac{lr}{2^{K+1}}\Big).
+\]
+\end{theorem}
+
+\begin{proof}
+The two lifts of $r\in S_K$ to $\Z/2^{K+1}\Z$ are $r$ and $r+2^K$, with endpoints $T^K$ equal to $x$ and $x+3^a$ (Lemma~\ref{lem:parity}(a)), of opposite parity. Both lifts together contribute $e(lr/2^{K+1})(1+(-1)^l)$. The lift whose endpoint is odd takes an odd step and always stays ballot. The other lift, $r+2^K[x\text{ odd}]$, takes an even step; it leaves the ballot set exactly when $3^a<2^{K+1}$, and its term is $(-1)^{lx}e(lr/2^{K+1})$.
+\end{proof}
+
+\begin{proposition}\label{prop:odd}
+Let $K\ge2$ and put $d_K=|\Low_{K-1}|/|S_K|=2|S_{K-1}|/|S_K|-1$. For odd $l$,
+\[
+\hat\mu_K(l)=-\frac1{|S_K|}\sum_{r\in\Low_{K-1}}(-1)^{x(r)}e\Big(\frac{lr}{2^K}\Big),
+\]
+so $|\hat\mu_K(l)|\le d_K$; and if no power of $3$ lies in $(2^{K-1},2^K)$, then $\hat\mu_K(l)=0$ for every odd $l$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:lift} with $K-1$ in place of $K$; the identity for $d_K$ follows from $|S_K|=2|S_{K-1}|-|\Low_{K-1}|$.
+\end{proof}
+
+So at odd frequencies all bias is created at the last step, by the paths that die, as the correlation between the next parity and the address. Computed from the exact counts ($K\le3000$): $d_K=0$ for $37\%$ of the lengths, its mean is $0.038$, its maximum is $0.141$ on $45\le K\le200$; but $d_K=1,0.5,0.37$ at $K=2,5,8$, and no bound below $1$ for all $K$ is proved. This is a constant, not a decay; Theorem~\ref{thm:B} supplies the decay.
+
+\begin{lemma}[decomposition]\label{lem:decomp}
+Let $K\ge2$ and $l=2^\mu l'$ with $l'\ge1$ odd and $0\le\mu\le K-2$. For $0\le i\le\mu$ put $t_i=K-1-i$ and $s_i=\mu-i-1$ \textup{(}so $-1\le s_i\le\mu-1$\textup{)}, and when $\Low_{t_i}\ne\emptyset$ let $\alpha_i$ be the index with $\Low_{t_i}=B(t_i,\alpha_i)$, $0<\alpha_i\log_23-t_i<1$. Then
+\[
+M_K(l)=-\sum_{i=0}^{\mu}2^i\,\Sigma_i,\qquad \Big|\,|\Sigma_i|-|F_{t_i,\alpha_i}(l'2^{s_i})|\,\Big|\le\frac{2\pi\,l\,K}{3\cdot2^{t_i}}\,|\Low_{t_i}|,
+\]
+where $\Sigma_i=0$ if $\Low_{t_i}=\emptyset$, and
+\[
+\sum_{i=0}^{\mu}2^i|\Low_{K-1-i}|=2^{\mu+1}|S_{K-\mu-1}|-|S_K|\le2^{\mu+1}|S_K|.
+\]
+Consequently $|M_K(l)|\le\sum_{i}2^i|F_{t_i,\alpha_i}(l'2^{s_i})|+9\,l^3K\,2^{-K}|S_K|$.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:lift} with $K-1$ in place of $K$ gives, for even $l$,
+\[
+M_K(l)=2M_{K-1}(l/2)-\sum_{r\in\Low_{K-1}}e\big((l/2)r/2^{K-1}\big),
+\]
+and for odd $l$, $M_K(l)=-\sum_{r\in\Low_{K-1}}(-1)^{x(r)}e(lr/2^K)$. Iterating,
+\[
+M_K(2^\mu l')=-2^\mu\sum_{r\in\Low_{K-\mu-1}}(-1)^{x(r)}e\Big(\frac{l'r}{2^{K-\mu}}\Big)-\sum_{i=0}^{\mu-1}2^i\sum_{r\in\Low_{K-1-i}}e\Big(\frac{2^{\mu-i-1}l'\,r}{2^{K-1-i}}\Big),
+\]
+which defines $\Sigma_i$. For $r=r(w)\in\Low_t=B(t,\alpha)$, Theorem~\ref{thm:address}(a),(d) give $r/2^t=x/3^\alpha-c_w/2^t$ with $c_w=C_w/3^\alpha\in[\tfrac13,\tfrac\alpha3]$. In the untwisted sums ($i<\mu$), $e(2^{\mu-i-1}l'r/2^{t_i})=e(2^{s_i}l'x/3^\alpha)\,e(-2^{s_i}l'c_w/2^{t_i})$. In the twisted sum ($i=\mu$, $t_\mu=K-\mu-1$), $e(l'r/2^{t_\mu+1})=e(l'x/(2\cdot3^\alpha))e(-l'c_w/2^{t_\mu+1})$, and since $l'$ and $3^\alpha$ are odd, $(-1)^xe(l'x/(2\cdot3^\alpha))=e\big(x\,\tfrac{3^\alpha+l'}2/3^\alpha\big)=e(l'2^{-1}x/3^\alpha)$, with $2^{-1}$ the inverse modulo $3^\alpha$. So in all cases the term equals the term of $F_{t_i,\alpha_i}(l'2^{s_i})$ times a factor $e(-y)$ with $0\le y\le l\alpha/(3\cdot2^{t_i})\le lK/(3\cdot 2^{t_i})$, and $|e(-y)-1|\le2\pi y$. The telescoping identity follows from $|\Low_t|=2|S_t|-|S_{t+1}|$, and $|S_{K-\mu-1}|\le|S_K|$ because $|S_{t+1}|=2|S_t|-|\Low_t|\ge|S_t|$. Finally $\sum_i2^i\frac{2\pi lK}{3\cdot2^{t_i}}|\Low_{t_i}|\le\frac{2\pi lK}{3\cdot2^{K-1-\mu}}2^{\mu+1}|S_K|\le9l^3K2^{-K}|S_K|$, using $2^\mu\le l$.
+\end{proof}
+
+\section{The lowest-class sum: structure, phases, labels, random walk}\label{sec:lowest}
+
+\subsection{The structure of a class}
+Throughout, $c_i=\lfloor i\log_23\rfloor$ for $i\ge0$. Let $t\ge1$ and $3^\alpha>2^t$, and $\xi\in\Z/3^\alpha\Z$.
+
+\begin{lemma}\label{lem:structure}
+\textup{(a)} $B(t,\alpha)$ is the set of sequences $0=k_0<k_1<\dots<k_{\alpha-1}\le t-1$ with $k_i\le c_i$ for $1\le i\le\alpha-1$.
+
+\textup{(b)} $e(\xi x(w)/3^\alpha)=\prod_{i=0}^{\alpha-1}e(\varphi_i(k_i))$ with $\varphi_i(j)=\xi\,2^{j-t}/3^{i+1}\bmod1$, and $\varphi_i(j+1)\equiv2\varphi_i(j)$.
+
+\textup{(c)} Fix the even-indexed positions $E=(k_0,k_2,k_4,\dots)$. The odd-indexed positions then range independently, $k_i$ \textup{(}$i$ odd\textup{)} over the interval
+\[
+I_i(E)=\{j:\ k_{i-1}<j\le\min(k_{i+1}-1,\,c_i)\}\qquad(k_\alpha:=t).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) Between two odd steps the quantity $3^{a_\tau}/2^\tau$ decreases, so the ballot condition has to be checked only at $\tau=k_i$, where $a_\tau=i$ and it reads $3^i>2^{k_i}$, that is $k_i\le c_i$ (as $i\log_23\notin\Z$ for $i\ge1$), and at $\tau=t$, where it reads $3^\alpha>2^t$; at $\tau=1$ it forces $k_0=0$. (b) Reduce Theorem~\ref{thm:address}(a) modulo $3^\alpha$: $x\equiv2^{-t}C_w=\sum_i3^{\alpha-1-i}2^{k_i-t}$. (c) The constraints in (a) are the ordering and one upper bound per index.
+\end{proof}
+
+\begin{lemma}[alternating freeze]\label{lem:freeze}
+Let $\rho_i(w)=|I_i|^{-1}\big|\sum_{j\in I_i}e(\varphi_i(j))\big|$ for odd $i$, which depends only on $E(w)$. Then
+\[
+\frac{|F_{t,\alpha}(\xi)|}{|B(t,\alpha)|}\le\E\Big[\prod_{i\text{ odd}}\rho_i(w)\Big]\qquad(w\text{ uniform on }B(t,\alpha)),
+\]
+and $\rho_i\le1-8\varepsilon^2/|I_i|$ if $j,j+1\in I_i$ and $\norm{\varphi_i(j)}\ge\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:structure}, $F=\sum_E(\text{unimodular})\prod_{i\text{ odd}}\sum_{j\in I_i}e(\varphi_i(j))$, and the number of words with a given $E$ is $\prod|I_i|$. For the second claim, $\varphi_i(j+1)-\varphi_i(j)\equiv\varphi_i(j)$, so the two terms $j,j+1$ sum to at most $|1+e(\varphi_i(j))|=2|\cos\pi\varphi_i(j)|\le2-8\norm{\varphi_i(j)}^2$ (the function $1-4y^2-\cos\pi y$ is non-negative on $[0,\tfrac12]$).
+\end{proof}
+
+\begin{lemma}[runs]\label{lem:runs}
+Let $0<\varepsilon<\tfrac14$ and call $j$ black in column $i$ if $\norm{\varphi_i(j)}<\varepsilon$, white otherwise. On an interval of $j$ where $\norm{\varphi_i(j)}\ge\delta$, every run of black points has length at most $m=\lceil\log_2(\varepsilon/\delta)\rceil$, and is followed by at least $g=\lfloor\log_2(1/4\varepsilon)\rfloor$ white points \textup{(}or by the end of the interval\textup{)}. Hence any $m+g$ consecutive points of the interval contain at least $g$ white ones, if points outside the interval are counted as white.
+\end{lemma}
+
+\begin{proof}
+If $\norm\varphi<\tfrac14$ then $\norm{2\varphi}=2\norm\varphi$. Along a black run the norm doubles at each step, starting from at least $\delta$ and staying below $\varepsilon$. The first white point after it has norm $v\in[\varepsilon,2\varepsilon)$, and the point $r$ steps later has norm $2^rv\ge\varepsilon$ as long as $2^{r-1}v<\tfrac14$, which holds for $r\le\log_2(1/8\varepsilon)$.
+\end{proof}
+
+Lemma~\ref{lem:runs} is used only in the conditional result of Remark~\ref{rem:T}; the proof of Theorem~\ref{thm:B} replaces it by Lemma~\ref{lem:K}.
+
+\subsection{Phases at the frequency \texorpdfstring{$h2^s$}{h2\^{}s}; colours and labels}
+
+\begin{setup}\label{setup}
+Fix $A\ge1$. Let $K$ be large, $h=3^eh'\le K^A$ with $h'\ge1$ coprime to $6$ (so $e\le A\log_3K$), and $t,s,\alpha$ integers with $K-\sqrt K\le t\le K$, $|s|\le\sqrt K$, $0<\alpha\log_23-t<3$. Take $\xi=h2^s$ in Lemma~\ref{lem:structure}. The pair $(i,j)$ is a \emph{point} in \emph{column} $i$. In column $i\ge e$,
+\[
+\varphi_i(j)\equiv\frac{h'\,2^{-B}}{3^k}\pmod1,\qquad k=i+1-e\ge1,\quad B=t-j-s,
+\]
+where $2^{-B}$ is the inverse of $2^B$ modulo $3^k$ (for $B\le0$ it is $2^{|B|}$). Let $J_i$ be the interval of integers $j$ with $|j-i\log_23|\le\tfrac12K^{2/3}$ and $j\le t-\sqrt K-1$. Put $\varepsilon_0=2^{-10}$. A point $(i,j)$ is \emph{black} if $i\ge e$, $j\in J_i$ and $\norm{\varphi_i(j)}<\varepsilon_0$; every other point is \emph{white}. (A white point with $j\in J_i$, $i\ge e$, has $\norm{\varphi_i(j)}\ge\varepsilon_0$; points outside are white by declaration.) The \emph{label} of a black point is the integer $n(k,B)$ of Lemma~\ref{lem:labels}.
+\end{setup}
+
+\begin{lemma}\label{lem:band}
+In Setup~\ref{setup}, for $K\ge K_1(A)$, $i\ge e$ and $j\in J_i$: $B\ge1$ and $|B-(K-k\log_23)|\le K^{2/3}$; in particular $B+k\log_23\le K+K^{2/3}\le2K$.
+\end{lemma}
+
+\begin{proof}
+$B=t-j-s\ge t-(t-\sqrt K-1)-\sqrt K=1$, and $B-(K-k\log_23)=(t-K)-s+(i\log_23-j)+(1-e)\log_23$ has absolute value at most $2\sqrt K+\tfrac12K^{2/3}+(e+1)\log_23\le K^{2/3}$.
+\end{proof}
+
+\begin{lemma}[labels]\label{lem:labels}
+Let $h'$ be coprime to $6$. For $k,B\ge1$ let $n(k,B)$ be the integer with $2^B\mid n$, $n\equiv h'\pmod{3^k}$ and $-\tfrac122^B3^k<n\le\tfrac122^B3^k$. Then $\norm{h'2^{-B}/3^k}=|n(k,B)|/(2^B3^k)$, and $n\ne0$, $n\ne h'$. Fix $0<\varepsilon_0<\tfrac1{18}$ and call $(k,B)$ black if this norm is below $\varepsilon_0$; $n(k,B)$ is its label. Let $(k,B)$ be black with norm $\rho$, and let $g\ge2$ with $B-g\ge1$.
+\begin{enumerate}
+\item[(a)] If $(k+2,B-g)$ is black with the same label, then $2^g<9\varepsilon_0/\rho$.
+\item[(b)] If $(k+2,B-g)$ is black with a different label, then $2^g>(1-9\varepsilon_0)/\rho$.
+\item[(c)] If the points $(k+2\nu,B_\nu)$, $0\le\nu\le w$, with $B_0>B_1>\dots>B_w\ge1$, are all black with the same label $n$, then $9^w<\varepsilon_0\,2^{v_2(n)}3^{v_3(n-h')}/|n|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The residue $m=h'2^{-B}\bmod3^k$ gives $n=2^Bm$ or $2^Bm-2^B3^k$, which is the first claim; $n\equiv h'\not\equiv0\pmod3$, and $n$ is even while $h'$ is odd. (a) $|n|<\varepsilon_02^{B-g}3^{k+2}$ and $|n|=\rho2^B3^k$. (b) Both labels are divisible by $2^{B-g}$ and congruent to $h'$ modulo $3^k$, so they differ by a non-zero multiple of $2^{B-g}3^k$: $2^{B-g}3^k\le|n-n'|<\rho2^B3^k+\varepsilon_02^{B-g}3^{k+2}$. (c) $2^{B_0}\mid n$, $3^{k+2w}\mid n-h'$ and $|n|<\varepsilon_02^{B_0}3^k$.
+\end{proof}
+
+In Setup~\ref{setup} a black point $(i,j)$ is black in the sense of Lemma~\ref{lem:labels} at $(k,B)=(i+1-e,t-j-s)$, and moving from column $i$ to column $i+2$ while $j$ increases by $g$ is the step $(k,B)\mapsto(k+2,B-g)$.
+
+\subsection{The random model}
+In Setup~\ref{setup} let $\theta=\alpha/t$. From $0<\alpha\log_23-t<3$ we get $\log_32<\theta<\log_32+3\log_32/t$, so $|\theta-\log_32|\le2/t$ and $\theta\in[0.6,0.66]$ for $t\ge100$. Let $\Prob$ be the law of an infinite sequence of independent letters $X_0,X_1,\dots$, each odd ($=1$) with probability $\theta$. Its odd letters are at positions $k_0<k_1<\dots$, with independent gaps $g_i=k_i-k_{i-1}$ ($i\ge1$), $\Prob(g_i=n)=\theta(1-\theta)^{n-1}$. Let $a_\tau$ be the number of odd letters among the first $\tau$, $S_\tau=a_\tau\log3-\tau\log2$, and $\hgt_\tau=a_\tau\log_23-\tau$ (the \emph{height}); the first $\tau$ letters are ballot iff $\hgt_{\tau'}>0$ for $1\le\tau'\le\tau$. Let $\cF_\tau$ be the $\sigma$-field generated by the letters at positions below $\tau$. Let $\cB$ be the event that the first $t$ letters form a word of $B(t,\alpha)$, and let $t_2=\lfloor t/2\rfloor$, $t_3=\lfloor3t/4\rfloor$.
+
+\begin{lemma}[survival and local bounds]\label{lem:survival}
+Let $\theta\in[0.6,0.66]$ with $|\theta-\log_32|\le2/t$. There is an absolute constant $C_1$ such that for $1\le n\le t+3$:
+\begin{enumerate}
+\item[(a)] $\Prob(S_1>0,\dots,S_n>0)\le C_1/\sqrt n$;
+\item[(b)] $\Prob(S_j<3\log2\text{ for }0\le j<n)\le C_1/\sqrt n$;
+\item[(c)] $\sup_a\Prob(a_n=a)\le C_1/\sqrt n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The proof of Theorem~\ref{thm:recursion} uses only that the weight of a word is additive under concatenation and invariant under rotation, and that reversal maps records to ballot words. If each word is counted with its probability under $\Prob$, which is multiplicative under concatenation and invariant under rotation and reversal, the same four steps give, for any two real letter weights,
+\[
+\sum_{n\ge0}Q_nz^n=\exp\Big(\sum_{n\ge1}\frac{q_n}nz^n\Big),\qquad Q_n=\Prob(S_1>0,\dots,S_n>0),\quad q_n=\Prob(S_n>0).
+\]
+Write $q_k=\tfrac12+e_k$. By the Berry--Esseen theorem for the binomial law, $|e_k|\le0.7/\sqrt k+1.8\sqrt k/t$ (the second term is the shift of the threshold from the mean $k\theta$ to $k\log_32$), so $\sum_{k\le t+6}|e_k|/k\le M$ with $M$ absolute. Since $Q_n$ is non-increasing,
+\[
+\frac n2Q_n\le\sum_{m\le n}Q_m=[z^n]\,(1-z)^{-3/2}\exp\Big(\sum_{k\le n}\frac{e_k}kz^k\Big)\le2\sqrt{n+1}\,e^M,
+\]
+because the coefficients of $(1-z)^{-3/2}$ are increasing and at most $2\sqrt{j+1}$, and the coefficients of the exponential are bounded in absolute value by those of $\exp(\sum|e_k|z^k/k)$, whose sum is at most $e^M$. This is (a). The same identity for the negated weights gives $\Prob(S_1<0,\dots,S_n<0)\le C/\sqrt n$ ($S_n\ne0$, so $\Prob(S_n<0)=\tfrac12-e_n$); this holds for $n\le t+6$ by the choice of the range in $M$. A word that begins with four even letters has $S_4=-4\log2<-3\log2$, so $\Prob(S_1<0,\dots,S_{n+3}<0)\ge(1-\theta)^4\Prob(S_j<3\log2,\ 0\le j<n)$, which is (b). (c) For $\tfrac14\le a/n\le\tfrac34$, $\Prob(a_n=a)\le\binom na2^{-nH_2(a/n)}\le\sqrt{n/(2\pi a(n-a))}\le1/\sqrt n$; outside that range use Hoeffding's inequality \cite{Hoe63}.
+\end{proof}
+
+\begin{lemma}[set-up estimates]\label{lem:setupest}
+In Setup~\ref{setup} with $\theta,\Prob,\cB$ as above, and $K$ large:
+\begin{enumerate}
+\item[(a)] the uniform law on $B(t,\alpha)$ is the law of the first $t$ letters under $\Prob(\,\cdot\mid\cB)$;
+\item[(b)] $\Prob(\cB)\ge1/(\sqrt2\,t^{3/2})$;
+\item[(c)] let $\Omega$ be the event that $|k_i-i\log_23|\le\tfrac12K^{2/3}-4$ for all $0\le i<\alpha$; then $\Prob(\Omega^c)\le2K\exp(-K^{1/3}/12)$;
+\item[(d)] for integers $4\le T'\le t$ and $\beta$ with $0<\beta\log_23-T'<3$, let $\cB_3(T',\beta)$ be the event that $3^{a_\tau}>2^\tau$ for $\lfloor3T'/4\rfloor<\tau\le T'$ and $a_{T'}=\beta$; then $\Prob(\cB_3(T',\beta)\mid\cF_{\lfloor T'/2\rfloor})\le C_2/T'$, with $C_2$ absolute;
+\item[(e)] on $\Omega$, for every $1\le i\le\alpha/8+2$, the points $k_{i-1}+1$ and $k_{i-1}+2$ lie in $J_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Under $\Prob$ every word of length $t$ with $\alpha$ ones has the same probability $\theta^\alpha(1-\theta)^{t-\alpha}$.
+
+(b) With $\theta=\alpha/t$, $\theta^\alpha(1-\theta)^{t-\alpha}=2^{-tH_2(\alpha/t)}$, so by Lemma~\ref{lem:cycle} and the lower bound for a binomial coefficient in the proof of Corollary~\ref{cor:size}, $\Prob(\cB)\ge t^{-1}\binom t\alpha2^{-tH_2(\alpha/t)}\ge1/(\sqrt2\,t^{3/2})$.
+
+(c) Since $|i/\theta-i\log_23|=(i/\alpha)|t-\alpha\log_23|<3$, Hoeffding's inequality for the number of odd letters among the first $n\le2K$ gives the bound. (In detail: if $k_i>i/\theta+y$ with $y=\tfrac12K^{2/3}-7$, then $a_n\le i\le n\theta-y\theta$ for $n=\lceil i/\theta+y\rceil$; if $k_i<i/\theta-y$, then $a_n\ge i+1\ge n\theta+y\theta$ for $n=\lfloor i/\theta-y\rfloor+1$. In both cases $n\le t+y+1\le2K$ and $|a_n-n\theta|\ge0.6y$, which has probability at most $\exp(-2(0.6y)^2/(2K))\le\exp(-K^{1/3}/12)$ for large $K$. Sum over the two cases and over $i<\alpha\le K$.)
+
+(d) Write $T'_2=\lfloor T'/2\rfloor$, $T'_3=\lfloor3T'/4\rfloor$. Given $\cF_{T'_2}$, the number $a_{T'_3}$ has a shifted binomial law, and summing over its values,
+\[
+\Prob(\cB_3\mid\cF_{T'_2})\le\sup_a\Prob(a_{T'_3-T'_2}=a)\cdot\sum_{a_3}\Prob\big(\cB_3\mid a_{T'_3}=a_3\big),
+\]
+where the last probability is over the letters at positions $T'_3,\dots,T'-1$. Read these letters backwards: with $o_j$ odd letters among the last $j$, the condition at $\tau=T'-j$ is $o_j\log3-j\log2<\beta\log3-T'\log2<3\log2$, and the events $\{o_{T'-T'_3}=\beta-a_3\}$ are disjoint in $a_3$; so the sum is at most the probability in Lemma~\ref{lem:survival}(b) with $n=T'-T'_3\ge T'/4$. With Lemma~\ref{lem:survival}(c) for $n=T'_3-T'_2\ge\max(1,T'/4-1)\ge T'/8$, this gives $\Prob(\cB_3\mid\cF_{T'_2})\le C_1^2\sqrt{32}/T'$.
+
+(e) On $\Omega$, $|k_{i-1}+\epsilon-i\log_23|\le\tfrac12K^{2/3}-4+|\epsilon-\log_23|<\tfrac12K^{2/3}$ for $\epsilon\in\{1,2\}$, and $k_{i-1}+2\le(\alpha/8+1)\log_23+\tfrac12K^{2/3}\le t-\sqrt K-1$ for large $K$.
+\end{proof}
+
+We write $\cB_3=\cB_3(t,\alpha)$, so that $\Prob(\cB_3\mid\cF_{t_2})\le C_2/t$.
+
+\section{The \texorpdfstring{$3$}{3}-adic input}\label{sec:padic}
+
+\subsection{The inequality (P) and its sources}
+(P) was stated in the introduction: for all integers $B\ge1$, $h'\ge1$ coprime to $6$ and $m$ coprime to $6$,
+\[
+v_3(2^Bm-h')\le C_P\,\log\max(|m|,h',3)\,\big(\log\max(B,3)\big)^2,\qquad C_P=5430 .
+\]
+
+\emph{Note on sources.} This is the specialisation of a theorem of Bugeaud and Laurent (J.~Number Theory 61 (1996), 311--342, Th\'eor\`eme~3) \cite{BL96}. \textbf{The original paper was not read.} The statement used is the quotation in Bennett and Bugeaud, \emph{Effective results for restricted rational approximation to quadratic irrationals} \cite{BB}, Theorem~2.1 (``a slightly simplified version''), which was read at the source, and two further quotations, Pink and Ziegler \cite{PZ}, Theorem~2, and arXiv:2606.18500 \cite{X26}, Theorem~2.3, which differ from it in the general case and agree with it in ours. In the Bennett--Bugeaud form: for a prime $p$, multiplicatively independent algebraic numbers $\alpha_1,\alpha_2$ with $v_p(\alpha_i)=0$, $D=[\mathbb Q(\alpha_1,\alpha_2):\mathbb Q]$, $g$ the least positive integer with $v_p(\alpha_i^g-1)>0$ for both $i$, $\log A_i\ge\max\{h(\alpha_i),(\log p)/D\}$ ($h$ the absolute logarithmic height), positive integers $b_1,b_2$ and $b'=b_1/(D\log A_2)+b_2/(D\log A_1)$,
+\[
+v_p\big(\alpha_1^{b_1}-\alpha_2^{b_2}\big)\le\frac{24\,p\,g}{(p-1)(\log p)^4}\,D^4\Big(\max\Big\{\log b'+\log\log p+0.4,\ \frac{10\log p}D,\ 10\Big\}\Big)^2\log A_1\log A_2 .
+\]
+Here $p=3$, $\alpha_1=2$, $b_1=B$, $\alpha_2=h'/m$, $b_2=1$, $D=1$, $g\le2$, $\log A_1=\log3$, $\log A_2=\log\max(|m|,h',3)$, $b'\le(B+1)/\log3$, and the prefactor is $72/(\log3)^3=54.30$:
+\[
+v_3(2^Bm-h')\le54.30\,\max\{\log(B+1)+0.4,\ 10.99\}^2\log\max(|m|,h',3)\qquad(m\ne\pm h'),
+\]
+which is below $5430(\log B)^2\log\max(|m|,h',3)$ for $B\ge3$ (and below $58.5(\log B)^2\log\max(|m|,h',3)$ for $B\ge39{,}581$). The numbers $2$ and $h'/m$ are multiplicatively dependent only if $m=\pm h'$, and then $v_3(2^B\mp1)\le1+v_3(B)$ by lifting the exponent. For $B\le2$ the trivial bound $v_3(x)\le\log_3|x|$ suffices. A bound of Yu \cite{Yu07} (as quoted in \cite{BK17}, Theorem~2.1) has $\log B$ to the first power, needs no independence, and has the constant $1.83\cdot10^{11}$; it would change only constants below. (P) was checked against exact arithmetic on $7{,}914$ triples $(B,m,h')$, including about $1{,}900$ chosen so that $v_3\ge k$ for $k$ up to $14$: no violation, and the largest value of $v_3/(\log\max\cdot(\log B)^2)$ over $B\ge3$ is $1.29$. The constant is tight at $B=3$ ($5429.98$).
+
+\subsection{A label spans a bounded ratio of columns}
+
+\begin{lemma}\label{lem:K}
+Assume \textup{(P)}. Let $(k,B)$ be black with label $n$ in the sense of Lemma~\ref{lem:labels} \textup{(}with any $\varepsilon_0\le1$\textup{)}, and suppose $B+k\log_23\le2K$, $K\ge2$. Then
+\[
+v_3(n-h')\le\Lambda\,(k+\log_3h'),\qquad\Lambda=C_P\log3\,(\log2K)^2 .
+\]
+Hence if $(k+2\nu,B_\nu)$, $0\le\nu\le w$, are black with the same label, then $k+2w\le\Lambda(k+\log_3h')$.
+\end{lemma}
+
+\begin{proof}
+Let $B_0=v_2(n)$ and $m_0=n/2^{B_0}$. Then $m_0$ is odd, prime to $3$ (because $n\equiv h'\pmod3$), and $|m_0|\le|n|/2^B<\varepsilon_03^k$. Also $B_0\le\log_2|n|\le2K$. Apply (P) to $n-h'=2^{B_0}m_0-h'$, with $\max(|m_0|,h',3)\le3^kh'$ (as $k\ge1$). For the second statement, the label of $(k+2w,B_w)$ is $n$, so $v_3(n-h')\ge k+2w$.
+\end{proof}
+
+Computed: over the $1{,}446$ labels of black pairs up to scale $B+k\log_23\le1200$ ($h'=1,5,7,11,13$), the ratio $v_3(n-h')/\log_3\max(|m_0|,h',3)$ is at most $7$.
+
+\section{Conditioning on a ballot prefix}\label{sec:prefix}
+
+\begin{lemma}[monotonicity]\label{lem:L}
+Let $\Prob$ be the law of independent letters, odd with probability $\theta\in[0.6,0.66]$, let $n_*\ge1$ and $\Q=\Prob(\,\cdot\mid\text{the first }n_*\text{ letters form a ballot word})$. Let $\tau$ be a stopping time that is the position just after an odd letter, let $g',g''$ be the next two gaps \textup{(}$g'$ is the distance from the odd letter at $\tau-1$ to the next odd letter\textup{)} and $g=g'+g''$, and let $x=\hgt_\tau=a_\tau\log_23-\tau$.
+\begin{enumerate}
+\item[(a)] For integers $2\le\gamma\le\gamma'$: $\ \Q(g\ge\gamma'\mid\cF_\tau)\le\dfrac{\Prob(g\ge\gamma')}{\Prob(g\ge\gamma)}\,\Q(g\ge\gamma\mid\cF_\tau)$.
+\item[(b)] If $x>1$, then $\Q(g=3\mid\cF_\tau)\ge2\theta^4(1-\theta)\ge0.1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{Surv}$ be the event that the ballot condition holds at all positions from $\tau+1$ to $n_*$, and $\psi(n)=\Prob(\mathrm{Surv}\mid\cF_\tau,g=n)$. Since $g$ is independent of $\cF_\tau$ under $\Prob$, $\Q(g=n\mid\cF_\tau)$ is proportional to $\Prob(g=n)\psi(n)$.
+
+\emph{$\psi$ is non-increasing.} Given $g=n$, the first gap $g'$ is uniform on $\{1,\dots,n-1\}$, and the letters after the second odd letter are independent of the gaps. Insert one more even letter, into the first gap with probability $g'/n$ and into the second otherwise: the new pair has $g=n+1$ and its first gap is uniform on $\{1,\dots,n\}$, so this couples the two conditional laws. After the insertion point the new path is the old one delayed by one position and lowered by $1$, so if the new path satisfies the ballot condition up to $n_*$ the old one does too (its last height is at least the previous one minus $1$, which is positive). Hence $\psi(n+1)\le\psi(n)$.
+
+(a) For a non-increasing $\psi$, $\E[\psi(g)\mid g\ge\gamma']\le\E[\psi(g)\mid g\ge\gamma]$, which is the claim.
+
+(b) Since $\psi\le\psi(2)$ and $g\ge2$, $\Q(g=3\mid\cF_\tau)\ge\Prob(g=3)\psi(3)/\psi(2)$, and $\Prob(g=3)=2\theta^2(1-\theta)$ ($\psi(2)>0$, since the all-odd continuation survives). For $g=2$ the path is $OO\omega$ with $\omega$ the later letters, at height $x+1.17+(\text{partial sums of }\omega)$. For the pair $(g',g'')=(2,1)$ followed by two odd letters the path is $EOOOO\omega$: its first five heights are $x-1,\,x-0.42,\,x+0.17,\,x+0.75,\,x+1.34$, all positive because $x>1$, and afterwards it is above the path $OO\omega$ taken three positions earlier. So it survives whenever $OO\omega$ does, and $\Prob(\mathrm{Surv}\mid g'=2,g''=1)\ge\theta^2\psi(2)$. The same holds for $(1,2)$ (path $OEOOO\omega$, heights $x+0.58,\,x-0.42,\,x+0.17,\dots$). Hence $\psi(3)\ge\theta^2\psi(2)$.
+\end{proof}
+
+\begin{lemma}[after the start the barrier is rarely visited]\label{lem:M}
+In Setup~\ref{setup}, with $\Prob,\cB$ as in Section~\ref{sec:lowest} and $t\ge100$, let $i_0\ge4$ and let $V$ be the event that $k_\nu=c_\nu$ for some $i_0-1\le\nu\le\alpha/8$. Then $\Prob(V\mid\cB)\le C_5/\sqrt{i_0}$ with $C_5$ absolute.
+\end{lemma}
+
+\begin{proof}
+Fix $\nu$ and put $j=c_\nu\le t/4$ (as $\nu\le\alpha/8$ and $\alpha\log_23<t+3$). On $\cB\cap\{k_\nu=c_\nu\}$ the first $j$ letters form a ballot word with exactly $\nu$ odd letters and $0<\nu\log_23-j<1$; call this event $\cB^{(j)}$. Let $\cB_1^{(j)}$ be the event that the first $j_1=\lfloor j/4\rfloor$ letters are ballot; then $\cB^{(j)}\subset\cB_1^{(j)}\cap\cB_3(j,\nu)$, and since $\cB_1^{(j)}\in\cF_{\lfloor j/2\rfloor}$, Lemmas~\ref{lem:survival}(a) and \ref{lem:setupest}(d) give
+\[
+\Prob(\cB^{(j)})\le\Prob(\cB_1^{(j)})\,\sup\Prob\big(\cB_3(j,\nu)\mid\cF_{\lfloor j/2\rfloor}\big)\le C_6\,j^{-3/2}
+\]
+(this needs $j\ge4$, which holds since $j\ge c_3=4$; Lemma~\ref{lem:survival} holds for all lengths up to $t+3$). From a height below $1$ at position $j$, three odd letters from the origin lead to a higher point (height $3\log_23-3>1$), so the probability of satisfying the ballot condition at all positions from $j+1$ to $t_2$, given $\cF_j$, is at most $\theta^{-3}\Prob(S_1>0,\dots,S_{t_2-j+3}>0)\le\theta^{-3}C_1/\sqrt{t_2-j}$ by Lemma~\ref{lem:survival}(a). Finally $\Prob(\cB_3\mid\cF_{t_2})\le C_2/t$. Multiplying, and dividing by $\Prob(\cB)\ge1/(\sqrt2\,t^{3/2})$:
+\[
+\Prob(k_\nu=c_\nu\mid\cB)\le\sqrt2\,C_6C_1C_2\theta^{-3}\,j^{-3/2}\sqrt{t/(t_2-j)}\le Cj^{-3/2}\le C\nu^{-3/2},
+\]
+since $t_2-j\ge t/4-1$ and $j=c_\nu\ge\nu$. Sum over $\nu\ge i_0-1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:proofB}
+
+Work in Setup~\ref{setup} with $\theta,\Prob,\cB,\Omega,t_2,t_3$ as in Section~\ref{sec:lowest}, with the colours and labels of Setup~\ref{setup} ($\varepsilon_0=2^{-10}$), and let $K$ be large. Let $\cB_2$ be the event that the first $t_2$ letters form a ballot word, and $\Q=\Prob(\,\cdot\mid\cB_2)$. By Lemma~\ref{lem:freeze} and Lemma~\ref{lem:setupest}(a), it suffices to bound $\E\big[\prod_{i\text{ odd}}\rho_i\mid\cB\big]$.
+
+\emph{Step 1 (conditioning on the class costs a constant).} By Lemma~\ref{lem:setupest}(b),(d), $\Prob(\cB)\ge1/(\sqrt2\,t^{3/2})$ and $\Prob(\cB_3\mid\cF_{t_2})\le C_2/t$, and by Lemma~\ref{lem:survival}(a), $\Prob(\cB_2)\le C_1/\sqrt{t_2}$. Since $\cB\subset\cB_2\cap\cB_3$ and $\cB_2\in\cF_{t_2}$, for every event $\cE\in\cF_{t_2}$
+\begin{equation}\label{eq:55}
+\Prob(\cE\cap\cB)\le\frac{C_2}t\,\Prob(\cE\cap\cB_2),\qquad\text{so}\qquad\Prob(\cE\mid\cB)\le C_3'\,\Q(\cE),\quad C_3'=2.1\,C_1C_2 .
+\end{equation}
+(Indeed $\Prob(\cE\mid\cB)\le\frac{C_2}t\Q(\cE)\frac{\Prob(\cB_2)}{\Prob(\cB)}\le C_1C_2\sqrt{2t/t_2}\,\Q(\cE)$.) Nothing is lost for events near the start of the word; the price is that the letters are not independent under $\Q$, which Lemma~\ref{lem:L} handles. Also $\Prob(\Omega^c\mid\cB)\le\sqrt2\,t^{3/2}\Prob(\Omega^c)\le3K^{5/2}e^{-K^{1/3}/12}$.
+
+\emph{Step 2 (the chain).} Let $i_0$ be the least odd integer $\ge\sqrt K$ (so $i_0>e$ for large $K$), $i_1=\lfloor\alpha/8\rfloor$, $N=\lfloor(i_1-i_0)/2\rfloor$, and for $0\le\nu<N$ let
+\[
+p_\nu=(i,\,k_{i-1}+1),\qquad i=i_0+2\nu,\qquad g^{(\nu)}=k_{i+1}-k_{i-1},
+\]
+and $\cG_\nu=\cF_{k_{i-1}+1}$, the field of the letters up to position $k_{i-1}$ inclusive. The colour and label of $p_\nu$ are $\cG_\nu$-measurable, and in the coordinates of Lemma~\ref{lem:labels} the step from $p_\nu$ to $p_{\nu+1}$ is $(k,B)\mapsto(k+2,B-g^{(\nu)})$. On $\Omega$, $k_{i_1+1}\le(\alpha/8+1)\log_23+\tfrac12K^{2/3}<t_2$; thus $\Omega\subset\{k_{i_1+1}<t_2\}$.
+
+For $0\le\nu\le N-2$, say that $\nu$ is an \emph{exit} if $p_\nu$ is black and $p_{\nu+1}$ is not black with the same label, and a \emph{bad exit} if moreover $p_{\nu+1}$ is black.
+
+\begin{lemma}[two deterministic facts]\label{lem:facts}
+Let $p_\nu$ be black with norm $\rho=\norm{\varphi_i(k_{i-1}+1)}<\varepsilon_0$ and put $\gamma=\lceil\log_2(9\varepsilon_0/\rho)\rceil\ge4$. Then $g^{(\nu)}\ge\gamma$ forces an exit, and a bad exit forces $g^{(\nu)}\ge\gamma+6$.
+\end{lemma}
+
+\begin{proof}
+If $p_{\nu+1}$ is black with the same label, Lemma~\ref{lem:labels}(a) (applicable since $g^{(\nu)}\ge2$ and $B-g^{(\nu)}\ge1$ by Lemma~\ref{lem:band}) gives $2^{g^{(\nu)}}<9\varepsilon_0/\rho\le2^\gamma$. If $p_{\nu+1}$ is black with a different label, Lemma~\ref{lem:labels}(b) gives $2^{g^{(\nu)}}>(1-9\varepsilon_0)/\rho=\lambda\cdot9\varepsilon_0/\rho$ with $\lambda=(1-9\varepsilon_0)/(9\varepsilon_0)>2^6$; since $9\varepsilon_0/\rho>2^{\gamma-1}$, $g^{(\nu)}>\gamma+5$.
+\end{proof}
+
+Under $\Prob$, $\Prob(g\ge m)=(1-\theta)^{m-2}(1+(m-2)\theta)$ for $m\ge2$ (at most one odd letter among the next $m-1$), and $g^{(\nu)}$ is independent of $\cG_\nu$; so, with $\gamma\ge4$,
+\begin{equation}\label{eq:54}
+\frac{\Prob(g\ge\gamma+6)}{\Prob(g\ge\gamma)}=(1-\theta)^6\Big(1+\frac{6\theta}{1+(\gamma-2)\theta}\Big)\le q:=(1-\theta)^6\Big(1+\frac{6\theta}{1+2\theta}\Big)<0.012 .
+\end{equation}
+By Lemma~\ref{lem:facts} and Lemma~\ref{lem:L}(a) with $n_*=t_2$, $\tau=k_{i-1}+1$, applied pointwise for the $\cG_\nu$-measurable integer $\gamma$ and $\gamma'=\gamma+6$, on the event that $p_\nu$ is black
+\[
+\Q(\text{bad exit at }\nu\mid\cG_\nu)\le\Q(g^{(\nu)}\ge\gamma+6\mid\cG_\nu)\le q\,\Q(g^{(\nu)}\ge\gamma\mid\cG_\nu)\le q\,\Q(\text{exit at }\nu\mid\cG_\nu),
+\]
+and both sides vanish when $p_\nu$ is white.
+
+\begin{lemma}[the Claim]\label{lem:claim}
+For every $r_0$ and every set $R\subset\{1,\dots,r_0\}$, the $\Q$-probability that the chain has at least $r_0$ exits and that the exits numbered by $R$ \textup{(}in increasing order of $\nu$\textup{)} are all bad is at most $q^{|R|}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|R|$; $R=\emptyset$ is trivial. Let $r$ be the largest element of $R$; the event is contained in the event that there are at least $r$ exits and the exits of $R$ are bad. Sum over the position $\nu$ of the $r$-th exit: the event that exactly $r-1$ exits precede $\nu$ and that those numbered by $R\setminus\{r\}$ are bad is $\cG_\nu$-measurable (whether $\nu'<\nu$ is an exit depends on $p_{\nu'}$ and $p_{\nu'+1}$, determined by the letters up to $k_{i-1}$), so by the displayed inequality its intersection with a bad exit at $\nu$ has probability at most $q$ times that of its intersection with an exit at $\nu$. Summing over $\nu$, the probability is at most $q$ times the probability that an $r$-th exit exists and the exits of $R\setminus\{r\}$ are bad, which is at most $q\cdot q^{|R|-1}$ by the induction hypothesis with $r_0=r$.
+\end{proof}
+
+\emph{Step 3 (many blocks).} A black chain point $(k,B)$ has $k=i+1-e$ and $B+k\log_23\le K+K^{2/3}\le2K$ (Lemma~\ref{lem:band}). Put $U_\nu=i_0+2\nu+1-e+\log_3h'\ge1$, the value of $k+\log_3h'$ at $p_\nu$. By Lemma~\ref{lem:K}, a maximal block of black chain points with a common label, from $\nu_a$ to $\nu_b$, has $U_{\nu_b}\le\Lambda U_{\nu_a}+\log_3h'\le(\Lambda+1)U_{\nu_a}$. Cut the chain $p_0,\dots,p_{N-1}$ into \emph{items}: the maximal blocks and the single white points. Passing an item multiplies $U$ by at most $\Lambda+3$ (if $U$ is its value at the first point of an item, its value at the first point of the next item is at most $(\Lambda+1)U+2\le(\Lambda+3)U$), so the number of items is at least
+\[
+M=\frac{\log(U_N/U_0)}{\log(\Lambda+3)}\ge\frac{\tfrac12\log K-\log14}{\log(\Lambda+3)}
+\]
+for large $K$, because $U_N\ge\alpha/8-3-e$ and $U_0\le\sqrt K+3+A\log_3K$. Let $z=\lfloor(M-2)/120\rfloor$ and let $N_W$ be the number of white chain points. If $N_W<40z$, there are at least $M-40z$ blocks, each of which except the last ends in an exit, so at least $M-40z-1\ge80z$ exits are followed by a chain point; an exit that is not bad is followed by a white point, so at most $N_W<40z$ of them are not bad, and at least $40z$ of the first $80z$ exits are bad. By Lemma~\ref{lem:claim} with $r_0=80z$,
+\[
+\Q(N_W<40z)\le\binom{80z}{40z}q^{40z}\le(4q)^{40z}\le10^{-52z}.
+\]
+
+\emph{Step 4 (good indices).} Call $i=i_0+2\nu$ \emph{good} if $p_\nu$ is white, $k_{i-1}+2\le c_i$ and $g^{(\nu)}=3$. For a good index of a word in $\cB\cap\Omega$: $j=k_{i-1}+1$ and $j+1$ lie in $J_i$ (Lemma~\ref{lem:setupest}(e), since $i\le\alpha/8+1$), so $\norm{\varphi_i(j)}\ge\varepsilon_0$; they lie in $I_i$, because $k_{i+1}-1=k_{i-1}+2\le c_i$; and $|I_i|\le k_{i+1}-k_{i-1}-1=2$. So $\rho_i\le1-4\varepsilon_0^2\le\exp(-4\varepsilon_0^2)$ by Lemma~\ref{lem:freeze}.
+
+The condition $k_{i-1}+2\le c_i$ says that the height $x=\hgt_{k_{i-1}+1}=i\log_23-k_{i-1}-1$ exceeds $1$. On $\{k_{i_1+1}<t_2\}$ it holds at every chain index outside the event $V$ of Lemma~\ref{lem:M}: under $\Q$ the ballot condition holds up to $t_2$, so $k_{i-1}\le c_{i-1}$, and if $k_{i-1}<c_{i-1}$ then $k_{i-1}+2\le c_{i-1}+1\le c_i$. By Lemma~\ref{lem:L}(b), at each white chain point with $x>1$ the event $g^{(\nu)}=3$ has $\Q$-probability at least $0.1$ given $\cG_\nu$, and it is $\cG_{\nu+1}$-measurable; so the number of successes among the first $40z$ such points is stochastically above a binomial law $\Bin(40z,0.1)$, and is below $z$ with probability at most $e^{-1.1z}$ (Chernoff). Let $N_g$ be the number of good indices and
+\[
+\cE=\{k_{i_1+1}<t_2\}\cap V^c\cap\{N_g<z\}\in\cF_{t_2}.
+\]
+On $\{k_{i_1+1}<t_2\}\cap V^c\cap\{N_W\ge40z\}$ there are $40z$ white chain points with $x>1$, so
+\[
+\Q(\cE)\le10^{-52z}+e^{-1.1z}.
+\]
+
+\emph{Step 5.} On $\cB\cap\Omega\cap V^c\cap\cE^c$ we have $N_g\ge z$ (as $\Omega\subset\{k_{i_1+1}<t_2\}$), hence $\prod_{i\text{ odd}}\rho_i\le e^{-4\varepsilon_0^2z}$; elsewhere $\prod\rho_i\le1$. By Lemma~\ref{lem:freeze}, \eqref{eq:55}, Lemma~\ref{lem:M} (with $i_0\ge\sqrt K$) and Step 1,
+\begin{align*}
+\frac{|F_{t,\alpha}(h2^s)|}{|B(t,\alpha)|}&\le e^{-4\varepsilon_0^2z}+\Prob(\Omega^c\mid\cB)+\Prob(V\mid\cB)+\Prob(\cE\mid\cB)\\
+&\le e^{-2^{-18}z}+3K^{5/2}e^{-K^{1/3}/12}+C_5K^{-1/4}+C_3'\big(10^{-52z}+e^{-1.1z}\big).
+\end{align*}
+Since $\log(\Lambda+3)\le3\log\log K$ for large $K$, $z\ge\log K/(750\log\log K)$, so the first term is at most $\exp(-5.09\cdot10^{-9}\log K/\log\log K)$ and the others are of smaller order; the sum is at most $\exp(-4\cdot10^{-9}\log K/\log\log K)$ for large $K$, which gives $c_*=4\cdot10^{-9}$. Every threshold on $K$ used above is explicit in terms of $A$ and of the constants $C_1,C_2,C_5,C_6$, which are effective (they were not evaluated). \qed
+
+\begin{remark}
+The mechanism: near the start of the path the triangles of black points with a common label are short for an effective reason (Lemma~\ref{lem:K}), so the early columns $\sqrt K,\dots,\alpha/8$, which span a factor of order $\sqrt K$, meet about $\log K/\log\log K$ of them; the ballot conditioning there destroys independence but keeps the two one-sided properties the argument needs (Lemma~\ref{lem:L}). The term $C_5K^{-1/4}$ from visits to the barrier is the largest error after the main one.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:C}}\label{sec:proofC}
+
+(a) Let $1\le l\le K^A$ and write $l=2^\mu l'$ with $l'$ odd, so $\mu\le A\log_2K\le\sqrt K-1$ and $l'=3^eh'\le K^A$ with $h'$ coprime to $6$. In Lemma~\ref{lem:decomp} each $F_{t_i,\alpha_i}(l'2^{s_i})$ has $K-\sqrt K\le K-\mu-1\le t_i\le K-1$, $|s_i|\le\mu\le\sqrt K$ and $0<\alpha_i\log_23-t_i<1$, so Theorem~\ref{thm:B} (with this $A$) bounds it by $|\Low_{t_i}|\delta_K$. Hence
+\[
+|M_K(l)|\le\delta_K\,2^{\mu+1}|S_K|+9l^3K2^{-K}|S_K|\le2l\delta_K|S_K|+9l^3K2^{-K}|S_K|\le3l\delta_K|S_K|
+\]
+for $K$ large in terms of $A$.
+
+(b) Lemma~\ref{lem:ET} with $H=\lfloor\delta_K^{-1/2}\rfloor\le K^A$: $D_K\le6/(H+1)+(4/\pi)\sum_{l\le H}3\delta_K\le C\sqrt{\delta_K}$. By Lemma~\ref{lem:EW}, $W(K-j,j)=|S_K|\mu_K([0,2^{-j}))$, and $|\mu_K([0,2^{-j}))-2^{-j}|\le D_K$.
+
+(c) By Lemma~\ref{lem:EW}, $E(2^K)\le W(K,j)+(K+j)^{14.3}$. By (b) at length $K+j$, $W(K,j)=W((K+j)-j,j)\le(2^{-j}+C\sqrt{\delta_{K+j}})|S_{K+j}|$, and $\delta_{K+j}\le\delta_K$ because $\log K/\log\log K$ increases for $K\ge e^e$. With Corollary~\ref{cor:size}(b),
+\[
+W(K,j)\le\big(2^{-j}+C\sqrt{\delta_K}\big)|S_{K+j}|\le\tfrac Cc\big(2^{-\eta j}+C2^{(1-\eta)j}\sqrt{\delta_K}\big)|S_K|.
+\]
+Take $j=\lceil\frac12\log_2(1/\delta_K)\rceil$: both terms are $O(\delta_K^{\eta/2})$, and $j=O(\log K)$. So $E(2^K)\ll\delta_K^{\eta/2}|S_K|+K^{O(1)}$. For $2^{K-1}<X\le2^K$ use the monotonicity of $E$, Corollary~\ref{cor:size}(a), and $\tfrac{\eta c_*}2\log K/\log\log K\ge\tfrac{\eta c_*}3\log\log X/\log\log\log X$ for large $X$ (as $K\ge\log_2X$). \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{An ineffective variant, and the count of exceptional windows}\label{rem:ridout}
+Replacing (P) by Ridout's theorem \cite{Rid57} (the $p$-adic form of Roth's theorem used in Mahler's bound for $\norm{(3/2)^n}$ \cite{Mah57}) gives the following, proved in the working document by a different chain argument in the middle columns $t/4\le k_{i-1}<t/2$. For $h=3^eh'\ge1$ with $h'$ coprime to $6$ and every $\epsilon>0$ there is $K_0(h,\epsilon)$, \emph{not effectively computable}, such that $|F_{t,\alpha}(h2^s)|\le\epsilon|B(t,\alpha)|$ for $K\ge K_0$ and $t,s,\alpha$ as in Theorem~\ref{thm:B}; consequently $\hat\mu_K(l)\to0$ for every fixed $l\ne0$, $D_K\to0$, $W(K-j,j)/|S_K|\to2^{-j}$ for every fixed $j$, and $E(X)=o(X^{1-\eta}(\log X)^{-3/2})$. The arithmetic input is that for every $h'\ge1$ and $\kappa>0$ there is $N_0(h',\kappa)$ with $2^{v_2(n)}3^{v_3(n-h')}\le|n|^{1+\kappa}$ for $|n|\ge N_0$, which follows from Ridout's theorem with target $\xi=1$. Ridout's paper was not read; the statement used is the one Mahler quotes as his Theorem~3 \cite{Mah57} (read from a page scan), also quoted by Kanado and Saito \cite{KS23} and confirmed against the zbMATH review.
+
+Using Evertse's quantitative Roth theorem with the three places $\infty,2,3$ \cite{Eve96} (p.~229, inequality (1.4) and bound (1.5), read from the page scan), the working document shows that, for $0<\kappa\le1$ and $D(n)=\log_2(2^{v_2(n)}3^{v_3(n-h')}/|n|)$, at most $N(\kappa)=2^{762}\kappa^{-42}$ integers $n$ with $|n|>(27h')^{2/\kappa}$ have $D(n)\ge\kappa\log_2|n|$, independently of $h'$. Hence, with $\kappa=1/(720z(\epsilon))$ for an explicit integer $z(\epsilon)$ from the proof of the ineffective statement, there is a computable $K_2(h,\epsilon)$ such that the lengths $K\ge K_2$ at which that statement fails lie in at most $N(\kappa)$ intervals $[\lambda/1.2,\,2.1\lambda]$, of unknown position. These two results are not used in this note.
+
+\subsection{The conditional saving under Statement T}\label{rem:T}
+For $h$ coprime to $6$, \emph{Statement $T(K,C,h)$} is: $\norm{h2^{-B}/3^k}\ge K^{-C}$ for all integers $1\le k\le K$ and $B\ge1$ with $|B-(K-k\log_23)|\le K^{2/3}$. It is open, of the same family as Mahler's problem on powers of $3/2$. A random model predicts that it holds for all large $K$ when $C>2$; a scan of its full window for $64\le K\le2000$ and $h=1,5,7,11,13$ found it to hold with $C=2.09$ (worst case). The working document proves: \emph{for every $C\ge1$ and $A\ge1$ there is $K_0(C,A)$ such that for $K\ge K_0$, $h=3^eh'$ with $3^e\le K^A$ and $T(K,C,h')$, and $t,s,\alpha$ as in Theorem~\ref{thm:B}, $|F_{t,\alpha}(h2^s)|\le|B(t,\alpha)|\exp(-K^{1/4})$}; the proof uses Lemma~\ref{lem:runs} with $\delta=K^{-C}$, $\varepsilon=K^{-1/4}$, in place of Lemma~\ref{lem:K}. If $T(K,C,h)$ holds for some $C$, every $A$, all large $K$ and all $1\le h\le K^A$ coprime to $6$, then $|\hat\mu_K(l)|\le\exp(-K^{1/5})$ for $1\le l\le K^A$, $D_K\ll_AK^{-A}$, and $E(X)\ll_AX^{1-\eta}(\log X)^{-A}$ for every $A$: a saving of every power of $\log X$, against the factor $\exp(-c'\log\log X/\log\log\log X)$ of Theorem~\ref{thm:C}. (The working document also shows that a power saving in $X$ would follow if the Fourier sums of the Syracuse residues $x/3^a$ over ballot words of length $K$ decayed like $2^{-\gamma K}/K$ at frequencies up to $2^{\gamma K}$; nothing of that kind is known.)
+
+\subsection{Some Diophantine input is necessary}\label{rem:alias}
+\begin{proposition}[aliasing]\label{prop:alias}
+Let $w\in B(t,\alpha)$ have its odd letters at positions $k_0<\dots<k_{\alpha-1}$. For every integer $m$,
+\[
+e\big(m2^tx(w)/3^\alpha\big)=e\big(mY(w)\big),\qquad Y(w)=\frac{C_w}{3^\alpha}=\sum_{i=0}^{\alpha-1}\frac{2^{k_i}}{3^{i+1}},
+\]
+so $F_{t,\alpha}(m2^t)=\sum_{w\in B(t,\alpha)}e(mY(w))$ is the characteristic function, at the integer $m$, of the real random variable $Y$. Every term of $Y$ is at most $1/3$.
+\end{proposition}
+
+\begin{proof}
+$2^tx(w)-3^\alpha r(w)=C_w$. For $i\ge1$ the ballot condition at time $k_i$ reads $3^i>2^{k_i}$, and $k_0=0$.
+\end{proof}
+
+Computed (double precision) on lowest classes: $|F_{t,\alpha}(m2^t)|/|B(t,\alpha)|$ is $0.00474,\,0.00056,\,0.00006$ for $m=1,2,5$ at $t=160$ ($|B|^{-1/2}=2^{-70}$), $0.00406,\,0.00048,\,0.00006$ at $t=320$ ($2^{-146}$) and $0.00323,\,0.00051,\,0.00005$ at $t=640$ ($2^{-297}$), and stays between $0.0025$ and $0.0043$ for the other $t\le1000$ examined; at the fixed frequency $1$ the same ratio is $2.3\cdot10^{-37}$ at $t=260$ (exact computation). So the residues $x(w)$ modulo $3^\alpha$ are not equidistributed on a lowest class, no bound of the kind of Theorem~\ref{thm:B} can hold uniformly in the frequency, and a proof must distinguish a fixed $h$ from $m2^t$ with small $m$ modulo $3^\alpha$; this is what (P) does (by (P), a class $m2^t$ with $m$ small is not of the form $h2^s$ with $h\le K^A$, $|s|\le\sqrt K$). The congruence $h'\equiv2^Bm\pmod{3^k}$ with $2^B|m|$ small is the definition of a label. This shows that \emph{some} lower bound for $\norm{h2^{-B}/3^k}$ is needed, not that the strength of any particular one is.
+
+\subsection{Tao's argument}\label{rem:tao}
+Tao's proof of Fourier decay for the Syracuse random variable \cite[Section~7]{Tao22} reduces it to a renewal process that must meet many white points between triangles of black points whose slanted side has slope $\log_29$; under his law the process advances by $\E(a_1+a_2)=4>\log_29$ per step and drifts across the triangles. Under the measure for which ballot words are typical (gaps of mean $\log_23$) it advances by exactly $\log_29$, parallel to the slanted side; three steps of his Section~7 (Case~2 and Case~3 of Proposition~7.8, and Lemma~7.10, numbering of version~7) use the strict inequality $\tfrac14\log9<\log2$, and a Monte Carlo computation of his majorant at a frequency $2^{l_0-1}$ with $l_0\approx n\log_23-2\sqrt n$ gives about $0.155,\,0.094,\,0.072$ at $n=60,120,240$ (evidence, not proof). Gon\c{c}alves, Greenfeld and Madrid \cite{GGM21} abstract Tao's argument into a renewal theorem whose hypothesis is ``walk slope greater than triangle slope''. In this note the drift is replaced by arithmetic input: (P) here, Ridout's theorem in \S\ref{rem:ridout}, Statement~T in \S\ref{rem:T}.
+
+\section{Verification status and reproducibility}\label{sec:verif}
+
+\subsection{What was checked numerically}
+The script \texttt{topology-lab/averaged\_carry\_lab.py} runs fourteen experiments with assertions (about $55$\,s; with \texttt{--quick} about $4$\,s, and all assertions pass in that mode). Ranges below are those of the full run as recorded in the working document, unless marked quick.
+\begin{enumerate}
+\item Theorem~\ref{thm:address} (address identity, range of $x$, Syracuse form, address gap): all $131{,}070$ words of length $\le16$.
+\item Proposition~\ref{prop:W}: $54$ cells $(K,j)$ (quick: $36$).
+\item Theorem~\ref{thm:lift} and the bit formula: agreement to $10^{-13}$ (quick: $3.4\cdot10^{-14}$ for $K\le10$).
+\item Arithmetic of a conditional exponent statement of the working document (not used here).
+\item The gluing identity of the working document and two auxiliary lemmas (not used here).
+\item A mean-square bound on average over the length from the working document, and its explicit constant (not used here).
+\item The supremum over unit frequencies of prefix sums (not used here).
+\item Proposition~\ref{prop:odd} and the other bounds from the deaths for $K\le20$, $l\le64$ (largest ratio of the two sides $0.92$ for $5\le K\le20$); sizes of near-coincidences.
+\item Lemmas~\ref{lem:structure}, \ref{lem:freeze}, \ref{lem:runs} on enumerated classes (quick: $7{,}584$ black runs in $300$ random columns within the stated lengths).
+\item Theorem~\ref{thm:recursion} in exact integers for $K\le1200$ (a second implementation to $K\le3000$), and the two-sided ratio of Corollary~\ref{cor:size}.
+\item The thresholds of Lemma~\ref{lem:labels}; Lemma~\ref{lem:survival}(a) (quick: $\max_{n\le400}\sqrt n\,\Prob(S_1,\dots,S_n>0)=0.802$); the frozen product of Lemma~\ref{lem:freeze} on uniform samples of lowest classes.
+\item Depth of near-coincidences over all pairs up to a scale, a gap principle, and the three-place reduction behind \S\ref{rem:ridout}.
+\item Proposition~\ref{prop:alias} (identity on every word of a small class; non-decay at $m2^t$).
+\item Lemma~\ref{lem:K} ($1{,}446$ labels up to scale $1200$, ratio at most $7$) and Lemma~\ref{lem:L} by an exact dynamic programme (quick: $65$ states, prefix length $30$, $\theta=0.63$: $\psi$ non-increasing, $\Q(g=3)\ge0.294$ at the $54$ states of height above $1$, against the bound $0.117$).
+\end{enumerate}
+Lemmas~\ref{lem:K} and \ref{lem:L} were also checked by a second, independent computation (exact dynamic programme not using the coupling, every reachable state for five prefix lengths and four values of $\theta$; least value of $\Q(g=3)$ at height above $1$ equal to $0.288$ against the bound $0.104$). (P) was checked on $7{,}914$ triples (Section~\ref{sec:padic}). The probabilistic Steps of Section~\ref{sec:proofB} cannot be tested by computation at any accessible size, since the thresholds are astronomically large; they rest on the written proof.
+
+As evidence about the truth: a separate C program (\texttt{ballot\_equidist.c}) enumerated $S_K$ for all $K\le44$ ($8.3\cdot10^{10}$ residues at $K=44$). $\max_{l\le256}|\hat\mu_K(l)|$ is $4.97\cdot10^{-6}$ at $K=44$, its $\log_2$ falls by $0.499$ per unit of $K$ over $20\le K\le44$ (square-root prediction $0.450$), and $\max|\hat\mu_K|\sqrt{|S_K|}$ stays between $1.3$ and $6.0$. This has one implementation above $K=22$, except that an independent enumeration reproduces square-root cancellation for every $K\le40$. It suggests a power saving; nothing of that is proved.
+
+\subsection{External results and how they were confirmed}
+\begin{itemize}
+\item Lagarias's survey \cite{Lag85}: Theorem~F (the bound $E(X)\ll X^{1-\eta}$, ``the sharpest known result concerning the size of the exceptional set'', with the constant ``defined in Theorem~D'') and Theorem~B (the parity-vector bijection) were seen in the HTML edition of the survey hosted by the CECM at Simon Fraser University, \S2.4 and \S2.2; in that edition the displayed formulas are images, so the theorem letters and wording were confirmed but the displayed exponent was not read there.
+\item Erd\H{o}s--Tur\'an \cite{KN74}, the binomial bounds \cite{MS77}, Hoeffding \cite{Hoe63}, Berry--Esseen and Chernoff bounds: standard; the numerical constants in the proof of Lemma~\ref{lem:survival} were not recomputed independently (only the boundedness of $M$ is used).
+\item Rhin \cite{Rhi87}: not read; used through Simons--de Weger \cite{SdW05} and Rozier--Terracol \cite{RT25} as described in Remark~\ref{rem:rhin}; only a bound polynomial in $t$ is needed.
+\item Garner \cite{Gar81}: as reported in Lagarias's annotated bibliography \cite{LagBib}; not used in any proof.
+\item Bugeaud--Laurent \cite{BL96}: not read; used through the quotations \cite{BB} (read at the source), \cite{PZ} and \cite{X26}; the specialisation to (P) was carried out and tested numerically (Section~\ref{sec:padic}).
+\item Ridout \cite{Rid57} and Evertse \cite{Eve96}: only in \S\ref{rem:ridout}; Ridout through Mahler's quotation \cite{Mah57}, \cite{KS23} and the zbMATH review; Evertse pages 225--229 read from the page scan.
+\item Tao \cite{Tao22}: read at the source twice (the second time against version~7); Gon\c{c}alves--Greenfeld--Madrid \cite{GGM21}: Theorem~1.6 read.
+\item The Sparre Andersen identity \cite{SA53,Spi56,Fel71}: not relied on; Theorem~\ref{thm:recursion} is proved in full.
+\end{itemize}
+
+\subsection{Status of the arguments}
+Every result of Sections~\ref{sec:address}--\ref{sec:proofC} except Theorem~\ref{thm:R} was checked in at least one independent reading with its own code, several in two; Theorem~\ref{thm:R}, taken from an earlier document, was taken as given by these readings. Theorem~\ref{thm:B} and Lemmas~\ref{lem:K}--\ref{lem:M} have had one (adversarial) reading, which found no mathematical error and led to corrections of wording and consistency, took (P) as given, and took as given the constants of Lemma~\ref{lem:survival}, the bound for $\Omega$ and Theorem~\ref{thm:R}. These readings were made by automated readers, not by specialists in the field. The arguments have not been refereed by a specialist, and the note has not been submitted anywhere.
+
+Theorem~\ref{thm:A}(a),(b) has not been found in Lagarias's survey (Theorems~D and F and their proofs), in OEIS A076227 (the sequence $|S_K|$; none of its formulas is the recursion or a $K^{-3/2}$ asymptotic) or A100982, or in the annotated bibliographies; the full texts of Terras (1976), Everett (1977), Applegate--Lagarias and Korec were not searched. No use of $p$-adic linear forms in logarithms on the $3x+1$ problem was found (arXiv abstracts; Lagarias's annotated bibliographies, which stop around 2009; Tao's Remark~7.5); the archimedean form has been used for cycles (Steiner, Simons--de Weger, Belaga--Mignotte, Brox). We have not found these results in the literature; our search was partial, and novelty has not been established. The argument of Section~\ref{sec:proofB} is close to Tao's pairing and renewal argument, with arithmetic input in place of the drift.
+
+\subsection{Reproduction}
+From the repository root:\\ \texttt{python3 topology-lab/averaged\_carry\_lab.py} (fourteen experiments; \texttt{--quick} for the short run); \texttt{python3 topology-lab/ballot\_equidist\_lab.py} (checks of the enumeration data for $K\le44$ from the stored output); the enumeration itself is \texttt{topology-lab/ballot\_equidist.c} (about $21$ minutes on four threads).
+
+\appendix
+\section{Correspondence of numbering}\label{app:map}
+
+The left column is this note; the right column is the numbering in the working document \texttt{GLOBAL\_CARRY\_STAGE26.md} (``26.x''), and \texttt{GLOBAL\_CARRY\_STAGE24.md} for Theorem~R.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+This note & Source \\
+\midrule
+Theorem~\ref{thm:A}(a), (b) & Theorem 26.11; Corollary 26.12(a) \\
+Theorem~\ref{thm:A}(c) & Corollary 26.12(b) \\
+Theorem~\ref{thm:B} & Theorem 26.20 \\
+Theorem~\ref{thm:C} & Corollary 26.21 \\
+Lemma~\ref{lem:parity} & Proof of Theorem 26.1(a); classical (Lagarias, Theorem B) \\
+Theorem~\ref{thm:address} & Theorem 26.1 \\
+Proposition~\ref{prop:W} & Theorem 26.2 \\
+Lemma~\ref{lem:cycle} & Lemma 26.C \\
+Theorem~\ref{thm:recursion} & Theorem 26.11 \\
+Corollary~\ref{cor:size} & Corollary 26.12(a), (c) \\
+Theorem~\ref{thm:R} & Stage 24, Theorem R(i), (iii) \\
+Lemma~\ref{lem:EW} & Proof of Theorem 26.4 (first line); Corollary 26.10(b) proof \\
+Corollary~\ref{cor:EX} & Corollary 26.12(b) \\
+Lemma~\ref{lem:ET} & Erd\H{o}s--Tur\'an as used in Theorem 26.4 \\
+Theorem~\ref{thm:lift} & Theorem 26.3 \\
+Proposition~\ref{prop:odd} & Proposition 26.8(a) \\
+Lemma~\ref{lem:decomp} & Proof of Corollary 26.10(a) (as used in 26.14(a), 26.21(a)) \\
+Lemma~\ref{lem:structure} & Lemma 26.D \\
+Lemma~\ref{lem:freeze} & Lemma 26.E \\
+Lemma~\ref{lem:runs} & Lemma 26.F \\
+Setup~\ref{setup}, Lemma~\ref{lem:band} & Theorem 26.9 Step 1; Theorem 26.13 preamble \\
+Lemma~\ref{lem:labels} & Lemma 26.H \\
+Lemma~\ref{lem:survival} & Lemma 26.I \\
+Lemma~\ref{lem:setupest} & Theorem 26.9 Steps 0--1; Theorem 26.13 Step 2 \\
+Lemma~\ref{lem:K} & Lemma 26.K \\
+Lemma~\ref{lem:L} & Lemma 26.L \\
+Lemma~\ref{lem:M} & Lemma 26.M \\
+Equation~\eqref{eq:55} & (5.5) in Theorem 26.20 \\
+Lemma~\ref{lem:facts}, \eqref{eq:54} & Theorem 26.13 Step 3, (5.4) \\
+Lemma~\ref{lem:claim} & The Claim in Theorem 26.13 Step 3 \\
+\S\ref{rem:ridout} & Theorem 26.13, Corollary 26.14, Proposition 26.17, Corollary 26.18 \\
+\S\ref{rem:T} & Statement T, Theorem 26.9, Corollary 26.10 \\
+Proposition~\ref{prop:alias} & Proposition 26.19 \\
+\S\ref{rem:tao} & Section 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{BB} M.~A. Bennett and Y.~Bugeaud, \emph{Effective results for restricted rational approximation to quadratic irrationals}, Acta Arith. \textbf{155} (2012), 259--269; Theorem~2.1.
+
+\bibitem{BL96} Y.~Bugeaud and M.~Laurent, \emph{Minoration effective de la distance $p$-adique entre puissances de nombres alg\'ebriques}, J. Number Theory \textbf{61} (1996), 311--342.
+
+\bibitem{BK17} Y.~Bugeaud and H.~Kaneko, \emph{On the digital representation of smooth numbers}, arXiv:1704.00432; Theorem~2.1.
+
+\bibitem{Eve96} J.-H. Evertse, \emph{An improvement of the quantitative Subspace theorem}, Compositio Math. \textbf{101} (1996), 225--311.
+
+\bibitem{Fel71} W.~Feller, \emph{An Introduction to Probability Theory and its Applications}, vol.~II, 2nd ed., Wiley, 1971, XII.6--7.
+
+\bibitem{Gar81} L.~E. Garner, \emph{On the Collatz $3n+1$ algorithm}, Proc. Amer. Math. Soc. \textbf{82} (1981), 19--22.
+
+\bibitem{GGM21} F.~Gon\c{c}alves, R.~Greenfeld and J.~Madrid, \emph{Generalized Collatz maps with almost bounded orbits}, arXiv:2111.06170.
+
+\bibitem{Hoe63} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{KS23} Y.~Kanado and K.~Saito, \emph{The simple normality of the fractional powers of two and the Riemann zeta function}, arXiv:2312.13943; Theorem~7.1.
+
+\bibitem{KN74} L.~Kuipers and H.~Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley, 1974.
+
+\bibitem{Lag85} J.~C. Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer. Math. Monthly \textbf{92} (1985), 3--23.
+
+\bibitem{LagBib} J.~C. Lagarias, \emph{The $3x+1$ problem: an annotated bibliography (1963--1999)}, arXiv:math/0309224.
+
+\bibitem{MS77} F.~J. MacWilliams and N.~J.~A. Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland, 1977.
+
+\bibitem{Mah57} K.~Mahler, \emph{On the fractional parts of the powers of a rational number (II)}, Mathematika \textbf{4} (1957), 122--124.
+
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A076227 and A100982.
+
+\bibitem{PZ} I.~Pink and V.~Ziegler, \emph{Effective resolution of Diophantine equations of the form $u_n+u_m=wp_1^{z_1}\cdots p_s^{z_s}$}, arXiv:1604.04720; Theorem~2.
+
+\bibitem{Rhi87} G.~Rhin, \emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e}, in: S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, Progr. Math. \textbf{71}, Birkh\"auser, 1987.
+
+\bibitem{Rid57} D.~Ridout, \emph{Rational approximations to algebraic numbers}, Mathematika \textbf{4} (1957), 125--131.
+
+\bibitem{RT25} O.~Rozier and C.~Terracol, arXiv:2502.00948, Proposition~6.3.
+
+\bibitem{SdW05} J.~Simons and B.~de~Weger, \emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem}, Acta Arith. \textbf{117} (2005), 51--70.
+
+\bibitem{SA53} E.~Sparre Andersen, \emph{On the fluctuations of sums of random variables}, Math. Scand. \textbf{1} (1953), 263--285; \textbf{2} (1954), 195--223.
+
+\bibitem{Spi56} F.~Spitzer, \emph{A combinatorial lemma and its application to probability theory}, Trans. Amer. Math. Soc. \textbf{82} (1956), 323--339.
+
+\bibitem{Tao22} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math. Pi \textbf{10} (2022), e12; arXiv:1909.03562.
+
+\bibitem{Ter76} R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith. \textbf{30} (1976), 241--252.
+
+\bibitem{X26} B.~\.{I}rez Ayd\i n, H.~Batte, \.{I}.~\.{I}nam, F.~Luca and Z.~Demirkol \"Ozkaya, \emph{On the Diophantine inequality $|x^2-2^a3^b|<3\max\{a,b\}$}, arXiv:2606.18500; Theorem~2.3.
+
+\bibitem{Yu07} K.~Yu, \emph{$p$-adic logarithmic forms and group varieties III}, Forum Math. \textbf{19} (2007), 187--280.
+
+\end{thebibliography}
+
+\end{document}

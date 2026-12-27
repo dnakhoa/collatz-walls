@@ -1,0 +1,452 @@
+\section{The seven walls}\label{sec:walls}
+
+We group the barriers in the sources into seven kinds. This section gives each kind a number and a name, the structures in
+which the conclusion fails, and one theorem that says which premises hold in those structures. Sections~\ref{sec:density}
+to~\ref{sec:relaxed} give the sources, the dates and the stronger statements, one section for each wall. Walls~1 to~5 have
+the numbers and names of~\cite{doan2026a}; Walls~6 and~7 are added here. We suggest that a wall be cited by number and
+name, with its parameter where it has one, as in ``Wall~3 (size) at height~$H$''.
+
+\subsection{Walls, and what it means to cross one}
+
+\begin{definition}[Wall]\label{def:wall}
+Let $C$ be a conclusion.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{wall of models} for $C$ is a nonempty family $\mathfrak M$ of structures in each of which $C$ fails. Its
+members are the \emph{controls} of the wall. An \emph{argument} for $C$ is a finite list of properties that hold for
+$\mathbf N$, its \emph{premises}. An argument is \emph{behind} the wall if all its premises hold in one and the same
+control $M$. Then the premises and $M$ form a model barrier in the sense of Definition~\ref{def:barrier}.
+\item A \emph{wall of certificates} for $C$ is a non-existence barrier $\mathcal V$ to $C$. A method is \emph{behind} it if
+it seeks to derive $C$ for $\mathbf N$ from the validity of a certificate in $\mathcal V$.
+\end{enumerate}
+A property \emph{separates} $\mathbf N$ from a structure $M$ if it holds for $\mathbf N$ and fails for $M$. An argument
+\emph{crosses} a wall of models if it is not behind it, that is, if for every control $M$ it has a premise that separates
+$\mathbf N$ from $M$. A method crosses a wall of certificates if it is not behind it. A wall may depend on a parameter, as
+Walls~2, 3 and~6 below do, and a wall that is stated for both halves of the conjecture is one family of controls for each
+half.
+\end{definition}
+
+\needspace{7\baselineskip}
+\begin{proposition}\label{prop:cross}
+Let $C$ be a conclusion.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item No list behind a wall of models for $C$ implies $C$. If $q_1,\dots,q_r$ hold for $\mathbf N$ and together imply $C$,
+then for every control $M$ of every wall of models for $C$ at least one $q_i$ separates $\mathbf N$ from $M$.
+\item No certificate of a wall of certificates is valid for $\mathbf N$. A proof of $C$ that exhibits a valid certificate uses one
+outside the wall.
+\item If a list $P_1$ is behind $\mathfrak M_1$, a list $P_2$ is behind $\mathfrak M_2$, and both hold in a common control
+$M\in\mathfrak M_1\cap\mathfrak M_2$, then $P_1\cup P_2$ is behind both walls. Without a common control, $P_1\cup P_2$ may
+imply $C$.
+\item To cross a wall is necessary for a proof of $C$ and not sufficient. A property that is behind a wall can be a step
+of a proof.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (b) are Proposition~\ref{prop:limits}(a). (c) The first sentence is the definition, and the second is
+Proposition~\ref{prop:limits}(c). (d) Necessity is (a) and (b). For the rest, take the example in the proof of
+Proposition~\ref{prop:limits}(c): its premise $P_1$ crosses the wall $\{\mathbf N^-\}$ and does not imply the conclusion
+there. The last sentence is Proposition~\ref{prop:limits}(b).
+\end{proof}
+
+So a wall is used as a test. List the premises of an argument, as statements about a structure. For a control $M$ of
+Wall~$k$, decide for each premise whether it holds in $M$. If all of them hold, the argument is behind Wall~$k$ and does not
+prove $C$. If one fails, it is the place where the argument uses something that $\mathbf N$ has and $M$ lacks, and it is
+this premise that carries the proof past $M$. A task of the form ``cross Wall~$k$'' is therefore: find properties, other
+than the definition of $\mathbf N$ itself, that hold for $\mathbf N$ and can be proved, such that in each control of
+Wall~$k$ one of them fails.
+
+\begin{remark}[The test depends on how the argument is written]\label{rem:trivial}
+The definition of $\mathbf N$ is itself a list of premises: every point is a positive integer, and the map is $T$. It
+holds for $\mathbf N$, and one of its two parts fails in every control of Walls~1 to~4, 6 and~7. So an argument that names
+only these two properties crosses every wall of models, and it has proved nothing: all the work is then in the step
+from the premises to $C$. The test says something about the premises that the steps of an argument use in place of the
+definition of $\mathbf N$, that is, about the lemmas through which the definition enters. The finer the list of lemmas,
+the more the test says. For a lemma that fails in a control it gives a question with a definite answer: which of
+positivity, integrality at all primes and the exact map does the proof of the lemma use, and where.
+\end{remark}
+
+\subsection{Notation for the controls}
+
+As in Section~\ref{sec:setting}, $O$ is a finite nonempty union of cycles of $T$ whose points are positive rationals and not
+integers, and $\mathbf N\cup O$ is the union with the map $T$. Such cycles exist: $\{\tfrac15,\tfrac45,\tfrac25\}$ is one. In
+$\mathbf N\cup O$ the conclusion $C_{\mathrm{cyc}}$ fails, and $C_{\mathrm{div}}$ holds there if it holds for $\mathbf N$. An
+\emph{edit} is a map $f$ of the positive integers to themselves; $E_f$ is the set of $n$ with $f(n)\ne T(n)$, and $A_f$ the
+set of $n$ whose $T$-orbit meets $E_f$ (Section~\ref{sec:edited}). A start outside $A_f$ has the same orbit under $f$ and
+under $T$. By Theorem~\ref{thm:thinedit}(c), for every nondecreasing unbounded $g$ with values in the nonnegative
+integers there is an edit $f$ with an unbounded orbit, with the same cycles as $T$, with
+$|A_f\cap[1,X]|\le g(X)(1+\log_2X)$ for all $X$, and with $f(n)\equiv T(n)\pmod L$ for all but finitely many $n$, for every
+modulus $L$. We call such an $f$ a \emph{sparse edit}. For a sparse edit $C_{\mathrm{div}}$ fails.
+
+Let $A$ be a set of positive rationals with finitely many elements in each bounded interval. The \emph{density} of
+$B\subset A$ in $A$ is the limit of $|B\cap(0,X]|/|A\cap(0,X]|$ as $X\to\infty$, if it exists; lower, upper and
+logarithmic densities in $A$ are defined in the same way.
+
+\subsection{The walls}
+
+\begin{theorem}[Wall 1: density]\label{thm:wall1}
+The controls are the structures $\mathbf N\cup O$, for $C_{\mathrm{cyc}}$, and the sparse edits $f$ for which $A_f$ has
+natural density zero, for $C_{\mathrm{div}}$. Let $\pi$ be a condition on a point of a structure that depends only on the
+forward orbit of the point. Every statement that the set of points with $\pi$ has natural, lower, upper or logarithmic
+density equal to, at least or at most a given number holds in every control if it holds for $\mathbf N$. For the
+controls $\mathbf N\cup O$ the same is true of every property that does not change when finitely many points are added to a
+structure.
+\end{theorem}
+
+\begin{proof}
+In $\mathbf N\cup O$ a positive integer has its $T$-orbit, and $O$ is finite. So the set of points with $\pi$ differs from
+that of $\mathbf N$ by a finite set, and so do the two underlying sets; the densities are the same. For an edit $f$, a start
+outside $A_f$ has the same orbit under $f$ and under $T$, so the sets of starts with $\pi$ under the two maps differ only
+inside $A_f$. A set of natural density zero has logarithmic density zero. With $g(X)\le\log_2(X+1)$ the set $A_f$ of a
+sparse edit has natural density zero.
+\end{proof}
+
+Behind Wall~1 are the theorems of Table~\ref{tab:density} that give the density of a set of starts defined by a
+stopping time or by the least element of the orbit, and, by Proposition~\ref{prop:exponent}(b), Nashida's bound. Section~\ref{sec:density} has the stronger statement for most of them:
+the theorem is proved, by its own proof, for a map $T_d$ with a second cycle. A premise that speaks about every single
+point of the structure is not of the form in the theorem. Mazur's theorem in that table is an example: it gives a set
+of predecessors of positive lower density for every integer prime to $3$, and it fails in $\mathbf N\cup O$; in the sparse
+edits it holds if it holds for $T$, and, unless $T$ itself has an unbounded orbit, another premise of his argument fails
+there (Section~\ref{sec:density}).
+
+\begin{theorem}[Wall 2: local data]\label{thm:wall2}
+Let $S$ be a finite set of primes that contains $2$ and $3$. The controls are $\mathbf N^-$ and the structures
+$\mathbf N\cup O$ in which every point of $O$ is integral at every prime of $S$, for $C_{\mathrm{cyc}}$, and the sparse
+edits, for $C_{\mathrm{div}}$. The \emph{local data at $S$} of a structure whose points are rationals integral at $S$
+consist of
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the fact that every point is integral at every prime of $S$;
+\item for every modulus $L$ whose prime factors lie in $S$, the set of residues modulo $L$ that are taken by points of
+arbitrarily large absolute value;
+\item for every such $L$, the residue modulo $L$ of the image of a point $x$ as a function of the residue of $x$ modulo
+$2L$, for all but finitely many points $x$.
+\end{enumerate}
+$\mathbf N$ and all the controls have the same data \textup{(i)} to \textup{(iii)}. So every property that is determined
+by these data holds in the controls if it holds for $\mathbf N$. Controls $\mathbf N\cup O$ exist for every $S$.
+\end{theorem}
+
+\begin{proof}
+$\mathbf N$ and $\mathbf N\cup O$ contain every positive integer and $\mathbf N^-$ every negative integer, so every residue
+modulo every $L$ is taken by points of arbitrarily large absolute value, and all points are integral at $S$. In these
+three structures the map is $T$, and since $2\in S$ the residues of $x/2$ and of $(3x+1)/2$ modulo $L$ depend only on the
+residue of $x$ modulo $2L$. A sparse edit
+has the underlying set of $\mathbf N$ and satisfies $f(n)\equiv T(n)\pmod L$ for all but finitely many $n$. The existence is
+Theorem~\ref{thm:r58}.
+\end{proof}
+
+By the theorem of Terras and Everett, the parity words that occur arbitrarily far out are determined by \textup{(ii)}
+and \textup{(iii)} for $L=2^s$. Section~\ref{sec:local} has the stronger statements, among them Proposition~\ref{prop:blind}: a map $T_d$ with
+$d\equiv1$ modulo any given power of $6$ can have a cycle with any given parity word with $3^m<2^K$.
+
+\begin{theorem}[Wall 3: size]\label{thm:wall3}
+Let $H\ge1$. The controls are the structures $\mathbf N\cup O$ in which every point of $O$ exceeds $H$, for
+$C_{\mathrm{cyc}}$, and the sparse edits $f$ with $A_f\cap[1,H]=\emptyset$, for $C_{\mathrm{div}}$. Both exist for every
+$H$. The following hold in every control if they hold for $\mathbf N$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item every property that is determined by the points of the structure in $(0,H]$ and their orbits, in particular the
+outcome of a verification of all starts up to $H$;
+\item for the controls $\mathbf N\cup O$, every statement that is true of every cycle of $T$ in $\Q_{>0}$, in particular
+the bounds for the length of a cycle in terms of its least element.
+\end{enumerate}
+A lower bound for $|2^K-3^m|$ is a statement about the integers $K$ and $m$, and holds whatever the structure.
+\end{theorem}
+
+\begin{proof}
+The points of $\mathbf N\cup O$ in $(0,H]$ are the positive integers up to $H$, with their $T$-orbits. A start $n\le H$ of
+such an edit is outside $A_f$ and has its $T$-orbit. The cycles of $\mathbf N\cup O$ are cycles of $T$ in $\Q_{>0}$. The
+controls exist by Theorem~\ref{thm:r58} and by Theorem~\ref{thm:thinedit}(c) with $g(X)=0$ for $X\le H$.
+\end{proof}
+
+The families decrease as $H$ grows, so an argument that crosses Wall~3 for one $H$ crosses it for every larger $H$. To
+raise the bound of a verification does not cross it for any $H$ beyond the new bound.
+
+\begin{theorem}[Wall 4: counting]\label{thm:wall4}
+The controls are the structures $\mathbf N\cup O$, for $C_{\mathrm{cyc}}$. For a structure $A$ let $n_A(X)$ be the number of
+its cycles with at most $X$ elements. Then $0\le n_{\mathbf N\cup O}(X)-n_{\mathbf N}(X)\le c$ for all $X$, where $c$ is the
+number of cycles in $O$. So every property that is determined by the function $n_A$ up to a bounded error holds in the
+controls if it holds for $\mathbf N$. For every $\varepsilon>0$ there is a control with $O$ a single cycle of $K$ elements,
+$m$ of them odd, such that $\binom Km/(2^K-3^m)<\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:samedata}(c) and Theorem~\ref{thm:block}(e).
+\end{proof}
+
+So an estimate of the number of cycles with an error term $O(1)$ whose constant is not specified, or with a larger
+error term, is behind Wall~4, and so is the
+statement that the expected number of cycles on a shell is small. This wall does not concern $C_{\mathrm{div}}$.
+
+\begin{theorem}[Wall 5: certificates]\label{thm:wall5}
+Let $\mathcal V_5$ be the class of weak $J$-certificates, for all $J\ge1$, whose function is a bounded correction
+$V(n)=n\,U(n)$ with $0<\lambda\le U\le\Lambda$. Then $\mathcal V_5$ is a wall of certificates for $C_{\mathrm{div}}$.
+\end{theorem}
+
+\begin{proof}
+A bounded correction is proper, so (N1) is Lemma~\ref{lem:cert-conclusion}(i). For (N2), Theorem~\ref{thm:C} with
+$z=-1$ gives, for every $X_0$, an $n\ge X_0$ with $V(T^tn)>V(n)$ for $1\le t\le J$, so no selection $t(n)\le J$ is valid.
+\end{proof}
+
+Wall~5 has no controls: it is a statement about the positive integers alone. Its proof uses the expanding points of
+$\Ztwo$, such as $-1$, which positive integers follow for as long as one likes. Theorem~\ref{thm:R} excludes corrections
+built from residues and valuations, and Section~\ref{sec:certificates} and Appendix~\ref{app:certificates} list the other
+classes, with the conclusion that a certificate of each class would give. No certificate that starts at an unspecified
+$X_0$ gives $C_{\mathrm{cyc}}$.
+
+\begin{theorem}[Wall 6: premises uniform over a class of maps]\label{thm:wall6}
+Let $\mathcal G$ be a class of maps of the positive integers to themselves that contains $T$. The controls are the members of
+$\mathcal G$ for which $C$ fails. A list of properties that hold for every member of $\mathcal G$ is behind the wall as soon
+as there is a control. The class has a control if it contains one of the following maps:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item for $C_{\mathrm{cyc}}$: $T_{-1}$, $T_5$ or $F_5$, each of which has more than one cycle;
+\item for $C_{\mathrm{div}}$: a sparse edit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A property that holds for every member holds for the control. The cycles are those of Section~\ref{sec:setting}, and
+the sparse edits are those of Theorem~\ref{thm:thinedit}(c).
+\end{proof}
+
+Wall~6 is Proposition~\ref{prop:limits}(a) for premises that are obtained in one particular way, so it adds no new
+principle: it describes an argument each of whose steps is valid for every map of a class. Of its controls, the sparse
+edits are those of Walls~1 to~3, and $T_{-1}$ is a copy of $\mathbf N^-$ under $x\mapsto-x$ (Wall~2); $T_5$ and $F_5$
+occur in no other wall.
+The parts of Walls~1 to~3 for $C_{\mathrm{div}}$ are the case $\mathcal G=\{T,f\}$ with $f$ a sparse edit.
+Section~\ref{sec:uniform} lists the classes in the sources (Table~\ref{tab:uniform}). For $F_5$ an unbounded orbit is
+expected and not proved, so $F_5$ gives a measured barrier to $C_{\mathrm{div}}$ and not a proved one. That no algorithm
+decides the conjecture for all members of a class is a different statement and not a wall
+(Proposition~\ref{prop:limits}(d)).
+
+\begin{theorem}[Wall 7: a larger or relaxed domain]\label{thm:wall7}
+The controls are $\Ztwo$ with the map $T$, for $C_{\mathrm{cyc}}$ and $C_{\mathrm{div}}$, and $\Zt$ with $T$, for
+$C_{\mathrm{cyc}}$; here $C_{\mathrm{div}}$ is read as ``every orbit is eventually periodic''. Let $\Psi$ be a condition on $x\in\Ztwo$ such that the set of $x$ with $\Psi$ is closed in $\Ztwo$; this
+is so if $\Psi(x)$ depends only on the parities of $T^j(x)$ for $j$ in a fixed finite set. If $\Psi(n)$ holds for every positive
+integer $n$, then $\Psi(x)$ holds for every $x\in\Ztwo$. So a statement ``$\Psi(n)$ for all $n$'' with such a $\Psi$ is
+behind the wall.
+\end{theorem}
+
+\begin{proof}
+The positive integers are dense in $\Ztwo$. The parity word of $T^j(x)$ is the parity word of $x$ shifted by $j$ places,
+and every sequence of parities is the parity word of one $x\in\Ztwo$ (Section~\ref{sec:setting}). So $\Ztwo$ contains a
+cycle for every periodic word, and points whose orbits are not eventually periodic. The cycles for the words with $m\ge1$
+odd letters lie in $\Zt$.
+\end{proof}
+
+So a premise of the form ``$\Psi(n)$ for all $n$'' crosses Wall~7 only if $\Psi$ is not a closed condition in the
+$2$-adic topology. Such a premise need not be deep: ``$T$ has no fixed point'' holds for $\mathbf N$ and fails in $\Ztwo$
+and in $\Zt$, where $0$ and $-1$ are fixed. Section~\ref{sec:relaxed} has the other controls of this kind in the
+sources, ordered rings and sequences with bounded errors, and the non-existence results that belong here: the refutations
+within one relaxation of the constraints on a cycle (Table~\ref{tab:relaxed}). Their conclusion is the absence of cycles
+of one length and height, and not $C_{\mathrm{cyc}}$.
+
+\subsection{The walls together}
+
+Table~\ref{tab:walls} collects the seven walls.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}>{\raggedright\arraybackslash}p{0.285\textwidth}@{}}
+\toprule
+Wall & Behind it & Controls & To cross it\\
+\midrule
+1 density\newline Thm~\ref{thm:wall1}, Sec.~\ref{sec:density} & densities of sets of starts that are defined by their orbits &
+cyc: $\mathbf N\cup O$\newline div: sparse edits with $A_f$ of density zero &
+premises that fail when finitely many points are added (cyc), and when the map is changed on a set of starts of density
+zero (div)\\
+2 local data\newline Thm~\ref{thm:wall2}, Sec.~\ref{sec:local} & integrality at $S$; residues to moduli with primes in $S$, of points and
+of their images & cyc: $\mathbf N^-$; $\mathbf N\cup O$ integral at $S$\newline div: sparse edits &
+premises that fail in these controls, for every finite $S$; so they are not determined by the local data at any $S$\\
+3 size\newline Thm~\ref{thm:wall3}, Sec.~\ref{sec:size} & the structure up to $H$; for cycles, what holds for every positive rational
+cycle & cyc: $\mathbf N\cup O$ above $H$\newline div: sparse edits that are $T$ up to $H$ &
+premises that fail in these controls; so they are not determined by the structure up to $H$, and for cycles not true of every
+positive rational cycle\\
+4 counting\newline Thm~\ref{thm:wall4}, Sec.~\ref{sec:counting} & the number of cycles up to a bounded error; expected counts &
+cyc: $\mathbf N\cup O$\newline div: -- & premises that fail when one cycle is added\\
+5 certificates\newline Thm~\ref{thm:wall5}, Sec.~\ref{sec:certificates} & weak certificates with a bounded correction &
+none; a class of certificates\newline cyc: --\quad div: proved & a certificate outside the class, and outside the classes
+of Section~\ref{sec:certificates}, or no certificate\\
+6 uniform premises\newline Thm~\ref{thm:wall6}, Sec.~\ref{sec:uniform} & what holds for every map of a class &
+cyc: $T_{-1}$, $T_5$, $F_5$\newline div: sparse edits\newline each if it lies in the class & a premise that fails for a map of the
+class\\
+7 larger domain\newline Thm~\ref{thm:wall7}, Sec.~\ref{sec:relaxed} & statements ``$\Psi(n)$ for all $n$'' with $\Psi$ closed in the
+$2$-adic topology & cyc: $\Ztwo$; $\Zt$\newline div: $\Ztwo$ & premises that fail in $\Ztwo$ and in $\Zt$\\
+\bottomrule
+\end{tabular}
+\caption{The seven walls, with the theorem and the section of each. ``cyc'' and ``div'' stand for $C_{\mathrm{cyc}}$ and
+$C_{\mathrm{div}}$; a dash means that the wall does not concern that half. $\mathbf N\cup O$ is the positive integers
+together with finitely many cycles of $T$ in the positive rationals, $\mathbf N^-$ the negative integers, a sparse edit
+a map that agrees with $T$ outside a thin set and has an unbounded orbit, $T_{-1}$ and $T_5$ the maps for $3x-1$ and
+$3x+5$, $F_5$ the map for $5x+1$. Walls~2, 3 and~6 depend on a parameter: $S$, $H$, the class. ``To cross'' is
+Definition~\ref{def:wall}: for every control the argument has a premise that holds for $\mathbf N$ and fails there; see
+Remark~\ref{rem:trivial} for what this does and does not show.}\label{tab:walls}
+\end{table}
+
+Two walls of models with a common control are crossed only by an argument that has a premise which fails in that
+control (Proposition~\ref{prop:cross}(c)). Two families of common controls are known, besides $\mathbf N^-$, which
+as $T_{-1}$ is also in Wall~6.
+
+\begin{corollary}[What a proof contains]\label{cor:walls}
+Let $q_1,\dots,q_r$ be properties that hold for $\mathbf N$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that they imply $C_{\mathrm{cyc}}$. Then for every finite set $S$ of primes, every $H\ge3$ and every
+$0<\varepsilon<1$, some $q_i$ fails for the structure $\mathbf N\cup O$ of Theorem~\ref{thm:pooledworld}, which is at once a
+control of Wall~1, of Wall~2 for $S\cup\{2,3\}$, of Wall~3 for $H$ and of Wall~4. Some $q_i$ fails for $\mathbf N^-$, and
+some $q_i$ fails for $\Zt$ with $T$.
+\item Suppose that they imply $C_{\mathrm{div}}$. Then for every $H\ge1$ and every nondecreasing unbounded $g$ with values
+in the nonnegative integers, with $g(X)=0$ for $X\le H$ and $g(X)\le\log_2(X+1)$, some $q_i$ fails for a sparse edit $f$
+with this $g$, which is at once a control of Wall~1, of Wall~2 for every $S$, of Wall~3 for $H$, and of Wall~6 for every
+class that contains $f$. Some $q_i$ fails for $\Ztwo$ with $T$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:cross}(a), with the controls of Theorems~\ref{thm:wall1} to~\ref{thm:wall4}, \ref{thm:wall6}
+and~\ref{thm:wall7}. The structure of Theorem~\ref{thm:pooledworld} is $\mathbf N\cup O$ with $O$ a single cycle above $H$
+and integral at $S$.
+\end{proof}
+
+Part~(a) says that a proof of $C_{\mathrm{cyc}}$ has a premise that does not follow from positivity together with
+integrality at any given finite set of primes, and a premise that fails for the negative integers. It does not say which
+premises these are: ``$1$ is a point'' separates $\mathbf N$ from $\mathbf N^-$. Section~\ref{sec:crossing} shows which
+premises the proved theorems on cycles use. Part~(b) says
+that a proof of $C_{\mathrm{div}}$ tells $T$ from a map that agrees with $T$ except at a set of integers as thin as one
+likes, and that it has a premise that fails in $\Ztwo$.
+
+Three kinds of statement in the sources are not walls. A \emph{heuristic} is given in neither form of
+Definition~\ref{def:barrier}: it names no control and no class of certificates, or it names a control and no premises
+that hold in it; in the second case we call it a \emph{requirement}. A
+\emph{reformulation} is equivalent to the conjecture or to one half of it, and says nothing about a method. An
+\emph{undecidability} theorem is about a class of maps and does not single out $T$. Sections~\ref{sec:barrier},
+\ref{sec:uniform} and~\ref{sec:labels} treat them.
+
+\subsection{Earlier definitions}\label{sec:earlierdefs}
+
+Table~\ref{tab:defs} sets the notions that the sources define or name against Definitions~\ref{def:barrier}
+and~\ref{def:wall}.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{2.7cm}L{1.65cm}L{2.0cm}L{5.0cm}L{3.8cm}@{}}
+\caption{Notions of barrier in the sources, in order of date. The fourth column gives the meaning in the source, in our
+words. The last column gives it in the terms of this paper.}\label{tab:defs}\\
+\toprule
+Source & Date & Term & Meaning in the source & In the terms of this paper\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Term & Meaning in the source & In the terms of this paper\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Halbeisen, Hunger\-b\"uhler \cite[p.~238]{hh1997} & 1997 & none & the known length estimates hold for rational cycles too, so an
+approach by them cannot show that $\{1,2\}$ is the only cycle & model barrier: $P$ the length estimates, $M$ the rational
+cycles; Wall~3\\\addlinespace[2.5pt]
+Akin \cite[p.~12]{akin2004} & 2002-06 & ``too general'' & a method that works in the same way for every odd multiplier, while
+for the multiplier $5$ there are two disjoint cycles & model barrier: $P$ the conjugacy with the shift, $M$ the map $F_5$;
+Wall~6\\\addlinespace[2.5pt]
+Akin \cite[p.~18]{akin2004} & 2002-06 & none & a proof will have to explain the role of $3$, as opposed to $5$ &
+requirement; names the control $F_5$ and no $P$\\\addlinespace[2.5pt]
+Chamberland \cite[\S6]{chamberland2003} & 2003 & larger spaces & domains to which $T$ extends, collected as a technique & no
+barrier; two of the domains, $\Zt$ and $\Ztwo$, are the controls of Wall~7\\\addlinespace[2.5pt]
+Tao \cite{tao2011} & 2011-08-25 & none & a proof that there is no other cycle would give a strong separation of powers of $2$
+and $3$, so it is expected to use or to give results on transcendence & heuristic; the implication is a theorem\\\addlinespace[2.5pt]
+Question on Math. Stack Ex\-change \cite{mse2498259} & 2017-10-31 & technique that can be ruled out & asks for a property that a proof must use, on the
+model of relativisation & asks for model barriers, and names none\\\addlinespace[2.5pt]
+Tao \cite[522952]{tao2019blog} & 2019-09-22 & none & a bound shared with $3x-1$ and a finite check could together give a
+proof; only the check would tell the maps apart & Proposition~\ref{prop:limits}(b)\\\addlinespace[2.5pt]
+Tao \cite[slides 33--34, 42--43]{tao2020} & 2020-02-01 & none & a proof uses, at some point, a property that $3n-1$ does not
+share; the same for FRACTRAN programs & Proposition~\ref{prop:cross}(a) for the control $T_{-1}$; no $P$\\\addlinespace[2.5pt]
+Question on Less\-Wrong \cite{alfour2022} & 2022-08-24 & barrier & asks for a class that contains everything provable now, and for a proof
+that the problem lies outside it & asks for a barrier, and names none\\\addlinespace[2.5pt]
+Matsuura \cite[\S\S3--4]{matsuura2026} & 2026-01-02 & difficulty; structural gap & four difficulties collected from the
+literature: no monotone invariant, almost all is not all, checks of single orbits, undecidable generalisations; a gap is a
+missing mathematical language, and is set against a permanent barrier & heuristic\\\addlinespace[2.5pt]
+Chang \cite[Thm~13.1]{chang2026} & 2026-03-10 (we read the version of 2026-12-14) & paradigm; obstruction & a framework
+that gives a result on almost all orbits, with a reason why it does not reach all of them; $29$ are listed & heuristic; no
+control and no class is defined\\\addlinespace[2.5pt]
+Eltgroth \cite[Def.~3.4]{eltgroth2026} & 2026-03-20 & neglecton & a class that stationary averages send to zero and that
+decides the step from almost all to all & heuristic; no control\\\addlinespace[2.5pt]
+Fujimoto \cite[Table~1]{fujimoto2026} & 2026-05-28 & route; break point; common wall & seven ways to reduce the conjecture,
+each with what is proved and the place where the step to the conjecture is missing & heuristic\\\addlinespace[2.5pt]
+Marchetto \cite{marchetto2026} & 2026-07-10; 07-17; 07-18 & obstruction; no-go & no potential $\log n+w(n)$, first with $w$ a function of
+$n\bmod2^j$, then with any bounded $w$, descends along a given kind of schedule, with finitely many exceptions allowed &
+non-existence barrier; bounded $w$ is in Wall~5\\\addlinespace[2.5pt]
+Research note of the account valentil \cite{valentil2026} & 2026-07-25 & wall & a list of seven named walls of one project
+(measure zero, non-arithmetic conjugacy, tail event, two bases, almost all, no generic proof, saturation by rational cycles),
+said there to be ``asserted, not proved''; the note proposes to state each wall as a theorem checked by machine & a list of
+labels with a citation each; no premises, no controls. No theorem of the kind is in the repository\\\addlinespace[2.5pt]
+\optrow{Claim-card wiki \cite{plasma2026}, page on walls & 2026-07-26 & wall & a proved impossibility for one class of methods: the map $3n-1$
+satisfies the hypotheses and violates the conclusion; claims seen only on instances have a separate grade & model barrier with
+the control $T_{-1}$, proved or measured\\\addlinespace[2.5pt]}
+Collatz barrier atlas \cite[\S0]{atlas2026} & 2026-09-23 & barrier; overcomes; blind & a result overcomes a barrier if its conclusion is
+false for the control, and is blind to it if the conclusion holds there & model barrier: $P$ the result, $M$ the control;
+``blind'' is ``behind'', for one control\\\addlinespace[2.5pt]
+Palmqvist \cite{palmqvist2026} & 2026-10-09 & no-go theorem & ``folklore results collected with proofs, to delimit where a
+proof can live'': three theorems, with proofs, that a function of residues, of bounded lookahead, or monotone in $n$ within
+residue classes is not a strict potential, and two cited ones (undecidability for the class; rewriting certificates); then what
+any proof must use & non-existence barriers for classes of certificates (Wall~5); no controls. Five theorems of one
+author\\\addlinespace[2.5pt]
+The Five Collatz Barriers \cite{bohemian2026}, table & 2026-11-27 & barrier & one of five structures on which every strategy has to fail: $3n-1$,
+$5n+1$, the negative integers, $\Ztwo$, Conway's maps & four controls, of Walls~2, 6 and~7, and an undecidability theorem\\\addlinespace[2.5pt]
+Pang \cite{pang2026} & 2026-11-28 & barrier & an entry of a ledger: a class of arguments, a witness against it, a formal
+theorem on the witness, and a direction that stays open & results of one project: model barriers, non-existence barriers and facts\\\addlinespace[2.5pt]
+The Five Collatz Barriers \cite{bohemian2026}, no-go & 2026-11-29 & no-go & the property on which a method relies also holds for a variant of the map
+for which the conclusion is false & model barrier (a template; no instance in the source)\\\addlinespace[2.5pt]
+The Five Collatz Barriers \cite{bohemian2026}, ceiling & 2026-11-29 & ceiling & no bound that a method certifies with parameter $k$ is better than a
+stated value & non-existence barrier at one $k$, for the conclusion that the quantity is beyond that value (a template; no
+instance in the source)\\\addlinespace[2.5pt]
+Thomson \cite{thomson2026} & 2026-12-01 & wall; lock & no strategy tried keeps digits, real size and an infinite horizon
+together; a lock is one obstruction to this & heuristic as a whole; vol.~2, Thm~2.4 and vol.~4, Cor.~4.5 are model barriers, and
+Lock~1 is a non-existence barrier in Wall~5\\\addlinespace[2.5pt]
+Literature map \cite{othernes2026-litmap} & 2026-12-08 & obstruction & for twelve of fourteen approaches in the literature, a remark on what
+the approach does not reach & heuristic\\\addlinespace[2.5pt]
+Naude \cite{naude2026} & 2026-12-12 & barrier; test & a test put to the results of five neighbouring fields, in a table:
+a result ``must also fail for $3x-1$, or use the sign only through a finite computation''; an earlier table (2026-12-01)
+gives seven routes with the reason why each cannot finish, and three kinds of barrier & the control $T_{-1}$ of Wall~2,
+put to results of several authors; one control, no list of premises, no proofs\\\addlinespace[2.5pt]
+EvanOman \cite{evanoman-theoremM-2026} & 2026-12-14 & meta-barrier & if one member of a class of systems that contains $T$
+lacks a property, no derivation of it uses only premises true in the whole class & model barrier: $P$ all that is true
+throughout the class, $M$ the member; Wall~6\\\addlinespace[2.5pt]
+Mangano \cite[hardness map, \S2]{numlogic2026} & 2026-12-16 & equivalence; barrier; gap & an equivalence restates the problem; a
+barrier is an object that has all the properties a class of arguments uses and for which the conclusion is false; a gap is
+the distance between the precision a tool gives and the one needed & reformulation; model barrier: $P$ what the arguments
+use, $M$ the object; heuristic\\\addlinespace[2.5pt]
+Pang \cite[four-wall map]{pang2026b} & 2026-12-21 & wall; foil & four walls that every entry of the project's own atlas of
+barriers, and eight audits of methods from outside, are said to meet: covariance in the offset $c$ of $3x+c$; reciprocity with
+$3x-1$ and an averaging floor; identities that hold verbatim for $5x+1$, and relaxations over the reals that stay non-empty;
+incompleteness and entropy limits. A foil is a map or a domain that an argument must exclude & the first three name
+controls ($T_d$, $T_{-1}$ and $F_5$, which are controls of Wall~6 for a class that contains them, and a relaxation over the
+reals, compare Wall~7) and no list of premises; the fourth is a heuristic. The walls are obstructions to one inequality of that project\\\addlinespace[2.5pt]
+Said Duran \cite[\S1]{saidduran2026} & 2026-12-22 & wall & the place where one method of the project stops, with an explicit
+witness; other methods may pass it & results of one project; its first wall is about certificates\\\addlinespace[2.5pt]
+Doan \cite{doan2026a} & 2026-12-22 & view; control; wall; crosses & a view is a map on structures; a control has the view of
+$\mathbf N$ and a second cycle; a view with a control is a wall; a property crosses it if the view does not determine it &
+model barrier: $P$ all properties determined by the view, $M$ the control\\\addlinespace[2.5pt]
+\end{longtable}
+\endgroup
+
+The form ``premises, a model, a conclusion that fails'' is already in Halbeisen and Hungerb\"uhler, in Akin for the
+multiplier $5$, and, with the negative integers or $T_{-1}$ as the model, in DeDeo~\cite{dedeo2026} (2026-07-20) and
+Diedrich~\cite{diedrich2026} (2026-08-08). As a general notion it is in the barrier atlas~\cite{atlas2026}, in the no-go
+of~\cite{bohemian2026}, in Theorem~M of~\cite{evanoman-theoremM-2026}, in Mangano's hardness map~\cite{numlogic2026} and in the
+controls of~\cite{doan2026a}. Single entries of~\cite{pang2026} and~\cite{thomson2026} have it too, and the four-wall map
+of~\cite{pang2026b} names controls for three of its walls; Naude~\cite{naude2026} puts the control $T_{-1}$ as a test to results of several authors.
+\optsrc{It is also in the page on walls of~\cite{plasma2026}. }So this form is not new here.
+Marchetto's theorems have the other form, that no certificate of a defined class exists. What
+Definition~\ref{def:wall} adds is only a common name for a family of controls or a class of certificates, and for
+``behind'' and ``crosses''. The words are those of~\cite{doan2026a}, where a wall is the set of data and not the family of
+controls.
+
+The common definition settles four points on which the usage differs. (i)~The word ``wall'' is used for a step that a project
+has not been able to prove and for a proved statement about methods; here only the second is a wall, and the first is an open
+problem. (ii)~The word ``barrier'' is used for an attempt that failed and for a proof that every attempt of a class fails; here
+only the second is a barrier, since a failed attempt gives neither a model nor a class of certificates. (iii)~Some lists count
+the undecidability of a class of maps as a barrier and others do not; here it is not one
+(Proposition~\ref{prop:limits}(d)), while a member of the class for which the conclusion fails is a control of Wall~6.
+(iv)~Both a list of approaches with the place where each stops and a structure in which the conclusion fails are called
+obstructions; here the first is a heuristic until premises and a model, or a class of certificates, are named, and the second
+gives a model barrier for the premises that hold in it.
+
+The numbers are not shared either. Said Duran~\cite{saidduran2026} numbers eight walls and the earlier paper of the
+author~\cite{doan2026a} five; Pang~\cite{pang2026b} numbers four walls in his map and, with another meaning, uses Wall~1 to
+Wall~3 for the open fronts of his project. None of these numberings agrees with another or with the one used here. A wall of
+this survey is therefore cited with its name and with a reference, and not by its number alone.

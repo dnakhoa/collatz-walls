@@ -1,0 +1,46 @@
+\section{Counts of failed attempts}\label{sec:census}
+
+The sources of Table~\ref{tab:census} count attempts or results instead of proving a statement about them. A count is evidence about what has been tried. It is not a barrier in the sense of Definition~\ref{def:barrier}: it names neither premises nor a class of certificates, and a
+method outside the sample is not touched by it. Table~\ref{tab:census} gives what was counted, how, and whether we could reproduce the numbers from what the source provides.
+
+{\small
+\begin{longtable}{L{0.12\textwidth}L{0.105\textwidth}L{0.16\textwidth}L{0.18\textwidth}L{0.16\textwidth}L{0.12\textwidth}}
+\caption{Censuses.}\label{tab:census}\\
+\toprule
+Source & Date & Counted & How & Result & Reproduces?\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Counted & How & Result & Reproduces?\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{chang2026}, Thm~13.1 & 2026-03-10 (v1); read in v7 & 29 ``paradigms'' tried by the author & A reason of one line for each & All fail to give the result for every $n$ & No: a list, without a criterion\\
+\cite{dejesus2026-after-reduction}, Sec.~6 & 2026-09-23; read in v4 (2026-09-25) & Six routes of the author's own programme & A table with a reason for each & All closed & No: a list, without a criterion\\
+\cite{rs-post55} & 2026-10-30 & The 64 papers then on rStation & One coder, from abstracts: is the main statement true, or expected, for $5x+1$? & Six classes: $14,5,11,32,1,1$ & Totals: yes. Labels: not rechecked\\
+\cite{principia2026} & 2026-11-11 & 83 assessments of the authors' own rounds & Codes for the kind of failure, set by the authors & 35 met a mismatch between integers, reals and $2$-adics; 39 restated the conjecture & 39: nearly. 35 and 83: no\\
+\cite{othernes2026} & 2026-12-08 & Families of failed attempts & A catalogue with twelve failure codes & No totals (catalogue read in part) & Not applicable\\
+\cite{duyvt2026} & 2026-12-19 & 47 routes dropped from 13 to 19 December & The project's own logs & 11 were stopped by a control & Not checked\\
+\cite{doan2026b} & 2026-12-22 & 652 items (428 papers, 224 posts) from rStation & Coded by a language model, a second model for agreement, codes from full text kept only with a verbatim quotation & Of 387 statements about orbits, 182 hold for a control, 20 fail for both $3x-1$ and $3x+k$ & Totals: yes, from its coding tables. Labels: not rechecked\\
+\end{longtable}}
+
+\paragraph{rStation post 55.} The question is put to statements, not to proofs. In the order of the table the classes are: false or unproved for $5x+1$ because of the slope ($14$); exclusions of cycles ($5$); limits of a proof method ($11$); statements whose proof also works for
+multiplier $5$ ($32$); and two single cases. We counted the rows of the post's table and find the same totals. The author draws two conclusions of interest here. Among results
+about a single orbit, only the exclusions of cycles separate $3x+1$ from $5x+1$, and they do so through a finite verification that is fed into bounds of Baker type. And none of the 64 papers proves a statement about one non-cyclic orbit that is false for a
+typical orbit of $5x+1$.
+
+\paragraph{Principia.} The research notes give $35$ and $39$ out of $83$. The accompanying file of results has $97$ rounds, of which $86$ have a line on the mode of failure, and $40$ of these carry the code for a restatement of the conjecture. No code corresponds to the
+$35$, and we could not recover the denominator.
+
+\paragraph{The author's census.} The count in~\cite{doan2026b} uses three controls, $3x-1$, $3x+k$ and $5x+1$. Applying its corrections to its first coding, we recomputed the published totals: $387$ statements about orbits; $182$ that also hold for $3x-1$ or for all $3x+k$; $20$ that fail for both; $6$ that fail
+for all three controls. The remaining $185$ are undetermined, so the share of statements known to hold for a control, $182/387$, is a lower bound under the coding. The codes are the judgement of a model. The paper reports agreement between two models, and this does not measure whether both are right.
+
+\paragraph{What the counts support.} The two counts of papers and posts on rStation use overlapping samples and different questions, so their percentages cannot be compared. They agree on one point: the statements about cycles that do separate $3x+1$ from the controls rest on a finite verification.
+Neither count samples the literature as a whole.
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item Theorem~13.1 of~\cite{chang2026} is called an exhaustion theorem. It defines no class of methods and no control, and lists what the author tried. The number of paradigms is $29$ in the theorem, eleven on the title page and $21$ in an entry of the bibliography. Theorem~13.2 there restates $C_{\mathrm{div}}$.
+\item The $11$ cases replayed by~\cite{duyvt2026} are finite stand-ins for the original statements, as the source says.
+\end{itemize}

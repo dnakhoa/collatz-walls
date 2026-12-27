@@ -8,6 +8,12 @@ walls-review/paper/*.out
 walls-review/census/paper/*.aux
 walls-review/census/paper/*.log
 walls-review/census/paper/*.out
+walls-review/survey/paper/*.aux
+walls-review/survey/paper/*.log
+walls-review/survey/paper/*.out
+walls-review/survey/paper/*.bbl
+walls-review/survey/paper/*.blg
+walls-review/survey/paper/*.toc
 # built from the ledger by census/lab/build_extracts.py
 walls-review/census/lab/extract_*.txt
 # other authors' texts, downloaded for local checks only

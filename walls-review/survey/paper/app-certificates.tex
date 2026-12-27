@@ -1,0 +1,243 @@
+\section{Certificates: proofs and further statements}\label{app:certificates}
+
+This appendix contains the proofs and the lists that Section~\ref{sec:certificates} leaves out. The notation is that
+of the section.
+
+\subsection{Bounded corrections}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cert-loop}]
+The points $a_i$ lie in $\Zt$ and have denominators prime to $3$, since $3\nmid2^K-3^m$. Write
+$w_i\in\{0,1\}$ for the letter of $w$ at position $i\bmod K$, with $1$ for odd. On the states
+$(i,y)\in\Z/K\times\Z/Q'$ let $(i,y)\mapsto(i+1,\tau_i(y))$, where $\tau_i(y)=y/2$ if $w_i=0$ and
+$\tau_i(y)=(3y+1)/2$ if $w_i=1$. Since $2$ and $3$ are invertible mod $Q'$, this map is a permutation. Each of
+its cycles passes through all phases and has length $rK$ for some $r\ge1$. Let $F(i,y)$ be the value of $f$ at
+the class mod $Q$ that is $a_i$ mod $2^k$, $a_i$ mod $3^b$ and $y$ mod $Q'$. Give the edge from $(i,y)$ the
+weight $\log(3^{w_i}/2)+F(i+1,\tau_i(y))-F(i,y)$. Around a cycle of length $rK$ the weights add up to
+$A=r\log(3^m/2^K)>0$. Number the edge weights of one cycle $e_0,\dots,e_{rK-1}$ and extend them periodically. Let
+$\pi(i)=\sum_{l<i}e_l$, and let $i^\ast$ be the largest index in $[0,rK)$ at which $\pi$ is smallest on
+$[0,rK)$. Every partial sum $e_{i^\ast}+\dots+e_{i^\ast+j-1}$ with $j\ge1$ is positive. Indeed, write
+$i^\ast+j=i'+d\,rK$ with $0\le i'<rK$; the sum is $\pi(i')-\pi(i^\ast)+dA$, which is positive if $d\ge1$, and
+positive if $d=0$ because then $i'>i^\ast$. Let $(i_0,y_0)$ be the state at index $i^\ast$.
+
+Let $x$ be as in the statement and $1\le j\le J$. Then $x$ has the parities of $a_{i_0}$ for $J+k$ steps, so
+$T^jx\equiv a_{i_0+j}\pmod{2^k}$. Also $T^jx-a_{i_0+j}=g_j(a_{i_0})(x-a_{i_0})$ has $3$-adic valuation at
+least $b$, and $T^jx\bmod Q'$ is obtained from $y_0$ by the maps $\tau$. So $T^jx\bmod Q$ corresponds to the
+state at index $i^\ast+j$. Since $\log(T^jx/x)\ge\log g_j(a_{i_0})$, the difference $\Phi(T^jx)-\Phi(x)$ is at
+least the $j$-th partial sum, which is positive.
+\end{proof}
+
+\begin{remark}[No full residue class]\label{rem:C-noclass}
+For arbitrary bounded $U$ the failing integers need not contain a whole class $-1\bmod2^r$, unlike
+in~\ref{st:hsieh}. Let $U(n)=2$ if $\vv(n+1)$ is even and $U(n)=1$ otherwise, and $V(n)=n\,U(n)$. If $\vv(n+1)\ge2$ is even, then
+$\vv(Tn+1)=\vv(n+1)-1$ is odd and $V(Tn)=(3n+1)/2<2n=V(n)$; every class $-1\bmod2^r$ with $r\ge1$ contains such
+$n$. For residue weights there is a whole class, by Proposition~\ref{prop:cert-loop}.
+\end{remark}
+
+\paragraph{Slower potentials (Remark~\ref{rem:C-sharp}).}
+Let $h\colon\mathbf N\to\R$. A bounded $b$ with $h(Tn)+b(Tn)\le h(n)+b(n)$ for all $n$ exists if and only if
+\[ \sup_{n\ge1,\,s\ge0}\bigl(h(T^sn)-h(n)\bigr)<\infty. \]
+One direction is a telescoping sum, and for the other take $b(n)=\sup_{s\ge0}h(T^sn)-h(n)$. For
+$h(n)=\log\log(n+2)$ the condition is a bound $T^sn+2\le(n+2)^C$ for all $n$ and $s$.
+
+On the other side, the existence part of Theorem~\ref{thm:C}, at $z=-1$, holds with $\log n$ replaced by any
+nondecreasing $h$ on $[1,\infty)$ with $h(c\,3^L)-h(2^L)\to\infty$ for each fixed $c>0$, for instance
+$(\log n)^\alpha$ with $\alpha>0$. Take $n_0=2^L-1$, so that $T^sn_0=3^s2^{L-s}-1$ for $s\le L$, run the chain of the
+proof up to time $L-J-k$, and let $L\to\infty$.
+
+The density part can fail. It does for $h(n)=(\log n)^\alpha$ with $0<\alpha<1$, already for $J=1$ and $k=0$. Let
+$R(n)=\lfloor\log\log(n+2)\rfloor$ and $b(n)=\max_{0\le s\le R(n)}h(T^sn)-h(n)$. This $b$ is bounded, since
+$T^sn\le(3/2)^s(n+1)$ and $\alpha<1$. Since $R(Tn)\le R(n)+1$, every $n$ with $h(Tn)+b(Tn)>h(n)+b(n)$ has $T^rn>n$ for
+$r=R(n)+1$ or $r=R(n)+2$. These $n$ have density $0$, because $\{n:T^rn>n\}$ is, apart from finitely many $n<3^r$, a union
+of classes mod $2^r$ whose density tends to $0$ as $r\to\infty$ \cite{terras1976}, and $R$ is constant on intervals much longer than $2^r$.
+
+\subsection{Valuation corrections}
+
+\begin{proof}[Proof of Theorem~\ref{thm:R}]
+Write $Q=2^a3^bQ'$ with $\gcd(Q',6)=1$. If $h$ is increasing, choose an expanding word $u$ (length $K$,
+$m\ge1$ odd letters, $\lambda=3^m/2^K>1$); if $h$ is decreasing, a contracting one ($\lambda<1$); in cases (ii) and
+(iii) either. Choose $u$ so that its cycle $p_j=T^j(x_u)$ ($j\bmod K$) contains no centre $\xi_i$ with
+$q_i\in\{2,3\}$ and $\xi_i\in\Z_{(q_i)}$. This is possible: the words $1^j0$ ($j\ge2$) are expanding, the
+words $10^j$ ($j\ge1$) contracting, the words in each family are primitive and are not rotations of one
+another, and a rational has only one parity word, so it lies on at most one of these cycles. The points
+$p_j$ lie in $\Zt$ and have denominators prime to $3$. Let $B\ge\max(a,b)$ bound the finitely many
+valuations $v_{q_i}(p_j-\xi_i)$ for those centres. Let $\nu$ be large and $L=\nu K$. For each prime $q\ge5$ among
+the $q_i$ let $E_q$ be least with $q^{E_q}>(L+1)d$, so $E_q=O(\log\nu)$. Let $E\ge1$ be the largest $E_q$, and
+$E=1$ if there is none. Fix $\kappa\ge0$ with $\max(\lambda,\lambda^{-1})>1+2^{-\kappa}$.
+
+By the Chinese remainder theorem choose $x_0\ge2^{L+\kappa}X_0$ with $x_0\equiv x_u\pmod{2^{L+B+1}}$,
+$x_0\equiv x_u\pmod{3^{B+1}}$, and $x_t=T^tx_0\not\equiv\xi_i\pmod{q^{E_q}}$ for all $t\le L$ and all centres
+$\xi_i\in\Z_{(q)}$ at primes $q=q_i\ge5$. The last condition can be met because, on the class of $x_0$ modulo
+$2^{L+B+1}$, $x_t=(3^{m_t}x_0+c_t)/2^t$ is affine in $x_0$ with slope a unit mod $q$. So each pair $(t,i)$
+excludes one class mod $q^{E_q}$, and there are fewer than $q^{E_q}$ pairs. For $0\le t\le L$:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $x_t$ has the parities of $p_t$ for at least $B+1$ further steps, so $x_t\equiv p_t\pmod{2^{B+1}}$.
+Hence $x_t\bmod2^a$ and each $\vv(x_t-\xi_i)$ with $q_i=2$, $\xi_i\in\Zt$ depend only on $t\bmod K$.
+\item $x_t-p_t=g_t(x_u)(x_0-x_u)$, so $v_3(x_t-p_t)\ge B+1$. Hence $x_t\bmod3^b$ and each $v_3(x_t-\xi_i)$ with
+$q_i=3$, $\xi_i\in\Z_{(3)}$ depend only on $t\bmod K$.
+\item For $q_i\ge5$ and $\xi_i\in\Z_{(q_i)}$, $0\le v_{q_i}(x_t-\xi_i)\le E-1$. A centre with
+$\xi_i\notin\Z_{(q_i)}$ gives the constant $v_{q_i}(\xi_i)$.
+\item $x_t=g_t(x_u)\,x_0(1+\eta_t)$ with $0\le\eta_t\le2^{t-2}/x_0\le2^{-\kappa-2}$, since
+$c_t\le3^{m_t}2^{t-2}$. So $x_t\ge x_0/2^L\ge X_0$, and if $t'=t+kK\le L$, then $\log x_{t'}-\log x_t$ differs from
+$k\log\lambda$ by at most $2^{-\kappa-2}$.
+\end{enumerate}
+So the profile $(t\bmod K,\varphi(x_t))$ takes at most $P=KQ'E^d=O((\log\nu)^d)$ values. Run the chain
+$s_0=0$, $s_{j+1}=s_j+t(x_{s_j})$ while $s_j\le L-J$. It visits at least $L/J$ times, and $V$ is
+non-increasing along them. Some profile occurs at $r\ge L/(JP)$ visited times, and $r\to\infty$ as
+$\nu\to\infty$. Let $s<s'$ be its first and last occurrence. Then $s'-s=kK$ with $k\ge r-1$, the value of
+$H\circ\varphi$ is the same at $x_s$ and $x_{s'}$, and the chain makes at least $r-1$ steps between them.
+
+(i) Let $h=\alpha\log n$, with $u$ expanding if $\alpha>0$ and contracting if $\alpha<0$. By (4),
+$V(x_{s'})-V(x_s)\ge|\alpha|\bigl((r-1)|\log\lambda|-1\bigr)-2\sup|g|$, which is positive for large $\nu$,
+against the chain. If $h$ is strictly monotone and $g\equiv0$, one repeat suffices: by (4) and the choice of
+$\kappa$, $x_{s'}>x_s$ for expanding $u$ and $x_{s'}<x_s$ for contracting $u$, so $V(x_{s'})>V(x_s)$.
+(ii) The chain gives $V(x_{s'})\le V(x_s)-(r-1)\varepsilon$, while
+$V(x_{s'})-V(x_s)=g(x_{s'})-g(x_s)\ge-2\sup|g|$, which is impossible for large $\nu$.
+(iii) Add the value of $g$ to the profile. A repeat gives $V(x_{s'})=V(x_s)$, against strict descent.
+\end{proof}
+
+\paragraph{Other maps and other bounded terms (Remark~\ref{rem:R-scope}).} The proof uses $g$ only at the points
+$x_t$. A function of the $2$-adic point that is locally bounded off a finite set $S_2$, and likewise one of the
+$3$-adic point off $S_3$, is bounded there by a constant independent of $\nu$, once the cycle of $u$ avoids $S_2$ and
+$S_3$ and $B$ is large, because $x_t$ is close to $p_t$ both $2$-adically and $3$-adically. The proof also evaluates
+the selection only at the points $x_t$. Along them a Syracuse step is a window of $T$ of bounded length, so the
+theorem holds for the Syracuse map. For the $3x+1$ map one runs the same proof along its own orbit. The additional
+points $3x_t+1=2x_{t+1}$ are close to $2p_{t+1}$ both $2$-adically and $3$-adically. The word $u$ is chosen so that the
+points $2p_{t+1}$ avoid the centres too, which is possible because $2p$ determines $p$, so that each rational occurs for
+at most one $u$ of the family. The bound $B$ must also bound the valuations $v_{q_i}(2p_{t+1}-\xi_i)$ at the primes $2$
+and $3$. At each prime $q\ge5$ at most $Ld$ more classes are excluded, so $E_q$ is chosen with $q^{E_q}>(2L+1)d$.
+
+\subsection{Further statements on certificates}
+
+Table~\ref{tab:cert-more} lists the statements that are neither a potential with a bounded or valuation correction
+nor a termination proof, and those whose wording we know only from a summary in the source. A set of rules that merges
+every $n>1$ with a smaller integer, or brings it below itself, would prove $C_{\mathrm{one}}$ by induction, and this is the conclusion
+for the rows on coverings, templates, repair and merging rules and deadlines. The contraction sought in
+\cite{gettysburg2026} would also give $C_{\mathrm{one}}$, as that source shows for its own weight. A function as in
+\cite{rs-post216} gives $C_{\mathrm{ret}}$ if it is bounded below, by Lemma~\ref{lem:cert-conclusion}(iii). The weights and
+operators on residues mod $3^k$ in \cite{cochin2026}, \cite{rs-post176} and \cite{mathdiscoveries2026} would give bounds for the
+number of predecessors, which is none of the conclusions of Section~\ref{sec:cert-models}. The ceilings in \cite{cochin2026} and
+\cite{mathdiscoveries2026} are for different systems of inequalities. The other rows say what a tool cannot
+express or detect. We do not claim that they are barriers in form~(b) of Definition~\ref{def:barrier}.
+Theorems~\ref{thm:C} and~\ref{thm:R} do not cover the classes in the rows of
+\cite{feinstein2026,generally2026,gettysburg2026,cochin2026,slitni2026,quandle2026,lee2026,nerbe2026b,rs-post86,rs-post176,rs-post216,
+mathdiscoveries2026} of this table.
+
+\begin{longtable}{L{0.27\textwidth}L{0.12\textwidth}L{0.45\textwidth}L{0.05\textwidth}}
+\caption{Further statements on certificates.}\label{tab:cert-more}\\
+\toprule
+Source & Date & Statement & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite[no\_finite\_collatz\_proof]{feinstein2026} & 2026-01-19 & a finite proof cannot contain, as parts of its text, a
+separate code of the affine map of the first passage to $1$ for every start & \sW\\
+\cite[Prop.~13.4]{chang2026} & 2026-03-10 & a modular sieve of finite depth never becomes empty, because of
+$2^L-1$ & \sW\\
+\cite[\S5.3]{merle2026} & 2026-04-26 & cites the non-definability result of version~1 of \cite{dhimanpandey2026a}
+against proofs by automata & \sR\\
+\cite[Thm 8]{dhimanpandey2026a}, version~2 & 2026-06-08 & the relation between $x$, $2^k$ and $T^kx$ is not definable in
+B\"uchi arithmetic of base $2$ & \sW\\
+\cite[Thm 2]{dhimanpandey2026b}, version~2 & 2026-06-26 & reachability is not definable in B\"uchi arithmetic of
+base $3$ & \sW\\
+\cite[SMELL]{dedeo2026} & 2026-07-20 & residues mod $2^k$ alone admit every parity word & \sA\\
+\cite[Thm 3.1]{generally2026} & 2026-07-22 & another map, $f\mapsto((x+1)f+1)/x^k$ on polynomials over $\Z/4$: no function of
+the degree and of three valuations decreases at every step, since $3+3x+x^2\mapsto2+x^2$ leaves all four unchanged & \sW\chk\\
+\cite[CLOSURE]{chessing2026} & 2026-08-22 & ranking functions on finite quotients, additive finite-state
+statistics; cites its Lean files & \sR\\
+\cite[T-ASTRA-011, T-A3-1051]{gettysburg2026} & 2026-09-05 & a weight bounded above and below by finitely many terms with
+affine $3$-adic valuations is not contracted by the inverse operator killed at $1$ over blocks of bounded length; a diagram
+that merges an odd multiple $n$ of $3$ with an integer of lower rank, for one rank built from $v_3$, passes through a rank of
+at least $((3n-1)/2)^2$ & \sW\\
+\cite[Thms A, A$'$, G]{wakaura2026} & 2026-09-08 & coverings by affine descent rules need depth more than $k$ on
+the climbing classes mod $2^k$ & \sL, \sW\\
+\cite[Thms 6.1, 7.3]{cochin2026} & 2026-09-22 & positive weights on residues mod $3^l$ that satisfy one system of inequalities
+of Krasikov--Lagarias type give an exponent below $99/100$ for the number of predecessors, for $3n+1$ and for $3n-1$; no
+finite weight of this kind reproduces itself under the predecessor operator & \sL\\
+\cite[bounded-packet-certificate-obstruction]{stgoa-collatz-2026} & 2026-10-20 & no finite catalogue of bounded
+templates covers all cases & \sW\\
+\cite{rs-post44} & 2026-10-25 & a termination proof for a subclass in \cite{yah2021} must exclude a family of
+cycles with positive entropy & \sW\\
+\cite[Lemma 6.1]{rs-paper40} & 2026-10-26 & a residue-graph certificate that excludes one rational cycle needs the modulus
+$2^{D+2}$, where $2^D$ is the highest power of $2$ modulo which two points of the cycle agree & \sW\\
+\cite[Thm F, \S6]{rs-paper32} & 2026-11-03 & residue certificates that a set of classes is met by every orbit fail
+when a negative cycle avoids the set & \sW, \sC\\
+\cite[Thm 6.5]{vasilyev2026b} & 2026-11-16 & removing residue classes gives a convergence proof only if every
+expanding cycle is broken & \sW\\
+\cite[comment of 11-19]{rs-post86} & 2026-11-18; 11-19 & another problem, the Green function of a weighted chain $P$ on pairs, which
+the source wants to bound: no $V\ge1+PV$ depends on finitely many $3$-adic digits only, since that function is unbounded on
+every residue class & \sW\\
+\cite[Barriers.lean]{moreisee-lean-2026} & 2026-11-26 & no periodic monotone Lyapunov function; fixed horizons
+fail at $2^k-1$ & \sL\\
+\cite[B-07 to B-60]{pang2026} & 2026-11-28 to 11-30 & residues alone; linear combinations of named digit
+features; symmetric digit functionals & \sL\\
+\cite[Thms N, W, A]{rain1-census-2026} & 2026-11-28 & general $p$-adic systems with an expanding cycle;
+sliding-window digit potentials & \sW\\
+\cite[finite-repair-bank-obstruction]{bruscaj-opencollatz-2026} & 2026-12-04 & finite banks of repair rules on
+congruence classes & \sA\\
+\cite[Thms 2.21, 2.26, Cor.~2.25]{slitni2026} & 2026-12-06 & another problem, the Antihydra machine: no certificate given by
+a regular or context-free language or by the stated weighted automata, and no polynomial invariant with congruences, proves
+that it does not halt & \sW\\
+\cite[issue 116, comments of 12-06 and 12-07]{quandle2026} & 2026-12-06; 12-07 & rules $T^kn=T^lx$, $x<n$, with
+$k,l\le D$, and paths of at most $D$ forward and inverse steps, reach no smaller integer from any $n\ge1$ with
+$n\equiv-1\pmod{2^D}$ and $n\equiv0\pmod{3^D}$ & \sW\\
+\cite[bounded-merger-obstruction]{isnot1337-collatz-2026} & 2026-12-07 & no fixed pair of horizons merges every
+start with a smaller one & \sW\\
+\cite[STATUS, rows 3, 4, 10]{evanoman2026} & 2026-12-09 & bounded descent monotone in residues; bounded-lookahead
+rewriting ranks & \sL\\
+\cite[Thms 5, 9, 11, 17, 18, Prop.~14]{lee2026} & 2026-12-12 & merging with a smaller start by $x\mapsto4x+1$ and
+$x\mapsto(2x-1)/3$: impossible inside the first block of some families; a search of bounded depth fails for arbitrarily large
+starts; any fixed number of stages leaves a positive proportion of the starts & \sW\\
+\cite{duyvt-relatedwork2026} & 2026-12-13 & reports the result of \cite{yah2021} on $\mathcal Z$ and one of
+\cite{sharpe2026} & \sR\\
+\cite[issue 116, comment of 12-13]{quandle2026} & 2026-12-13 & an inductive invariant made of $m$ affine comparisons in time and
+value and of congruences for a fixed modulus, which proves that $2^k$ reaches $1$ at time $k$, needs $m$ to grow linearly
+in $k$ & \sW\\
+\cite[Thm C]{saidduran2026a}; \cite[Wall 1]{saidduran2026} & 2026-12-14; 12-22 & rules that merge
+$n\equiv-1\pmod{2^a}$ with a smaller integer do not cover five classes mod $9$ & \sW; \sR\\
+\cite[\S4]{nerbe2026b} & 2026-12-14 & merging $w=2^Lk-1$, $k$ odd, with some $2^{L-d}k-1$ at equal times after the first rise: for
+every $L\ge1$ no bound on the number of further steps suffices, because of the $k$ with $3^Lk\equiv-1\pmod{2^J}$ & \sW\chk\\
+\cite[Test 76]{evanoman-theoremM-2026} & 2026-12-14 & residue-class maps have lifts with positive cycles & \sA\\
+\cite{rs-post176} & 2026-12-15 & an upper transfer operator on the units mod $3^k$ that takes the maximum over the three
+lifts, also with a finite automaton on words, gives no sublinear bound for predecessors at every depth, if the words
+allowed include a periodic one with slope above $1$, such as that of $-5\to-7$ & \sW\\
+\cite[Thm 2.1]{thomson-seam-2026} & 2026-12-16 & doubling-invariant window potentials vanish (another problem) &
+\sW\\
+\cite[Thms 1, 4]{mangano-coverage-2026} & 2026-12-17 & finite families of automatic comparisons cover only a
+bounded depth & \sL\\
+\cite{rs-post216} & 2026-12-20 & a function that drops by $1$ within $H(d)$ steps from every large integer with $d$ binary digits,
+where $H(D)=o(D)$, changes by at least $(\frac12-o(1))\log_2(D/H(D))/H(D)$ when one suitable digit of a suitable integer
+with at most $D$ digits is flipped & \sW\\
+\cite[Thm 1]{saidduran2026b} & 2026-12-21 & no common finite deadline for merging with a smaller orbit on 6815
+classes & \sW\\
+\cite[Thm 11, reserve-free ceiling]{mathdiscoveries2026} & 2026-12-21 & a weight $W$ on residues mod $3^k$, $k\ge1$, positive on
+the units and zero elsewhere, with $W(x)\le\sum_v(3/2^v)^sW(z)$ for every unit $x$ mod $3^{k+1}$, where $3z+1=2^vx$, $v\ge1$,
+exists only for $s\le1-1/(48k\,3^k)$ & \sL\chk\\
+\cite[Thm 11, cap-24 ceiling]{mathdiscoveries2026} & 2026-12-21 & weights $W_h\ge0$, $0\le h\le24$, on residues mod $3^k$,
+$k\ge1$, with $W_h(x)\le\sum_v(3/2^v)^sW_{h'}(z)$ for every $h$ and every unit $x$ mod $3^{k+1}$, where $3z+1=2^vx$, the sum is over
+the $v\ge1$ for which $z$ is a unit and $h+4v\ge7$, and $h'=\min(24,h+4v-7)$: if $s\ge135/139$, every $W_h$ vanishes on the
+units & \sL\chk\\
+\optrow{\cite[L166, L182]{plasma2026} & 2026-07-26 & counting engines give equal rates for $+1$ and $-1$;
+global termination certificates of the stated kind fail & \sL, \sW\\}
+\end{longtable}
+
+\paragraph{The two ceilings of \cite{mathdiscoveries2026}.} The mark \chk{} stands for the following check. For fixed $v$ the map
+$x\mapsto z$, $3z+1=2^vx$, is a bijection from the units $x$ mod $3^{k+1}$ with $2^vx\equiv1\pmod3$ onto the residues mod $3^k$.
+
+\emph{Cap-24.} Let $S_h$ be the sum of $W_h$ over the units mod $3^k$. Summing the inequalities over $x$ gives
+$S_h\le\sum_v3^{s-1}2^{-sv}S_{h'}$, a system of $25$ inequalities that does not depend on $k$. The source gives a positive vector $u$
+with $\sum_v3^{s-1}2^{-sv}u_{h'}<u_h$ for all $h$ at $s=135/139$; we recomputed it numerically, and the largest quotient of the two
+sides is $0.9999993$. So $S=0$ there. For $s=135/139+\delta$ the numbers $2^{-\delta h/4}S_h$ satisfy the system at $135/139$,
+because $h'-h\le4v-7$ and $3\cdot2^{-7/4}<1$.
+
+\emph{Reserve-free.} Write $P_sW(x)$ for the sum over $v$. The bound is trivial for $s<\frac12$, and if $s\ge1$, then
+$W^{1/s}$ satisfies the inequality for $s=1$; so let $\frac12\le s\le1$ and $\max W=1$. Put $R=P_1W-W$ on the $2\cdot3^k$ units mod $3^{k+1}$. By the bijection the sum of $R$ is
+$0$, and $R\ge P_1W-P_sW\ge-24(1-s)$, so two values of $R$ differ by at most $\rho=48\cdot3^k(1-s)$. If
+$2y\equiv3z+1\pmod{3^{k+1}}$, splitting off $v=1$ gives $3W(z)=2W(y)-W(2y)+2R(y)-R(2y)$. Hence the largest difference
+$\omega_j$ of $W$ between residues that agree mod $3^j$ satisfies $\omega_{j-1}\le\omega_j+\rho$ for $1\le j\le k$. Since
+$\omega_0=1$ and $\omega_k=0$, we get $1\le k\rho$, which is the bound, for every $k$. It is far from sharp for small $k$: for
+$k=1,2,3,4$ the largest exponents that we found numerically are about $0.44$, $0.61$, $0.69$ and $0.73$.

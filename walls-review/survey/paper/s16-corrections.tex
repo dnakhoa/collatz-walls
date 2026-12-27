@@ -1,0 +1,76 @@
+\section{Corrections to an earlier paper of the author}\label{sec:corrections}
+
+The paper~\cite{doan2026a} states five of the barriers of this survey as theorems in one language. Its section on
+earlier work names four things as added by the paper: the common framework, the condition at finitely many primes in
+its Proposition~4.5, the single control for its five kinds of data, and the resulting condition on a proof. Reading
+the sources of this survey showed that some of these are in earlier works and that some credits are missing or wrong.
+We rechecked the proofs of its Walls 1, 2 and 5, of its Proposition~4.5 and of its Theorem~4.9, and found
+no error in them; its other proofs were not rechecked for this survey. The corrections concern credits and the reading of four
+results (items~3 and~7 to~9).
+
+\begin{enumerate}[itemsep=3pt]
+\item \emph{The framework.} The form ``premises, a model that satisfies them, a conclusion that fails'' is older.
+Halbeisen and Hungerb\"uhler~\cite[Sec.~5]{hh1997} (1997) name the premises, a model and the consequence for the
+method. The paper cites them for the barrier on size only. Akin~\cite[p.~12]{akin2004} (June 2002) has the same form with
+$F_5$ as the model. Lists of premises shared with $T_{-1}$ or $\mathbf N^-$, given as a limit on
+proofs, are in DeDeo~\cite{dedeo2026} (2026-07-20, without a proof) and Diedrich~\cite{diedrich2026} (2026-08-08). As a
+general notion the form is in the barrier atlas~\cite{atlas2026} (2026-09-23), in a template for formal proofs
+in~\cite{bohemian2026} (2026-11-29), in Theorem~M of~\cite{evanoman-theoremM-2026} (2026-12-14) for a class of maps, and in
+Mangano's hardness map~\cite{numlogic2026} (2026-12-16). The four-wall map of Pang~\cite{pang2026b} (2026-12-21), one day
+before the paper, numbers four walls for the barriers of one project and names $3x-1$, $5x+1$ and $3x+c$ as what an argument
+must exclude. The test that a result must fail for $3x-1$ is put to the results of several authors by Naude~\cite{naude2026}
+(2026-12-12), ten days before the paper, and the proposal to state each wall of a list as a theorem is in~\cite{valentil2026}
+(2026-07-25); the paper cites neither. Single entries of~\cite{pang2026} (2026-11-28) and
+of~\cite{thomson2026} (2026-12-06) have it too. \optsrc{The page on walls
+in~\cite{plasma2026} (2026-07-26) defines a barrier by hypotheses and a violated conclusion.} The worlds and views of
+the paper are the case of fixed data in Section~\ref{sec:forms}, an instance of Definition~\ref{def:barrier}(a); Section~\ref{sec:earlierdefs} compares
+the definitions.
+\item \emph{``A proof must use \dots''.} The introduction cites Lagarias~\cite{lagarias1985,lagarias2010} for the
+statement that an argument for the conjecture must fail for the controls. We did not find this requirement in either
+work. They give the facts on which it rests. The earliest statements we found are Akin's for $F_5$ (June
+2002), that a proof has to explain the role of $3$ as opposed to $5$, and a reader's comment for $T_{-1}$ (2019); see
+Table~\ref{tab:roots}.
+\item \emph{Wall 1, density.} The paper says that every almost-all statement is behind this wall ``by the form of its
+conclusion''. For statements about forward orbits this is Theorem~\ref{thm:wall1}. The paper does not add that such a
+statement can still be a step of a proof (Proposition~\ref{prop:cross}(d)): Mazur~\cite{mazur2026density} derives $C_{\mathrm{cyc}}$ and
+$C_{\mathrm{div}}$ from an almost-all statement together with a theorem on the predecessors of every single integer,
+whose proof we did not check (Section~\ref{sec:density}). The paper also does not say for which controls the density theorems
+are proved. For $T_d$ with odd $d\ge-1$, Tao's theorem in logarithmic density is proved by Gon\c{c}alves, Greenfeld and
+Madrid~\cite{ggm2025}. Korec's theorem is proved there for $d\ge1$, and for $T_{-1}$ by
+Nashida~\cite{nashida2026density}, who also has Tao's theorem in natural density and states the barrier for $T_{-1}$. The
+theorems of Terras and Everett and of Lagarias carry over by their own proofs (Propositions~\ref{prop:box}
+and~\ref{prop:thmF}).
+\item \emph{The never-dropping set.} The paper gives the dimension $h(\log_32)$ of this set without a credit. The upper
+bound follows from Theorem~D of Lagarias~\cite{lagarias1985}. The value is stated with a sketch in the choice-ladder note
+linked from~\cite{atlas2026} (commit date 2026-09-22), and Redero~\cite{redero2026} (2026-11-02) has the earliest
+complete written proof of the lower bound that we found.
+\item \emph{Wall 3, Proposition 4.5.} Positive rational cycles above any height, with reduced denominator greater than
+$1$ and prime to a given finite set of primes, are constructed in \cite[round~58]{principia2026} (public 2026-11-11)
+with the same family of words (Theorem~\ref{thm:r58}). The bound on the number of words that the proposition adds follows from
+that construction (Section~\ref{sec:local}).
+\item \emph{Wall 4, counting.} The paper credits its main term to the random model of
+Lagarias~\cite[\S3.5]{lagarias1990}. Lagarias's formula is a different one. The term used is that of
+Tao~\cite{tao2011}, divided by the number of odd steps and multiplied by a greatest common divisor
+(Section~\ref{sec:counting}).
+\item \emph{Wall 5, certificates.} For potentials $f(x\bmod2^k)\,|x|$ the paper credits the case of the cycle $-1$ to
+Sharpe~\cite{sharpe2026} (2026-06-11). Hsieh~\cite{hsieh2026} (2026-06-05) is earlier, and eight more of our
+sources state it for $\log n+c(n\bmod2^k)$ (Section~\ref{sec:cert-bounded}). The roots are older. That $2^k-1$ rises $k$ times is classical, and the
+argument for a bounded weight with a fixed factor of descent is in a proof of Kohl~\cite{kohl2008} of 2008. The paper's
+own loop argument, which treats every negative cycle, is used for Proposition~\ref{prop:cert-loop}. The paper says
+that this wall is of another kind than the first four. In the terms of this survey it is a non-existence barrier,
+Definition~\ref{def:barrier}(b), and a barrier to $C_{\mathrm{div}}$, not to $C_{\mathrm{cyc}}$
+(Section~\ref{sec:pooled}).
+\item \emph{The divergence half.} The paper says that Wall~1 applies here as it stands, because a statement of density
+one does not exclude an unbounded orbit, and it names no model for this. The edited maps are such models
+(Section~\ref{sec:edited}). A world of the paper with an unbounded orbit exists only if the Periodicity Conjecture is
+false (Theorem~\ref{thm:periodicity}). So the first part of its open problem, to find $d$ prime to $6$ and a positive
+integer with an unbounded orbit under $3n+d$, asks for a counterexample to that conjecture.
+\item \emph{Theorem 5.1, the pooled barrier.} The model of Theorem~5.1 is $\mathbf N\cup O$ with the cycle $O$ of item~5. It
+agrees with $\mathbf N$ in the five kinds of data, as claimed; for the fifth kind the agreement is that neither has
+a certificate. As the paper itself says, this cycle fails the inequality
+$x+1\ge2^{\vv(x+1)}$, the step at which the theorems of Steiner, of Simons and de Weger, and of Hercher use
+integrality. The paper does not say that the inequality can hold in such a model. Theorem~\ref{thm:pooledworld} gives a
+model that agrees with $\mathbf N$ in the same five kinds of data and satisfies the inequality at every element.
+Statements that pool other data in one model are earlier: Theorem~6 of~\cite{cassidy-mod192-2026} (2026-09-24) for
+$T_{-1}$, and Corollary~4.5 of volume~4 of~\cite{thomson2026} (2026-12-07) for positive rationals.
+\end{enumerate}

@@ -1,0 +1,234 @@
+\section{Wall 7: a larger or relaxed domain}\label{sec:relaxed}
+
+The wall is Theorem~\ref{thm:wall7} (page~\pageref{thm:wall7}). Its controls are $\Ztwo$ and $\Zt$ for $C_{\mathrm{cyc}}$, and $\Ztwo$ for
+$C_{\mathrm{div}}$.
+
+In this section the positive integers are replaced by a larger domain, or the constraints on an orbit of $T$ by weaker ones. The first larger domains are $\Ztwo$ and
+$\Zt$. The statements on their cycles that concern congruences or finitely many primes are in Section~\ref{sec:local}, and real solutions of the cycle equation in Section~\ref{sec:size}. Both forms of Definition~\ref{def:barrier} occur.
+
+This section adds to the wall the sources with their dates, further controls (ordered rings, real sequences with prescribed branches, and sequences whose steps
+have bounded errors), and the non-existence barriers for relaxed constraints. That theorem concerns conditions that are closed in the $2$-adic topology. A condition that is not closed can hold for all positive integers and fail in $\Ztwo$. An example
+is ``$T(x)\ne x$'', which fails at $0$ and $-1$. So the wall does not say that no premise separates $\mathbf N$ from $\Ztwo$; it says that conditions that are closed in the $2$-adic topology, in particular conditions on finitely many parities, do not.
+
+\emph{Form (a).} The model $M$ is a structure that satisfies the premises: the positive part of another ordered ring, the ring $\Ztwo$, a sequence of positive real numbers with prescribed branches, or the positive integers together with a sequence whose steps have bounded errors.
+Where the premises are about rings, the ring that belongs to $\mathbf N$ is $\Z$.
+
+\emph{Form (b).} Fix a length $K$, a number $m$ of odd steps and a number $b$ of bits. The conclusion is ``there is no cycle of $K$ steps, $m$ of them odd, with elements of at most $b$ bits''. The constraints on
+such a cycle are written in its bits. A certificate is a refutation of these constraints by the rules of one relaxation, for example a linear combination that gives $0\ge1$. If a certificate is valid,
+the relaxed constraints have no solution, so there is no such cycle. A solution of the relaxed constraints, fractional or a pseudo-solution, therefore shows that no certificate is valid. It is not a model in the sense of
+form~(a): it satisfies the constraints on a cycle, and $\mathbf N$ need not.
+
+\subsection{Relaxed constraints}
+
+\begin{small}
+\begin{longtable}{L{0.16\textwidth}L{0.11\textwidth}L{0.26\textwidth}L{0.24\textwidth}L{0.07\textwidth}}
+\caption{Barriers in a larger or relaxed domain. The last column gives the form in Definition~\ref{def:barrier}: (a) with premises and a model, (b) with a class of certificates and what excludes them. $K$ is the length of the word, $m$ the number of odd steps, $b$ the number of bits.
+B-numbers are rows of the ledger of~\cite{pang2026}.}\label{tab:relaxed}\\
+\toprule
+Source & Date & (a) $P$, or (b) certificates & (a) $M$ and what fails, or (b) why none is valid & Form, status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & (a) $P$, or (b) certificates & (a) $M$ and what fails, or (b) why none is valid & Form, status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Pang \cite{pang2026}, B-58 & 2026-11-30 & refutations by linear programming, with the bits as variables in $[0,1]$ & a fractional solution for all $K\ge1$, $b\ge3$ with $K\le2m$, $3m\le2K$, so no such size is excluded & (b), \sL\\
+B-63 & 2026-11-30 & refutations of Sherali--Adams level 2 & a pseudo-solution at $(K,m,b)=(28,17,4)$ & (b), \sL\\
+B-69 & 2026-11-30 & refutations of Lasserre level 2 & pseudo-solutions at $(K,m,b)=(7,4,3)$ and $(28,16,3)$ & (b), \sL\\
+B-74 & 2026-12-01 & refutations from the convex hulls of single adders, degree 3 and 4 & a fractional solution at $(K,m,b)=(28,17,4)$ & (b), \sL\\
+B-57, first half & 2026-11-30 & neither: the McCormick inequalities of degree 2 do not imply $(X-r)(X-r-1)\ge0$, which holds for all integers $X,r$ & all bits $\frac12$, all products $0$, for $r=2^{b-1}-1$ & fact, \sL\chk\\
+B-21 & 2026-11-28 & each step $n\to n'$ is of type ``odd'', with $3n\le2n'\le3n+3$, or of type ``even'', with $n'=\lfloor n/2\rfloor$ & $\mathbf N$ and, disjoint from it, a periodic sequence of integers above $2^{27}$ with such steps; $C_{\mathrm{cyc}}$ & (a), \sL\chk\\
+B-15 & 2026-11-28 & real functions $V$ that decrease along a continuous extension of $T$ at every real $x>1$; they would give $C_{\mathrm{cyc}}$ & a fixed point of the extension, see \eqref{eq:ivt} & (b), \sL\chk\\
+Whitfield \cite{whitfield2026}, \S2.2 & 2026-10-11 & positivity, the recurrence with prescribed numbers $a_1,a_2,\dots$ of halvings, and the bounds on $\sum_jq_j$, $q_j=2^{a_1+\dots+a_j}/3^j$, that hold for orbits without repetition & the positive real numbers $(n_0+1)(\frac32)^j-1$, with all $a_j=1$; $C_{\mathrm{div}}$ & (a), \sW\chk\\
+Abou Khalid \cite{aboukhalid2026}, Thm~1 & 2026-12-03 & refutations of a counterexample to the coefficient stopping time conjecture with a given word, from sizes and from the gaps $2^\ell$ between equal blocks of length $\ell$ & for infinitely many words, all real numbers of an interval $[\frac45H,H]$ satisfy these constraints & (b), \sW\\
+Lee \cite{lee2026-rigidity}, Thm~7.2, Cor.~7.4 & 2026-12-09 & conditions on the word of an unbounded orbit: $\log_2$ of the slope after $i$ odd steps is nonnegative and of order $i^{1/3}$, few returns to each level, bounds on repeated blocks & $\Ztwo$: uncountably many points whose words satisfy all of them; $C_{\mathrm{div}}$ & (a), \sW\\
+\cite{gettysburg2026}, issue~22 & 2026-07-21 & axioms of a discretely ordered ring, with induction for formulas without quantifiers & Shepherdson's ring, see after \eqref{eq:weakring}; ``every positive element reaches $1$'' & (a), \sA\\
+Thomson \cite{thomson2026}, vol.~2, Thm~2.4 & 2026-12-06 & positive part of a discretely ordered ring, with division with remainder and parity & the positive part of $\Z+t\,\Q[t]$, see \eqref{eq:weakring}; ``every positive element reaches $1$'' & (a), \sW\chk\\
+Dhiman and Pandey \cite{dhimanpandey2026b}, version~1 & 2026-02-01 & axioms of commutative rings with $1$, positive existential truths of $\Z$ & $\Ztwo$, see Proposition~\ref{prop:branchword}; $C_{\mathrm{cyc}}$ word by word & (a), \sW\chk\\
+\end{longtable}
+\end{small}
+
+\paragraph{Integer parts of rational cycles.} Row B-21 has a general form. Let $x\mapsto x'$ be a step of a positive rational cycle, and let $n=\lfloor x\rfloor$, $n'=\lfloor x'\rfloor$. If $x'=x/2$, then
+$n'=\lfloor n/2\rfloor$. If $x'=(3x+1)/2$, then $2n'\le3x+1<3n+4$ and $2n'>2x'-2=3x-1\ge3n-1$, so $3n\le2n'\le3n+3$. So the integer parts of every positive rational cycle form a periodic sequence of the kind in the
+table, and by Section~\ref{sec:size} its elements can be as large as we like. It is in general not an orbit of $T$: the type of a step need not agree with the parity of $n$, and $2n'$ need not equal $3n+1$.
+
+\paragraph{Continuous extensions.} Let $F:\R\to\R$ be continuous with $F(n)=T(n)$ for all positive integers $n$. For every $j\ge1$,
+\begin{equation}\label{eq:ivt}
+F(2j)=j<2j,\qquad F(2j+1)=3j+2>2j+1,
+\end{equation}
+so $F$ has a fixed point in $(2j,2j+1)$. Hence no function $V$, continuous or not, satisfies $V(F(x))<V(x)$ for all real $x>1$. Such a $V$ would give
+$C_{\mathrm{cyc}}$, since on a cycle that does not contain $1$ it would decrease for ever. So this is a barrier of form~(b), and it blocks one method: descent proved on the real line and then restricted to the integers.
+\optsrc{For the extension of Chamberland~\cite{chamberland1996}, \cite{plasma2026} (L171, L177; 2026-07) proves that no semiflow on $[-1,0]$ interpolates it; this concerns one extension on negative reals, and the source says that it has no direct bearing on the conjecture.}
+
+\paragraph{Real solutions for one word.} The coefficient stopping time conjecture of Terras~\cite{terras1976} says that every $n\ge2$ falls below itself at the first $s$ with $g_s(n)<1$, if there is one. It implies $C_{\mathrm{cyc}}$. For the
+least element $n$ of a cycle other than $\{1,2\}$ and its period $K$ we have $g_K(n)<1$, because $n=T^K(n)>g_K(n)\,n$, and no iterate of $n$ is below $n$. In the row of Abou Khalid the class consists of refutations that use only the sizes
+$X_j\ge x$ along the word and the inequalities $|X_a-X_b|\ge2^\ell$, for places $a$, $b$ where equal blocks of length $\ell$ begin. For an integer the last inequality follows from a congruence modulo $2^\ell$. The relaxation keeps the inequality and drops the
+congruence, and the source does not exclude arguments that keep it.
+
+\paragraph{A discretely ordered ring.} Let $M=\Z+t\,\Q[t]$, ordered by the sign of the leading coefficient. An element is $u=a+tg$ with $a\in\Z$, $g\in\Q[t]$, and it is
+even exactly when $a$ is. By induction on $s$,
+\begin{equation}\label{eq:weakring}
+T^s(a+tg)=T^s(a)+g_s(a)\,tg ,
+\end{equation}
+where $g_s(a)=3^{m_s(a)}/2^s$ is the slope. The slope is never $0$, and it is never $1$ for $s\ge1$. So a positive element with $g\ne0$ never reaches $1$ and lies on no cycle, and $t-1$
+is multiplied by about $3/2$ at every step. Positivity, order, parity and division therefore do not suffice without some form of induction. The barrier is weak in one respect. The same
+happens for the map $x/2$, $(x+1)/2$, for which an easy induction shows that every positive integer reaches $1$. So the theorem excludes proofs without induction, and it does not say
+which induction is needed.
+
+An issue in~\cite{gettysburg2026} (2026-07-21) proposes a stronger model, Shepherdson's ring of polynomials in nonnegative rational powers of $t$ with real algebraic coefficients and constant term in $\Z$. The computation \eqref{eq:weakring} is the same there, so
+$t+1$ does not reach $1$. We take from the source that this ring satisfies induction for all formulas without quantifiers in the language of ordered rings. So this form of induction does not suffice either. The source marks the statement as an idea, and asks whether a similar
+model exists for induction over bounded existential formulas and over all bounded formulas.
+
+\subsection{Homomorphic images, and non-definability}
+
+The two papers of Dhiman and Pandey \cite{dhimanpandey2026a,dhimanpandey2026b} changed their main theorem between versions. Version~1 of \cite{dhimanpandey2026b} proves that a positive
+existential sentence of ring theory that holds in some commutative ring cannot be refuted from the axioms of commutative rings with $1$ together
+with positive existential sentences true in $\Z$, since these are true in every commutative ring. Its application to the sentence ``there is an orbit of period $k$'' does not work as printed, because $0$ is a fixed point and the sentence
+is true in $\Z$ for every $k$. It works for one word at a time.
+
+\begin{proposition}\label{prop:branchword}
+Let $w$ be a word of length $K$ with $m\ge1$ odd letters such that $2^K-3^m$ does not divide $c(w)$. The sentence ``there are $x_0,\dots,x_{K-1}$ such that $x_{i+1}$ (indices modulo $K$) is
+the image of $x_i$ under the branch $w_i$, and $x_i$ has the parity $w_i$'' is false in $\Z$, and it cannot be refuted from the axioms of commutative rings with $1$ and positive existential
+sentences true in $\Z$.
+\end{proposition}
+\begin{proof}
+The sentence is positive existential: the clauses are $x_i=2x_{i+1}$ for an even letter, and $2x_{i+1}=3x_i+1$ with $\exists y\;x_i=2y+1$ for an odd one. The equations
+give $(2^K-3^m)x_0=c(w)$, so there is no solution in $\Z$. In $\Ztwo$ the point $x_w$ and its orbit are a solution. A positive existential sentence true in $\Z$ is
+true in $\Ztwo$, and $\Ztwo$ is a commutative ring. So these premises hold in $\Ztwo$, and the negation of the sentence fails there.
+\end{proof}
+
+This is the local barrier of Section~\ref{sec:local} in logical form. The other three theorems of the two papers are of a different kind. They say that a relation is not definable in a weak arithmetic:
+for fixed $y\ge1$, the set of $(x,C)$ with $2^x>3^y$, $C\ge1$ and $2^x-3^y$ dividing $C$ is not definable in Presburger arithmetic (\cite{dhimanpandey2026a}, version~1, 2026-01-19); the relation
+$\{(x,T_{q,d}^k(x),2^k)\}$ for the map with odd branch $qx+d$, $q$ an odd prime and $d$ odd, is not definable in B\"uchi arithmetic of base~2 (version~2, 2026-06-08); and when $q+d$ is a power of $2$, reachability is not definable in
+B\"uchi arithmetic of base $q$ (\cite{dhimanpandey2026b}, version~2, 2026-06-26). These theorems limit what a finite automaton can represent, and we list
+them with the certificates of Section~\ref{sec:certificates}. They are not barriers to proofs of the conclusion. For $y=1$ the first set is not definable, yet the cycle equation reads $n(2^x-3)=1$ and is solved at once. The family
+with $q+d$ a power of $2$ contains $T_5$ and $T_{13}$, for which $C_{\mathrm{cyc}}$ is known to be false.
+
+\paragraph{Order of strength.} Only some of these barriers can be compared. At one size $(K,m,b)$ and over the same base constraints, a pseudo-solution for Lasserre level~2 gives one for
+Sherali--Adams level~2, and that gives a fractional point of the linear program; so at one size a barrier like B-69 excludes the most certificates and one like B-58 the fewest. As families they are not comparable: B-58 covers a band of
+slopes at every length, and B-63 and B-69 cover one and two sizes. B-74 also reports that one exact additional constraint removes both instances of B-69, so that row says little about stronger hierarchies. The statement
+after \eqref{eq:ivt} contains B-15, since it holds for every continuous extension and every $V$.
+
+Proposition~\ref{prop:branchword} holds with $\Zt$ in place of $\Ztwo$ by the same proof, because $x_w$ and its orbit lie in $\Zt$. The axioms of an ordered ring can then be added to the premises, so $\Zt$ gives the stronger
+barrier. The ring of \eqref{eq:weakring} satisfies these premises as well, and it has no element between $0$ and $1$, while $\Zt$ has $\tfrac13$; but it has no cycle outside $\Z$. So $\Zt$ is a model against
+$C_{\mathrm{cyc}}$ and $\Z+t\,\Q[t]$ one against $C_{\mathrm{div}}$, and neither barrier contains the other. The row of~\cite{gettysburg2026} is stronger than that of Thomson, since it has the same axioms and an induction scheme in addition. The row of Whitfield is weaker than
+both as a statement about rings, since real numbers with prescribed branches have no parity; its premises are the bounds of that source.
+
+\subsection{Two labels that are not barriers}\label{sec:labels}
+
+\paragraph{Reformulation.} We use this label for a statement that is proved equivalent to $C_{\mathrm{cyc}}$, to $C_{\mathrm{div}}$, to both, or to the divisibility $2^K-3^m\mid c(w)$ for a
+fixed word. There is no model: if the equivalence is proved for every map of a class, the new statement fails exactly where the old one does, and a proof of it needs whatever a proof of the
+old one needs. Such statements are often listed as walls. They are neither progress nor obstruction. An example is Proposition~4.1 of Thornburg~\cite{thornburg2026} (2026-11-18): the conjecture holds if and only if the proportion of odd
+steps tends to $\frac12$ along every orbit. The earliest we found is Lemma~9 of Halbeisen and Hungerb\"uhler~\cite{hh1997}. Merle~\cite{merle2026b}
+notes the same trap for certificates: without a restriction on the potential, the existence of one is equivalent to what it should prove. An identity that holds for every
+word is different. It is a premise that holds at all rational cycles, so it belongs to Section~\ref{sec:local}.
+
+\paragraph{Heuristic.} We use this label when no $P$ and $M$ are given, or when the statement concerns one procedure. The most frequent form says that a method works at every
+finite depth and fails for one fixed integer \cite{principia2026,macindoe2026,thomson2026,thornburg2026,manoharan2026c}. Its precise content is the following:
+
+\begin{proposition}\label{prop:depth}
+Let $\varphi_1,\varphi_2,\dots$ be conditions on $x\in\Ztwo$, each depending on finitely many parities of the orbit, with $\varphi_{k+1}\Rightarrow\varphi_k$. If every $\varphi_k$ holds for some positive integer, then some
+$x\in\Ztwo$ satisfies all of them. There need not be a positive integer that does.
+\end{proposition}
+\begin{proof}
+The sets $\{x\in\Ztwo:\varphi_k(x)\}$ are open and closed, nested and nonempty, and $\Ztwo$ is compact, so they have a common point. If $\varphi_k$ says that the first $k$ steps are odd, then $2^k-1$ satisfies $\varphi_k$, and
+the only common point is $-1$.
+\end{proof}
+
+The example in the proof is also in~\cite{manoharan2026c} (\S4). The proposition goes from positive integers to a point of $\Ztwo$, and Theorem~\ref{thm:wall7} from all positive integers to all of $\Ztwo$; both use that the conditions are closed.
+A case for $C_{\mathrm{div}}$ is in \cite{manoharan2026a} (\S4, 2026-12-26). For every $K$ there are positive integers whose orbit begins with $K$ consecutive blocks, each of which ends above its start by a small factor and stays below four times its
+start. The integer depends on $K$. So arguments that use only such chains of every finite length do not exclude a divergent orbit.
+
+The remarks that orbits of $F_5$ should escape because the mean drift is positive \cite{tao2011,tao2020,lagarias2010,kontorovich-lagarias2009} are also heuristics. What is proved about $F_5$ is that it has more than one cycle, and this
+concerns $C_{\mathrm{cyc}}$.
+
+\subsection{Two walls read more widely}\label{sec:wider}
+
+\paragraph{Averages.} Some premises that are not densities are of the same kind as those behind Wall~1 (Theorem~\ref{thm:wall1}): they do not change when $T$ is edited on a thin set of integers, or they see only averages.
+Their controls are not always those of the theorem. There are three groups of such statements. The first is the edited maps of Section~\ref{sec:edited}. The second is spectra: on functions on $(\Z/3^j)^\times$ the averaged operator
+$f\mapsto f(x/2)+\tau f((3x+1)/2)$ has characteristic polynomial $(z-1-\tau)(z^{2\cdot3^{j-1}}-1)/(z-1)$ (\cite{principia2026}, round~57 in the numbering of the source; we recomputed it for $j\le3$ and $\tau=1,2,5$). For $\tau>0$ it has a spectral gap. The operator does not
+distinguish positive from negative integers, and $\mathbf N^-$ has the cycle through $-5$. The third is determinants. Let $A_k$ be the matrix on $\{1,\dots,k\}$ with entry $1$ at $(i,j)$ when $T(i)=j$.
+Then $\det(I-zA_k)=\prod(1-z^{|C|})$ over the cycles $C$ inside $\{1,\dots,k\}$. The map with $1\mapsto2$, $2\mapsto1$, $n\mapsto n+1$ for $n\ge3$ has the same determinants as $T$ for every $k$ if $C_{\mathrm{cyc}}$ holds, and it has an
+unbounded orbit (\cite{principia2026}, rounds~67 and~68). So the determinants are a reformulation of $C_{\mathrm{cyc}}$ and a barrier for $C_{\mathrm{div}}$.
+
+\paragraph{Counts.} Some premises that are not estimates are of the same kind as those behind Wall~4 (Theorem~\ref{thm:wall4}): they only bound a number of solutions from above, in expectation or by a number that is at least $1$. Among them are arguments that
+use uniqueness only. Lagarias~\cite{lagarias1985} remarks that the bound of B\"ohm and Sontacchi on the number of cycles uses only that each word has one solution. In general, let a structure be a set $\Sigma$ of words of length $K$ with $m$ odd
+letters; the one that belongs to $\mathbf N$ is the set of integral cycle words. Let the premises be $|\Sigma\cap J|\le c_J$ for a family of sets $J$ of words, with every $c_J\ge1$. Every one-element set $\Sigma$ satisfies them, so they never prove that $\Sigma$ is empty. This is form~(a), with any one-element set as $M$. The quantitative form is in
+\cite{shakov-principia-2026} (2026-11-11): for $(K,m)=(217976794617,137528045312)$, all the statements ``at most one completion of a contiguous cyclic window is a solution'' together allow
+a set of more than $2^{4\cdot10^{10}}$ words.
+
+\subsection{Where the remaining statements belong}\label{sec:assign}
+
+Table~\ref{tab:assign} assigns most of the statements that the sources present as walls, no-go results or limits and that Sections~\ref{sec:density}--\ref{sec:certificates} do not treat as main rows. Statements of the sources that appear only in Appendix~\ref{app:sources} are not assigned. The first groups are walls of
+Section~\ref{sec:walls}. That there are seven walls, and which statement belongs to which, is a judgement about the groupings we tried and not a theorem. The last three groups of the table are not walls. Uniform
+premises contain as special cases the sign test with $T_{-1}$ and the tests with those $T_d$ for which a second cycle is known.
+
+\begin{small}
+\begin{longtable}{L{0.14\textwidth}L{0.27\textwidth}L{0.47\textwidth}}
+\caption{Assignment of the remaining statements.}\label{tab:assign}\\
+\toprule
+Wall or label & Source & Statement\\
+\midrule
+\endfirsthead
+\toprule
+Wall or label & Source & Statement\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Wall 1: density & \cite{cassidy-mod192-2026,mathdiscoveries2026} & edits for which the set of starts with a changed orbit has density zero, Table~\ref{tab:edited}\\
+Wall 1, read as in Section~\ref{sec:wider} & \cite{korec1994,vasilyev2026b,ouroboros-2026,quijada2026,evanoman-wave99a-2026,rs-paper460} & the other maps of Table~\ref{tab:edited}, with the premises named there\\
+ & \cite{principia2026}, no-gos 7 and 10 & averaged operators; determinants\\
+\optrow{ & \cite{plasma2026}, L34 & $T$ with an abstract unbounded orbit added satisfies three averaging axioms\\}
+Wall 2: local data & \cite{pang2026}, B-10, B-18, B-35, B-44, B-71 & identities, inequalities and periodic observables that hold on rational cycles\\
+ & \cite{dhimanpandey2026b}, version~1 & positive existential reasoning\\
+Wall 4: counting & \cite{shakov-principia-2026,lagarias1985} & uniqueness-only arguments\\
+Wall 5: certificates & \cite{hsieh2026,nashida2026-matrix,nashida2026-arctic,sharpe2026,marchetto2026} & infeasible finite models; limits of term orders, of linear programs over residues and of block descent\\
+ & \cite{pang2026}, B-22 & potentials on the edges of a tile system\\
+ & \cite{saidduran2026} & limits of one laboratory's procedures on fixed residue classes\\
+ & \cite{dhimanpandey2026a,dhimanpandey2026b}, version~2 & relations not recognised by finite automata\\
+Wall 6: uniform premises & \cite{crandall1978,akin2004,applegatelagarias2006,caraiani2010,pang2026,numlogic2026,stgoa-collatz-2026,evanoman2026,rs-post101,aksman2026,quandle2026,manoharan2026d,berglund2026} & Table~\ref{tab:uniform}\\
+ & \cite{rs-paper80,rs-paper250} & what separates $\mathbb F_2[x]$ from $\Z$; an argument that does not apply to $T_d$, $d>1$\\
+Wall 7: larger domain & \cite{pang2026,whitfield2026,aboukhalid2026,lee2026-rigidity,gettysburg2026,thomson2026,dhimanpandey2026b} & Table~\ref{tab:relaxed}\\
+ & \cite{thomson-seam-2026} & coverings of a real interval, for the backward maps of another machine\\
+\optrow{ & \cite{plasma2026}, L171, L177 & no interpolating semiflow for one real extension\\}
+\midrule
+Reformulation & \cite{hh1997} & a greatest common divisor over the rotations of a word equals $2^K-3^m$\\
+ & \cite{monks2006} & every arithmetic progression is a sufficient set of starts\\
+ & \cite{pang2026}, B-25, B-30, B-33 & eliminations and resultants equivalent to $2^K-3^m\mid c(w)$\\
+ & \cite{chang2026}, Thm~13.2 & the gap between almost all orbits and all orbits\\
+ & \cite{merle2026b,borgatta2026} & unrestricted potentials; words that are not eventually periodic\\
+ & \cite{thornburg2026}, Prop.~4.1 & the proportion of odd steps tends to $\frac12$ along every orbit\\
+ & \cite{dejesus2026-realization}, Thms~5.2, 6.3 & no positive integer has slope at least $1$ for ever, in terms of the least integers that realise the prefixes of a word\\
+\midrule
+Heuristic & \cite{conway1972,ks2007,tao2020,ggm2025,lagarias2010,peter2026,dedeo2026} & undecidability as evidence about $T$, Section~\ref{sec:undecidable}\\
+ & \cite{lagarias1990,tao2011,tao2020,tao2019,lagarias2010,kontorovich-lagarias2009} & drift of $T_d$ and $F_5$\\
+ & \cite{principia2026}, no-go~6 and ``the common failure''; \cite{thomson2026}; \cite{macindoe2026} & the carry is not seen by averages; every depth against one integer\\
+ & \cite{atlas2026}, \S7 & transfer to the aliquot map, conditional\\
+ & \cite{numlogic2026}, hardness map \S\S5, 6, 8 & one proof needs all listed properties at once\\
+ & \cite{fathi2025} & randomness hypotheses for the parity word of a computable start\\
+ & \cite{thornburg2026}, Lemmas~3.2, 3.4, Conj.~3.6; \cite{cafeinst2026} & consequences of a divergent orbit that is not provably divergent; proofs that contain all first arrivals at $1$\\
+ & \cite{rs-post35}, \S1; \cite{rs-post46}, \S1; \cite{roif2026}, \S12.3; \cite{perisic2026} & statements on sets or on the first $\log_2n$ steps, against one integer\\
+ & \cite{dejesus2026-after-reduction}, Criterion~7.1; \cite{soltan2026}, \S17 & conditions that a method must meet; a table of ways in which finite models lose information\\
+ & \cite{wu2026}, Thm~4.1; \cite{coppi2026}, \S10; \cite{claes2026}; \cite{sergiotheory2026} & no known theorem on $S$-units, on character sums or on linear forms in logarithms gives what a cycle or an orbit needs\\
+ & \cite{shiu2026}, Lemma~6.1 & $\log_32$ as an upper bound for the proportion of odd steps along every orbit; called equivalent to $C_{\mathrm{div}}$, without a proof\\
+ & \cite{dejesus2026-launch}, Cor.~9.4, Rem.~9.3; \cite{dejesus2026-primitive-barriers}, guide, \S5 & limits of one programme on least integers that realise a word, and of entropy estimates for sets of words; one hypothesis on equidistribution is retracted\\
+ & \cite{scretching2026c,scretching2026b,scretching2026a} & no closed equation for the generating function of the stopping times\\
+ & \cite{taylor2026}, \S2; \cite{mills2026} & tests of the conjecture itself; one obstacle for fourteen open problems\\
+ & \cite{pang2026}, B-26 & the hypothesis of a subspace bound fails\\
+ & \cite{knight2026,bl1996,duyvt2026} & remarks on methods and on budgets\\
+\optrow{ & \cite{plasma2026}, L13689 & one external tool does not advance one internal lemma\\}
+\midrule
+Result or fact, not about a method & \cite{terras1976,lagarias1990,eliahou1993,sdw2005,kl2003,mazur2026,hong2026} & bounds on cycles and predecessors; cycles of $T_d$\\
+ & \cite{salah2026,redero2026,rs-paper445} & identities; the scope of a formal proof\\
+ & \cite{numlogic2026}, gap table and circuits; \cite{pang2026}, B-32, B-38, B-39, B-41, B-70 & needed against available precision; statements on neighbouring problems\\
+\end{longtable}
+\end{small}
+
+\paragraph{Remarks on the sources.}
+Row B-57 of \cite{pang2026} joins a relaxation and an unrelated lower bound on the degree of polynomial certificates; only the first belongs here.
+Theorem~13.2 of \cite{chang2026} is called an equivalence, but its two sides, ``no orbit diverges'' and ``all orbits converge'', differ by $C_{\mathrm{cyc}}$.
+The further walls listed in volumes~3 and~4 of \cite{thomson2026} concern partly other problems, and Table~\ref{tab:assign} does not list them one by one.
+In Table~\ref{tab:relaxed}, rows without an asterisk were not recomputed.

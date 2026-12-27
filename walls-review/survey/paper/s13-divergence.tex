@@ -1,0 +1,189 @@
+\section{The divergence half}\label{sec:divergence}
+
+For $C_{\mathrm{cyc}}$ the models for most kinds of premise in this survey are built from $T$ on $\Zt$: the maps $T_d$ on
+the integers, which are $T$ on the rationals with denominator dividing $d$, the negative integers, and the worlds of
+\cite{doan2026a}. For $C_{\mathrm{div}}$ no model of this kind is known, and none can be proved to exist without
+disproving a standing conjecture. This section says why, lists the models used instead, and says what follows for
+the divergence half.
+
+\subsection{Controls inside \texorpdfstring{$\Zt$}{Z(2)} and the Periodicity Conjecture}
+
+A model for $C_{\mathrm{div}}$ built from $T$ on $\Zt$ would be a point $x\in\Zt$ with an unbounded $T$-orbit. If the
+parity word of $x$ is eventually periodic, then some $T^n(x)$ has a periodic parity word, so it is a point $x_w$ of a
+rational cycle, and the orbit of $x$ is bounded. Conversely, a bounded orbit in $\Zt$ has bounded denominators, so it
+takes finitely many values and is eventually periodic, and so is its parity word. So the parity word of $x$ is
+eventually periodic if and only if the orbit of $x$ is bounded. Lagarias~\cite{lagarias1985} proposed the
+\emph{Periodicity Conjecture}: every $x\in\Zt$ has an eventually periodic parity word.
+
+\begin{theorem}[Monks and Yazinski \cite{my2004}, Thm.~2.1; Bernstein and Lagarias \cite{bl1996}, pp.~1155--1156]
+\label{thm:periodicity}
+The following are equivalent: (i) the Periodicity Conjecture; (ii) no $x\in\Zt$ has an unbounded $T$-orbit; (iii) for
+every integer $k\equiv\pm1\pmod6$, no orbit of $3x+k$ on $\Z$ is unbounded.
+\end{theorem}
+
+Monks and Yazinski prove (i)$\Leftrightarrow$(ii), together with an equivalence with the autoconjugacy of $T$, in a
+written proof. Bernstein and Lagarias state (i)$\Leftrightarrow$(iii) with a reference to Corollary~2.1b
+of~\cite{lagarias1990}, which we did not check. The equivalence (ii)$\Leftrightarrow$(iii) also follows directly:
+the reduced denominator never increases along an orbit, and an odd step removes a factor $3$ from it when there is
+one; an unbounded orbit in $\Zt$ has infinitely many odd steps, so it ends with a constant denominator $d$ prime to
+$6$, and $x\mapsto dx$ carries its tail to an unbounded orbit of $T_d$ on $\Z$. Conversely, $x\mapsto x/k$ carries an
+unbounded orbit of $3x+k$ on $\Z$ to one of $T$ in $\Zt$.
+
+So a world of rationals with odd denominator, positive or negative, in which $C_{\mathrm{div}}$ fails, exists if and
+only if the Periodicity Conjecture is false. To prove that one exists is to disprove that conjecture, open since 1985;
+if the conjecture holds, there is none. The worlds of~\cite{doan2026a} are of this kind: an unbounded orbit of $T$
+among the positive rationals ends, after multiplication by its final denominator $d$, in an unbounded orbit of $T_d$
+on the positive integers (\cite{doan2026a}, Section on divergence). A solution of the open problem stated there, to
+find $d$ prime to $6$ and a positive integer with unbounded orbit under $3n+d$, would disprove the Periodicity
+Conjecture by Theorem~\ref{thm:periodicity}.
+
+The same theorem shows a difference between the two halves. For $C_{\mathrm{cyc}}$, a list of premises that holds for
+every $T_d$ never implies the conclusion, because $T_{-1}$ and $T_5$, for example, have more than one cycle. For $C_{\mathrm{div}}$, uniformity over the maps $3x+k$ with
+$k\equiv\pm1\pmod6$ is not known to be an obstacle: no $T_d$ is known to be a model, and a proof that applies to all
+of them would prove the Periodicity Conjecture as well. Whether a given list of premises is excluded depends on the
+models that are not $T$ on a subset of $\Zt$.
+
+\subsection{Models with an unbounded orbit}
+
+Table~\ref{tab:divergence} lists the models with an unbounded orbit and the premises they share with $T$. Further
+models are in Section~\ref{sec:relaxed}: $\Ztwo$ with $T$, where every parity word that is not eventually periodic
+belongs to a point whose orbit is not eventually periodic, two ordered rings, and sequences of positive real numbers.
+The edited maps are listed in Table~\ref{tab:edited}; here we repeat only those that show something further.
+Table~\ref{tab:uniform} has two more, a program of~\cite{pang2026} and the residue tables of Theorem~\ref{thm:closeclass}.
+
+\begin{small}
+\begin{longtable}{L{0.15\textwidth}L{0.10\textwidth}L{0.28\textwidth}L{0.25\textwidth}L{0.06\textwidth}}
+\caption{Models for the failure of $C_{\mathrm{div}}$; none of them is $T$ on a subset of $\Zt$. The rows of
+Vasilyev and of~\cite{gettysburg2026} concern the opposite conclusion, that an orbit diverges, and their models lie in $\Zt$.}\label{tab:divergence}\\
+\toprule
+Source & Date & $P$ & $M$ & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & $P$ & $M$ & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{gettysburg2026}, note on a completion ghost & 2026-07-21 & for a proof that some orbit is unbounded: every finite
+prefix of one computable parity word is realised by positive integers, and its slope over one period is above $1$ & the word
+$(1110)^\infty$, which belongs to $-\frac{19}{11}$ alone; its orbit is periodic & \sW\chk\\
+\optrow{\cite{plasma2026}, L34 & 2026-07-26 & three axioms on the statistics of parity systems & the positive integers
+with $T$, together with an abstract ray of points with sizes $d_{i+1}=\lceil3d_i/2\rceil$ and parity $1$ & \sL\\}
+\cite{cassidy-mod192-2026}, Prop.~8 & 2026-09-24 & every statement about $T$ that allows an exceptional set of starts
+of density zero & $T$ changed to $n\mapsto2n$ on $\{3\cdot2^j:j\ge1\}$, which becomes an unbounded orbit & \sW\chk\\
+\cite{rs-paper80}, Thms.~A, B & 2026-11-01 & drift $-1/2$, invariance of Haar measure, a cycle bound of Mason--Stothers
+type~\cite{mason1984,stothers1981}; every step valid over $\mathbb F_2[x]$ & the map $T_{3759}$ on odd polynomials over $\mathbb F_2$ & \sW\\
+Vasilyev \cite{vasilyev2026}, Prop.~4.2, Rem.~4.3 & 2026-11-06 & for a proof that some orbit is unbounded: residues
+of the orbit and inequalities valid for all positive $x$ & in every class modulo $2^L$, a positive rational with odd
+denominator and a periodic orbit & \sW\\
+\cite{rs-post101} & 2026-11-20 & the steps of the known arguments that remain valid in characteristic $2$ & the
+Matthews--Leigh map~\cite{matthewsleigh1987} $f\mapsto f/x$ or $((1+x^2)f+1)/x$; the orbit of $1+x+x^3$ has degree $3\cdot2^n$ at step
+$5(2^n-1)$ & \sW\chk\\
+\cite{evanoman-wave99a-2026}, Thm.~IV & 2026-12-15 & density $1$ for the basin of $1$, all indegrees, all
+numbers of preimages at every depth & maps $3x+d(x)$ with $d(x)\in\{1,7,\dots,43\}$ set by switches; some have an
+unbounded orbit & \sA\\
+\cite{mathdiscoveries2026}, Thm.~8 & 2026-12-21 & $\#\{n\le X:\operatorname{Col}_{\min}(n)>y\}\le6X/y$ for all
+$X,y\ge1$ & the comparison map with $n\mapsto n/2$ for even $n$, $s_j\mapsto s_{j+1}$ on the sequence of
+Table~\ref{tab:edited}, and $n\mapsto1$ for the other odd $n$ & \sL\chk\\
+\cite{rs-paper460} & 2026-12-26 & the values at odd integers as a set, agreement with $T$ modulo each fixed number for a
+growing number of steps, a bound on the total length of the longest runs of rises & $T$ with pairs of odd values exchanged; a set of starts
+of positive lower density joins one unbounded orbit & \sW\\
+\end{longtable}
+\end{small}
+
+\paragraph{Order of strength.} One implication holds as stated: the maps of Theorem~\ref{thm:thinedit}(c) with
+$g(X)\le\log_2(X+1)$ change a set of density zero, and the set of starts whose orbits change has density zero too. So they satisfy every premise of the row
+of~\cite{cassidy-mod192-2026}, and that barrier follows from theirs. The other rows are not comparable. The premises of
+the row of~\cite{evanoman-wave99a-2026} include exact counts at every point of the backward tree, which are not
+statements up to density zero; those of~\cite{rs-paper80} and~\cite{rs-post101} are steps valid over $\mathbb F_2[x]$;
+the comparison map of~\cite{mathdiscoveries2026} satisfies one inequality with an explicit exponent and shares little else
+with $T$; and the rows of Vasilyev and of~\cite{gettysburg2026} concern the opposite conclusion. These two are not
+comparable. The models of Vasilyev are positive and lie in every class modulo $2^L$, but their slope over a period is below
+$1$; that of~\cite{gettysburg2026} has slope $\frac{27}{16}$ over a period and is negative. \optsrc{The system of~\cite{plasma2026} satisfies only
+axioms on parity statistics and is not comparable with the other rows either.} The models differ in what they share
+with $T$:
+\begin{itemize}[nosep]
+\item The map of~\cite{rs-paper460} is an edit of another kind: it exchanges values at odd integers, so the set of these
+values and all halvings are those of $T$. The set of starts whose orbits change has positive lower density. We read the
+statement and the construction, and did not check the proof.
+\item The sparse edits of Theorem~\ref{thm:thinedit}(c) are maps on the positive integers that agree with $T$
+outside a set of density zero, as thin as we like, and agree with $T$ modulo every fixed modulus outside a finite set
+(Section~\ref{sec:uniform}, which states the strongest form). The second map of~\cite{cassidy-mod192-2026},
+Proposition~8, is an earlier case: the change tends to $0$ both $2$-adically and $3$-adically.
+\item The family of~\cite{evanoman-wave99a-2026} shares the counts in the backward tree. Its author marks Theorem~IV
+as proved; it has no Lean proof, and we did not check it.
+\item The map $T_{3759}$ of~\cite{rs-paper80} uses the multipliers $1+x$, $1+x+x^2$, $1+x^2$, $1+x^3$ according to
+the coefficients of $x$ and $x^2$, preserves Haar measure, and has drift $-1/2$. Theorem~A bounds its cycles by the
+theorem of Mason and Stothers~\cite{mason1984,stothers1981}, and Theorem~B gives an explicit infinite family of unbounded orbits. So negative drift,
+an invariant measure and a cycle bound of $abc$ type do not imply $C_{\mathrm{div}}$, as long as every step of the
+argument is valid over $\mathbb F_2[x]$. Proposition~D gives one difference from $T$: the order of $1+x^3$ modulo
+$x^B$ is less than $B$, while the order of $3$ modulo $2^B$ is $2^{B-2}$. The author states that nobody else has
+checked the paper; we read the proofs, but did not recompute the orbit used for Theorem~B. Post~\cite{rs-post101} goes through the steps of the known arguments one by one and finds that the
+step that excludes solutions of a unit equation fails in characteristic $2$. Its divergent example is the orbit of
+Matthews and Leigh~\cite{matthewsleigh1987}, which we took from~\cite{rs-paper80,rs-post101} and whose degrees we
+recomputed for $n\le8$.
+\optsrc{\item The system of~\cite{plasma2026}, card L34, shares only three axioms on parity statistics and is not a
+map on a ring; card L35 shows that in systems with $2$-adic affine branches an eventually periodic parity word forces
+an eventually periodic orbit. We read the card L34, not its proof file or its Lean declaration.}
+\end{itemize}
+
+Proposition~4.2 of Vasilyev~\cite{vasilyev2026} goes in the other direction. For the maps $T_S$ of that paper, which
+include a form of $T$, every class modulo $2^L$ contains a positive rational with odd denominator whose orbit is
+periodic. So an argument that some orbit is unbounded, using only the residues of its points and inequalities valid
+for all positive numbers, would apply to that rational; such a proof must use integrality (Remark~4.3). For
+comparison, the one proof of escape for almost all orbits that we found concerns a map of another shape: El
+Jaouhari~\cite{eljaouhari2026teriele} (2026-11-29) proves that almost all orbits of te Riele's map, $n/3$ if $3\mid n$
+and $\lfloor n\sqrt3\rfloor$ otherwise, tend to infinity, using an orbit dichotomy that it credits to Jagers, which rests on an exact
+identity for the floor function, and a count of the inverse tree of $1$.
+
+Two further statements rest on expectation or measurement. The map $F_5$ is expected to
+have unbounded orbits, but no orbit is proved unbounded, not even that of $7$ (\cite{kontorovich-lagarias2009},
+\S7.3). For $T_{3759}$ the comments on~\cite{rs-post95} measure a divergent class of density about $2.6\cdot10^{-4}$
+together with descent of almost all orbits, and state as Conjecture~R that estimates over ensembles that exclude
+divergence need a relative precision $2^{-c\cdot\mathrm{depth}}$ with $c\ge1$; this is a heuristic. The cycle
+determinants, which are a barrier for $C_{\mathrm{div}}$ with a model on the integers that is not of the form $3x+d$,
+are treated in Section~\ref{sec:relaxed}.
+
+\subsection{What this means for the divergence half}
+
+\begin{enumerate}[label=(\arabic*),nosep]
+\item Every barrier for $C_{\mathrm{div}}$ with a proved model that we found uses a model that is not $T$ on a subset
+of $\Zt$, and a proved model that is $T$ on a subset of $\Zt$ would disprove the Periodicity Conjecture. A proof of $C_{\mathrm{div}}$ must use, for each of these models, a premise that fails there. For the
+maps edited at multiples of $3$ one such premise is that every orbit contains an integer prime to $3$
+(Remark~\ref{rem:editlimits}). It holds for the map of~\cite{rs-paper460}, and there the source names what is left, the exact
+correspondence $2u+1\mapsto3u+2$; for
+$T_{3759}$ it is a premise that fails over $\mathbb F_2[x]$: a fact on carries or on the order of the integers, or a step that needs
+characteristic $0$, such as the step on unit equations. The rationals
+of Vasilyev put no condition on a proof of $C_{\mathrm{div}}$, since their orbits are periodic; they concern the opposite
+conclusion, and show that residues modulo powers of $2$ and inequalities valid for all positive numbers do not suffice
+to prove that some orbit is unbounded.
+\item A statement of density one does not by itself exclude an unbounded orbit. The models are the edited maps for which the
+set of starts with a changed orbit has density zero (Theorem~\ref{thm:wall1}). A bound
+$\#\{n\le X:\operatorname{Col}_{\min}(n)>y\}\le QXy^{-\alpha}$ for all $X,y\ge1$ does exclude it when $\alpha>1$
+(Proposition~\ref{prop:exponent}). In a statement on all maps the exponent cannot be lowered to $1$: the comparison map
+of~\cite{mathdiscoveries2026} satisfies the bound with $\alpha=1$, $Q=6$ and has an unbounded orbit. For $T$ no such bound with $\alpha>1$ is known; it
+would prove $C_{\mathrm{div}}$. The worlds
+of~\cite{doan2026a} are not known to be models: an unbounded orbit in one of them would disprove the Periodicity
+Conjecture, and in $\mathbf N\cup O$ (Section~\ref{sec:density}) it would disprove $C_{\mathrm{div}}$.
+\item Statements about a divergent orbit are necessary conditions, not barriers. Those of
+Quijada~\cite{quijada2026} (2026-12-11) and Thornburg~\cite{thornburg2026} (2026-11-18, under the hypothesis that the orbit
+is not provably divergent) are of this kind, and so is Proposition~7 of
+De~Jesus~\cite{dejesus2026-confinement-transfer} (2026-10-30): a bound $A\log_2m+B$ on the largest value of $-\log_2g_s(m)$,
+uniform over the odd $m$ with a divergent orbit, needs $A\ge1$. Conditions on the parity word alone can be met by points of $\Ztwo$. If all slopes are at least $1$, the word can still
+have exponential factor complexity (\cite{dejesus2026-realization}, \S10, 2026-10-20: join the blocks of halvings $(1,1)$ and
+$(1,2)$ in any order), and Lee~\cite{lee2026-rigidity} gives words with further properties (Table~\ref{tab:relaxed}). The remark in \cite{gettysburg2026} (2026-07-21) is another necessary condition: a finite automaton
+without input emits an eventually periodic parity word, so it cannot describe the orbit of a divergent positive integer. Lagarias~\cite{lagarias1985},
+(2.30)--(2.32), asserts that along a divergent orbit the proportion of odd steps has $\liminf$ at least $\log_32$,
+and bounds by $c\,x^{1-\eta}$ the number of $n\le x$ whose orbit diverges and stays above $n$. A positive integer in
+the never-dropping set has an unbounded orbit (Section~\ref{sec:density}).
+\item Post 120~\cite{rs-post120} (2026-11-26, in the paragraph on a limitation) says that no statement on the sets $A_k$ of integers that reach
+$1$ in a given number of steps, and more generally no statement on the inverse tree or on the density of predecessors, can
+detect a divergent orbit, because the tree contains only integers that reach $1$. For the sets $A_k$ one by one this is right. The general form
+is too wide: ``the tree contains every positive integer'' is a statement on the tree, and it implies $C_{\mathrm{div}}$. For the density of predecessors it
+is not compatible with Corollary~1.2 of Mazur~\cite{mazur2026density} (2026-09-06): if the predecessors of $1$ have upper natural density $1$, then
+every positive integer reaches $1$. That corollary follows from Theorem~1.1 there, that every positive integer prime to $3$ has predecessors of positive lower density. We
+checked this step and not the proof of Theorem~1.1 (Section~\ref{sec:density}), and nothing in this section rests on it.
+\item A proof of $C_{\mathrm{div}}$ for all maps $3x+k$ with $k\equiv\pm1\pmod6$ on $\Z$ at once would prove the
+Periodicity Conjecture, and a proof that one of them has an unbounded orbit would give a model inside $\Zt$.
+\end{enumerate}

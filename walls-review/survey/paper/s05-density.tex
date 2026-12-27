@@ -1,0 +1,320 @@
+\section{Wall 1: density and almost-all statements}\label{sec:density}
+
+The wall is Theorem~\ref{thm:wall1} (page~\pageref{thm:wall1}). Its controls are the structures $\mathbf N\cup O$ for
+$C_{\mathrm{cyc}}$, and the sparse edits $f$ for which $A_f$ has natural density zero for $C_{\mathrm{div}}$.
+
+A density statement gives the natural, lower, upper or logarithmic density of a set of starting points. An almost-all
+statement is the case in which the exceptions have density zero. Such a statement is the premise $P$ of a barrier as soon as it is \emph{proved} for a
+structure $M$ in which a conclusion fails. Two kinds of $M$ are used. The first is a map $T_d$ on the positive
+integers with $d=-1$, or with $d\ge5$ odd and prime to $3$, for which a second cycle is known: $T_{-1}$ has the
+cycles through $1$, $5$ and $17$, and $T_5$ has, besides $\{1,4,2\}$ and $\{5,10\}$, the cycles through $19$, $23$,
+$187$ and $347$. For such $d$, $C_{\mathrm{cyc}}$ fails. For $d=3^a$ every cycle of $T_d$ lies in $3^a\Z$, and $T_d$
+has as many cycles as $T$. For $d\ge5$ prime to $3$ the orbit of $1$ stays prime to $d$, so it does not meet the cycle
+$\{d,2d\}$; we checked that it ends in a cycle for every such $d\le399$, but this is not proved in general. The
+second kind differs from $\mathbf N$ only on a set of starts of density zero: the structure $\mathbf N\cup O$, made of the positive
+integers and a finite nonempty union $O$ of cycles of $T$ whose points are positive rationals that are not integers
+(written $W_+\cup O$ in~\cite{doan2026a}), and the sparse edits of Section~\ref{sec:walls} for which $A_f$ has
+density zero, which have an unbounded orbit. A statement
+that does not change when finitely many points are added holds in $\mathbf N\cup O$ whenever it holds for $T$; for
+statements about the densities of parity words, \cite{doan2026a} states this barrier as its Wall~1. For the first
+kind the question is whether the statement is proved for $T_d$ or only expected. This section answers it for the
+density theorems of Table~\ref{tab:density}, treats the set of $2$-adic integers whose slope never drops
+below $1$, and says what a density statement can still do in a proof.
+
+This section adds to the wall the sources with their dates, the stronger statement that
+most of the density theorems are proved for a map $T_d$ with a second cycle, and the set that these theorems leave open.
+That a theorem on almost all starts does not exclude a single exceptional orbit is also said, without a control, in
+\cite{wu2026} (2026-08-08, Section~7), in the remark after Theorem~T3 of \cite{sergiotheory2026} (2026-08-22) and in
+\cite{thornburg2026} (2026-11-18, Section~1.2).
+
+Throughout, $\operatorname{Col}_{\min}(n)$ is the least element of the orbit of $n$ under the map in question, and
+$\sigma_d(n)=\min\{s\ge1: T_d^s(n)<n\}$ is the stopping time of $n$ under $T_d$, with $\sigma_d(n)=\infty$ if there
+is no such $s$; $\sigma=\sigma_1$. We put $p=\log_32=0.63093$, $h(t)=-t\log_2t-(1-t)\log_2(1-t)$ and
+$\eta=1-h(p)=0.05004$ (we recomputed $h(p)=0.94996$).
+
+\begin{small}
+\begin{longtable}{L{0.16\textwidth}L{0.10\textwidth}L{0.33\textwidth}L{0.18\textwidth}L{0.07\textwidth}}
+\caption{Density theorems, limits on density methods, and the controls for which they are proved. ``All $T_d$'' means
+$T_d$ for every odd $d\ge-1$. In the last column several marks refer, in order, to the parts of the statement or, in a
+row with one statement, to the sources, to a written and a formal proof, or to the statement and its control.}\label{tab:density}\\
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Terras \cite{terras1976}, Thm.~1.11; Everett \cite{everett1977}, Thm.~2 & 1976; 1976-07 & for each $k$ the
+density of $\{n:\sigma(n)>k\}$ exists; it tends to $0$ & all $T_d$, by Prop.~\ref{prop:box} & \sW\chk\\
+Lagarias \cite{lagarias1985}, Thm.~D & 1985 & that density is at most $2^{-\eta k}$; it is at least
+$2^{-(\eta+\varepsilon)k}$ for large $k$ & all $T_d$, by Prop.~\ref{prop:box} & \sW\chk, \sA\\
+Lagarias \cite{lagarias1985}, Thm.~F & 1985 & at most $c\,x^{1-\eta}$ integers $n\le x$ have $\sigma(n)=\infty$ &
+all $T_d$, by Prop.~\ref{prop:thmF} & \sW\\
+Korec \cite{korec1994}, Thm.~1 & 1994 & $\operatorname{Col}_{\min}(n)<n^{c}$ for almost all $n$, for every
+$c>\log_43$ & $T_d$, $d\ge1$: \cite{ggm2025}; $T_{-1}$: \cite{nashida2026density} & \sW\\
+Akin \cite{akin2004}, \S4; Roif \cite{roif2026}, Cor.~12.2; Coppi \cite{coppi2026}, Rem.~3.2; Thornburg
+\cite{thornburg2026}, \S4.2 & 2002-06; 2026-04-27; 2026-07-22; 2026-11-18 & the orbit of Haar-almost every point of $\Ztwo$
+enters no cycle; no mixing property of Haar measure gives a statement about every positive integer; other
+invariant probability measures exist & the positive integers, a set of measure zero; the point mass at $1$; the measures of
+biased coins & \sW, \sA, \sW\\
+Kontorovich, Lagarias \cite{kontorovich-lagarias2009}, \S\S10--11 & 2009-10-11 & $T$ and $F_5$ are conjugate on
+$\Ztwo$, topologically and for Haar measure & $F_5$ & \sW\\
+Tao \cite{tao2019}, Thm.~1.3 & 2019-09 & $\operatorname{Col}_{\min}(n)<f(n)$ for almost all $n$ in logarithmic
+density, for every $f\to\infty$ & all $T_d$: \cite{ggm2025}, Thm.~1.3 & \sW\\
+Tao \cite{tao2019blog,tao2020comment}, blog comments & 2019-09-13; 2020-01-30 & expects these results to hold for
+$3x-1$ & $T_{-1}$ & \sA\\
+Wegner \cite{wegner2021}, \S3 & 2021-01-20 & the offset laws of $3x+k$ are those of $3x+1$ rescaled by $k$, so one
+step of Tao's proof transfers & $3x+k$, $k$ prime to $6$ & \sW\\
+Gon\c{c}alves, Greenfeld, Madrid \cite{ggm2025}, Thms.~1.3, 1.8 & 2021-11-11 & Tao's theorem for a class of maps
+that contains all $T_d$; Korec's for nonnegative offsets & all $T_d$; $T_d$ with $d\ge1$ & \sW\\
+Si \cite{si2026}, Thm.~3, Cor.~4 & 2026-04-21 & in Tao's random affine model with $n$ steps the factor $2^{-S_n}$ modulo $3^k$ is
+nearly uniform on the residues prime to $3$ for $k$ below $\frac12\log_3n$ and far from uniform above it; so mixing this factor separately from the
+additive one stops there & the random model & \sW\\
+\optrow{\cite{plasma2026}, L32--L33 & 2026-07-26 & statistics of Terras and Korec type follow from three axioms on
+parity systems & $3n-1$ & \sL\\}
+Mazur \cite{mazur2026density}, Thm.~1.1, Cor.~1.2 & 2026-09-06 & every $a\ge1$ with $3\nmid a$ has a set of
+predecessors of positive lower density; so if the set of $n$ that reach $1$ has upper density $1$, then
+$C_{\mathrm{cyc}}$ and $C_{\mathrm{div}}$ hold & not behind Wall~1: Thm.~1.1 fails in $\mathbf N\cup O$, and in the edits of
+Thm.~\ref{thm:thinedit}(c) an orbit has no integer prime to $3$ & \sW, \sL\\
+\cite{cassidy-mod192-2026}, Prop.~8; \cite{rs-post141,rs-post145}; \cite{rs-post144} & 2026-09-24; 2026-12-01 & a property that is kept
+when the map is changed on a set of density zero does not decide $C_{\mathrm{div}}$ & edited maps with an unbounded orbit
+(Table~\ref{tab:edited}) & \sW, \sR, \sA\\
+Nashida \cite{nashida2026density}, Thm.~1.1, Rem.~4.14 & 2026-09-27 & $\#\{n\le X:\operatorname{Col}_{\min}(n)>y\}
+\le AXy^{-c}$ for all $y,X\ge1$ & all $T_d$; $T_{-1}$ named & \sW, \sL\\
+\cite{rs-post22}, \S1 & 2026-10-20 & $x\mapsto kx$ conjugates $T$ to $T_k$ on $\Ztwo$ & $T_k$, $k$ odd & \sW\chk\\
+\cite{rs-post95,rs-post121} & 2026-11-19; 2026-11-27 & the classes of the relation ``the orbits meet'' are
+invariant in density under a list of operations; so are those of $3x-1$ & $T_{-1}$ & \sC\\
+Sultanow \cite{sultanow2026shadows} & 2026-11-19 (v3) & every completely invariant set of $3x+c$, odd $c\ge-1$, has a
+logarithmic density & $3x+c$ & \sW\\
+Petojevi\'c, Tamura \cite{petojevic2026}, Prop.~12.16, Cor.~12.34 & 2026-11-29 & for $3x-1$: invariant sets are
+equidistributed modulo every odd number; a basin has a natural density if it has a logarithmic one & $T_{-1}$ &
+\sW\\
+Parzy \cite{parzy2026}, Thm.~1.1 & 2026-12-04 & with the weights $n^s$, $0<s\le1$, the exponent that the weighted
+transfer operator gives for the exceptional set is at most $0.073216$ at every block length & $T_{-1}$: the source's table gives
+the same number & \sW, \sC\\
+Hughes \cite{hughes2026-ouroboros}, \S4 & 2026-12-16 & the first part of the next row & as there & \sA\\
+\cite{mathdiscoveries2026}, Thms.~7, 14(a) & 2026-12-21 & a bound $QXy^{-\alpha}$ as in Prop.~\ref{prop:exponent} with
+$\alpha>1$ gives $C_{\mathrm{div}}$; with a deadline of about $\log_2X$ steps it is false for every $\alpha>\eta$ & for $\alpha=1$ the
+comparison map of Thm.~8 there (Table~\ref{tab:divergence}), so $\alpha>1$ cannot be weakened to $\alpha\ge1$ for all maps;
+Prop.~\ref{prop:exponent} & \sL\chk\\
+\cite{doan2026a}, Wall~1 & 2026-12-22 & every word of length $k$ has density $2^{-k}$ in $\mathbf N$, in $\mathbf N^-$
+and for every $T_d$; adding a finite set changes no density & $\mathbf N^-$, $T_5$, $\mathbf N\cup O$ & \sW\chk\\
+\end{longtable}
+\end{small}
+
+\paragraph{Order of strength.} As stated, Nashida's Theorem~1.1 implies Korec's theorem for every exponent and Tao's
+theorem in natural density, hence in logarithmic density. Korec's theorem and Theorem~F each imply that
+$\sigma(n)<\infty$ for almost all $n$, and Theorem~D implies the limit $0$ in the theorem of Terras and Everett.
+Korec's and Tao's theorems do not imply each other as stated: one is in natural density with the bound $n^c$, the
+other in logarithmic density with any $f\to\infty$. The word densities of the last row give the theorem of Terras
+and Everett and Theorem~D only through the argument of Proposition~\ref{prop:box}, and Theorem~F only through that of
+Proposition~\ref{prop:thmF}, which adds a bound of Baker type. The rows on invariant sets and the two conjugacies are
+not comparable with the rows on stopping times, and neither are the limits on single methods in the rows of Si and
+Parzy and in the second part of the row of~\cite{mathdiscoveries2026}; the first part of that row is a sufficient condition
+for $C_{\mathrm{div}}$ and not a barrier. The row of~\cite{cassidy-mod192-2026} is the half of Theorem~\ref{thm:wall1} for
+$C_{\mathrm{div}}$. The row on Haar measure is weaker than that of Kontorovich and Lagarias as a barrier: it names no other map. Mazur's
+corollary goes the other way: it derives $C_{\mathrm{cyc}}$ and
+$C_{\mathrm{div}}$ from a density statement together with Theorem~1.1 of the same manuscript.
+
+\subsection{Which statements are proved for which controls}
+
+\begin{enumerate}[label=(\arabic*),nosep]
+\item The theorem of Terras and Everett, the upper bound in Lagarias's Theorem~D, the lower bound that Lagarias
+asserts, and Theorem~F hold for every $T_d$ with the same exponents (Propositions~\ref{prop:box} and~\ref{prop:thmF}
+below; for the lower bound see also Lemma~\ref{lem:count}).
+\item Gon\c{c}alves, Greenfeld and Madrid~\cite{ggm2025} treat the maps $C(N)=N/p$ for $p\mid N$ and
+$C(N)=qN+r(j)$ for $N\equiv j\not\equiv0\pmod p$, under three conditions: (a) $\gcd(p,q)=1$; (b) $q<p^{p/(p-1)}$;
+(c) $qj+r(j)\equiv0\pmod p$ and $qj+r(j)\ge1$ for every $j$. The map $T_d$ is the case $p=2$, $q=3$, $r(1)=d$, with the
+halving after each odd step merged, which does not change $\operatorname{Col}_{\min}$. Conditions (a) and (b) hold
+since $3<4$, and (c) says that $d$ is odd and $d\ge-2$. So their Theorem~1.3, Tao's theorem in logarithmic density,
+holds for every $T_d$ with odd $d\ge-1$, the map $3x-1$ included. Their Theorem~1.8, Korec's exponent $\log_43$ in
+natural density, assumes $r(j)\ge0$ in addition; it covers $T_d$ for $d\ge1$ and not $T_{-1}$. We checked the
+hypotheses, not the proofs.
+\item Nashida~\cite{nashida2026density} proves, under the same three conditions, that there are $A,c>0$ with
+$\#\{n\le X:\operatorname{Col}_{\min}(n)>y\}\le AXy^{-c}$ for all $y,X\ge1$ (Theorem~1.1). This gives Tao's
+theorem in natural density (Corollary~1.3). Taking $y=(X/2)^\varepsilon$ for $n\in(X/2,X]$ gives
+$\operatorname{Col}_{\min}(n)\le n^\varepsilon$ for almost all $n$, for every $\varepsilon>0$; so Korec's statement,
+in a stronger form, holds for $T_{-1}$ too. Remark~4.14 states the barrier: $3x+1$ and $3x-1$ both satisfy the
+hypotheses, the proof never uses the sign of $r(j)$, and $3x-1$ has cycles with least elements $1$, $5$ and $17$. The
+paper is not refereed and declares the use of AI. The logarithmic version is formalised in Lean; the formalisation
+of the natural-density version takes a lower bound for linear forms in logarithms as a hypothesis. We read the
+statements and Remark~4.14, not the proof.
+\item For $T_{-1}$, Petojevi\'c and Tamura~\cite{petojevic2026} prove that every set invariant up to finitely many
+points is equidistributed modulo every odd number (Proposition~12.16), and that a basin has a natural density if it
+has a logarithmic one (Corollary~12.34); we did not check the proofs. Sultanow~\cite{sultanow2026shadows} states in
+the abstract of version~3 that every completely invariant set of $3x+c$, odd $c\ge-1$, has a logarithmic density.
+\item Tao's comments of 13 September 2019~\cite{tao2019blog} and 30 January 2020~\cite{tao2020comment} expect his
+results to hold for $3x-1$; the proof is (2), from 2021, and the earliest partial step we found is
+Wegner's~\cite{wegner2021}.
+\item Kontorovich and Lagarias~\cite{kontorovich-lagarias2009} (Sections 10--11, after Bernstein and
+Lagarias~\cite{bl1996}) note that $T$ and $F_5$, which has the cycles through $13$ and $17$, are conjugate on $\Ztwo$,
+topologically and for Haar measure, so that no statement about $(\Ztwo,T,\text{Haar measure})$ up to conjugacy
+separates them.
+\end{enumerate}
+
+So with $T_{-1}$ as the model, every theorem in Table~\ref{tab:density} that gives the density of a set of starts defined
+by the stopping time or by $\operatorname{Col}_{\min}$, or an upper bound for the number of its elements, and that is
+proved for $T$ is proved for $T_{-1}$ as well; for Korec's statement and the
+natural-density version of Tao's theorem the proof for $T_{-1}$ is Nashida's. With $T_5$ as the model the same holds,
+and Korec's statement is covered by~\cite{ggm2025}.
+
+\subsection{The never-dropping set}\label{tab:neverdrop}
+
+Let
+\[ \mathcal S=\{x\in\Ztwo:\ g_s(x)>1\ \text{for every } s\ge1\} \]
+be the set of $2$-adic integers whose slope never drops to $1$ (it is never equal to $1$, since $3^m\ne2^s$).
+It is the set of points of infinite coefficient stopping time in~\cite{lagarias1985}, the set $C$
+of~\cite{redero2026}, the set of survivors of~\cite{doan2026a} and the set $\mathrm{Bad}_\infty$ of the choice-ladder
+note linked from~\cite{atlas2026}. Let $N_k$ be the number of words of length $k$ all of whose prefixes have slope
+greater than $1$; so $N_1,\dots,N_{8}=1,1,2,3,4,8,13,19$.
+
+Theorem~D of Lagarias~\cite{lagarias1985} (displays (2.17)--(2.18)) says that for every $k\ge1$ the density of
+$\{n:\sigma(n)>k\}$ is at most $2^{-\eta k}$. The source writes the density as a limit, which exists by Terras's
+theorem. It adds that for large $k$ the reverse inequality holds with $\eta+\varepsilon$ in place of $\eta$, and says
+that this can be proved; no proof is printed. Theorem~D counts residue classes, and the source states no dimension.
+The next proposition shows that it is a bound on the upper box dimension of $\mathcal S$. The closest sources are
+Terras's Theorem~1.11 for part~(i) with $d=1$ and Redero's Corollary~4 for the count in part~(ii). We did not find in
+the sources that the densities do not depend on $d$, or a reading of Theorem~D and its asserted converse as
+statements about box dimension.
+
+\begin{proposition}[consolidating \cite{terras1976,lagarias1985,redero2026}]\label{prop:box}
+Let $d\ge-1$ be odd.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For every $k\ge1$, $\#\{n\le X:\sigma_d(n)>k\}=N_k2^{-k}X+O_{k,d}(1)$. So the density of
+$\{n:\sigma_d(n)>k\}$ exists and equals $N_k2^{-k}$ for every $d$, it is at most $2^{-\eta k}$, and
+$\{n:\sigma_d(n)<\infty\}$ has density $1$.
+\item $N_k$ is the number of residue classes modulo $2^k$ that meet $\mathcal S$, which is the least number of sets
+of diameter at most $2^{-k}$ that cover $\mathcal S$. So $\dB\,\mathcal S=\limsup_k k^{-1}\log_2N_k$ and
+$\underline{\dim}_{\mathrm B}\,\mathcal S=\liminf_k k^{-1}\log_2N_k$.
+\item Consequently $\dB\,\mathcal S\le h(p)$ if and only if, for every $\varepsilon>0$, the density in~(i) is at most
+$2^{-(\eta-\varepsilon)k}$ for all large $k$; Theorem~D is this bound with $\varepsilon=0$ for every $k$. And
+$\underline{\dim}_{\mathrm B}\,\mathcal S\ge h(p)$ if and only if, for every $\varepsilon>0$, the density in~(i) is at
+least $2^{-(\eta+\varepsilon)k}$ for all large $k$, which is the bound that Lagarias asserts.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}\label{prop:thmF}
+Let $d\ge-1$ be odd. There is $c_d>0$ such that for every $x\ge2$ at most $c_d\,x^{1-\eta}$ integers $n\le x$ have
+$\sigma_d(n)=\infty$. For $d=1$ this is Theorem~F of~\cite{lagarias1985}.
+\end{proposition}
+
+The proofs are in Appendix~\ref{app:density}. We recomputed the count in Proposition~\ref{prop:box}(i) for $X=2^{18}$
+and $k=6,10,14$: it exceeds $N_k2^{-k}X$ by $0$ integers for $d=-1$, by one, the integer $1$, for $d=1$, and by
+between $3$ and $6$ for $d=5,7,11$. The convergence of $k^{-1}\log_2N_k$ to $h(p)$ is slow: we found $0.880$ at
+$k=100$ and $0.926$ at $k=400$.
+
+\paragraph{The Hausdorff dimension.} Since $\dH\le\underline{\dim}_{\mathrm B}\le\dB$, Theorem~D of
+Lagarias~\cite{lagarias1985} gives the upper bound $\dH\mathcal S\le h(p)$. The earliest statement of
+$\dH\mathcal S=h(p)$ we found is the choice-ladder note linked from~\cite{atlas2026}, at a commit dated 2026-09-22,
+with a sketch of the lower bound. An earlier remark in~\cite{sergiotheory2026} (2026-08-22) gives the value $0.950$,
+without an argument, for the dimension of what it calls the forward exceptional set.
+The earliest complete written proof of the lower bound we found is Theorem~3 of
+Redero~\cite{redero2026} (2026-11-02); with Proposition~\ref{prop:box}(iii) it gives $k^{-1}\log_2N_k\to h(p)$, which is
+Corollary~4 there, and so proves the lower bound that Lagarias asserts. Lemma~\ref{lem:count} in the appendix is a short
+direct proof of this limit.
+
+\paragraph{The barrier for $\mathcal S$.} The set $\mathcal S$, its measure, its dimension and the counts $N_k$ are
+properties of $T$ on $\Ztwo$; they do not depend on which set of integers is taken as the structure. The points $-1$,
+$-5$ and $-17$ of $\mathbf N^-$ lie in $\mathcal S$: their parity words are periodic with slopes $3/2$, $9/8$ and
+$3^7/2^{11}=2187/2048$ per period, and we checked $g_s>1$ over the first period, which suffices. So with $P$ these
+properties of $\mathcal S$ and $M=\mathbf N^-$, the pair $(P,M)$ is a barrier in the sense of
+Definition~\ref{def:barrier} for the conclusion that $\mathcal S$ contains no integer of the structure. That
+conclusion is part of $C_{\mathrm{div}}$: a positive integer $n\in\mathcal S$ has an unbounded orbit, since a bounded
+orbit would end in a positive cycle, whose slope per period $3^m/2^K$ is below $1$, so that $g_s(n)\to0$
+(\cite{doan2026a}; \S5b of the choice-ladder note in~\cite{atlas2026}). Redero (\S6) draws the same conclusion
+from the negative integers: measure and $2$-adic structure alone cannot show that $\mathcal S$ contains no integer
+$n\ge2$. The structure $\mathbf N^-$ is not known to be a model for $C_{\mathrm{div}}$ itself: its known points in
+$\mathcal S$, $-1$, $-5$ and $-17$, are periodic.
+
+\subsection{What a density statement can still do}
+
+The paper~\cite{doan2026a} says that every almost-all statement, natural or logarithmic, is behind its Wall~1 ``by
+the form of its conclusion''. For statements about forward orbits this is Theorem~\ref{thm:wall1}. It does not follow
+that such a statement is of no use in a proof (Proposition~\ref{prop:cross}(d)). Mazur's manuscript~\cite{mazur2026density} (version~1.0,
+2026-09-06) proves, for the map $n\mapsto n/2$, $3n+1$ and hence for $T$, that every positive integer $a$ with
+$3\nmid a$ has a set of predecessors of positive lower natural density (Theorem~1.1). The proof takes its main
+estimate (Proposition~3.1) from the companion paper~\cite{mazur2026}. The manuscript deduces that either every positive
+integer reaches $1$, or the set of those that do not has positive lower density (Corollary~1.2). So the almost-all
+statement ``the set of $n$ that reach $1$ has upper density $1$'' implies $C_{\mathrm{cyc}}$ and $C_{\mathrm{div}}$.
+We checked the deduction of Corollary~1.2 from Theorem~1.1: every orbit contains an integer prime to $3$, since the
+odd part $u$ of any of its points lies in it and $T(u)\equiv2\pmod3$, and the predecessors of a point of an orbit that
+does not reach $1$ do not reach $1$. We did not check the proof of Theorem~1.1, the estimates it takes
+from~\cite{mazur2026}, or the Lean formalisation of both statements that the manuscript reports. The manuscript is not
+refereed.
+
+Wall~1 is correct for what it says: no list of premises that all hold in $\mathbf N\cup O$ implies $C_{\mathrm{cyc}}$,
+and no list of premises that all hold in one of its sparse edits implies $C_{\mathrm{div}}$. The deduction of Mazur's
+Corollary~1.2 uses two premises, and each kind of control violates one of them. In $\mathbf N\cup O$ the predecessors of a
+point of $O$ that lie in the structure are points of $O$, so Theorem~1.1 fails there. In the sparse edits $f$ of
+Theorem~\ref{thm:wall1} it holds if it holds for $T$. For if $a$ lies in $A_f$, so do all its predecessors under $T$, and $A_f$
+has density zero; so an $a$ prime to $3$ is not in $A_f$, and its predecessors outside $A_f$ reach it under $f$ as well. What
+fails there, unless $T$ itself has an unbounded orbit, is the other premise, that every orbit contains an integer prime to
+$3$: such an integer is not in $A_f$ and has its $T$-orbit. For example, under the edited map of \cite{cassidy-mod192-2026},
+Proposition~8, the orbit created by the edit is $\{3\cdot2^j:j\ge1\}$. So if $T$ has no unbounded orbit, the two premises have no common
+control in Wall~1; this is the case described in Proposition~\ref{prop:cross}(c). A density statement can thus be the main step of a proof, provided that for each control the
+proof also uses a premise that fails in it. What Wall~1 excludes is a proof whose premises all hold
+in one of its controls.
+
+De Jesus~\cite{dejesus2026-confinement-transfer} (2026-10-30) asks what such a proof needs. For odd $m$ let $U(m)$ be the
+supremum over $k\ge1$ of $S_k-k\log_23$, where $S_k$ is the number of halvings in the first $k$ steps from odd number to odd
+number. Theorem~17 there derives $C_{\mathrm{div}}$ from Mazur's Theorem~1.1, a bound $U(m)\le A\log_2m+B$ for all odd $m$ with
+an unbounded orbit, and a bound $C\,2^{\gamma U}X^{\beta}$ for the number of odd $m<X$ with $U(m)\le U$, provided that
+$\beta+\gamma A<1$. If an unbounded orbit exists, then $A\ge1$ (Proposition~7 there). The bound available there has
+$\beta=h(p)=0.94996$ and $\gamma=1.438$, so $\beta+\gamma A\ge2.388$ and the condition fails; without the binomial factor in
+that bound $\gamma$ would be $0.438$ and the sum still at least $1.388$. The source presents this as a failure of these estimates
+and not as an impossibility, so it is not in Table~\ref{tab:density}.
+
+\paragraph{Bounds with an exponent.} Nashida's bound is uniform in two variables, so it is not of the form in the first
+statement of Theorem~\ref{thm:wall1}. For $\alpha,Q>0$ and a map $f$ to itself of a set of positive rationals with finitely
+many elements in each bounded interval, let
+$\mathrm U_f(\alpha,Q)$ be the statement
+\[ \#\{n\le X:\operatorname{Col}_{\min}(n)>y\}\le Q\,X\,y^{-\alpha}\qquad\text{for all real } X,y\ge1, \]
+with $\operatorname{Col}_{\min}$ taken for $f$. Nashida's theorem is $\mathrm U_T(c,A)$ for some $c>0$, and we may take
+$c<1$, since the bound becomes weaker when $c$ decreases.
+
+\begin{proposition}[(a) and (c): \cite{mathdiscoveries2026}, Theorems~7 and~14(a)]\label{prop:exponent}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Let $f$ map the positive integers to themselves and let $\mathrm U_f(\alpha,Q)$ hold with $\alpha>1$. Then every orbit
+of $f$ has an element at most $1+(2Q)^{1/(\alpha-1)}$ and is eventually periodic.
+\item If $\mathrm U_T(\alpha,Q)$ holds on the positive integers, then for every $O$ there is a $Q'$ such that
+$\mathrm U_T(\alpha,Q')$ holds on $\mathbf N\cup O$. If also $\alpha<1$, then for every sparse edit $f$ with
+$g(X)\le\log_2(X+1)$ there is a $Q'$ such that $\mathrm U_f(\alpha,Q')$ holds.
+\item Let $\alpha>\eta$ and let $J(X)$ be a deadline with $J(2^{k+1})\le k+o(k)$. Then there is no $Q$ with
+$\#\{n\le X: T^j(n)>y \text{ for } 0\le j\le J(X)\}\le Q\,X\,y^{-\alpha}$ for all $X,y\ge1$. The same holds for every
+$T_d$ with $d\ge-1$ odd.
+\end{enumerate}
+\end{proposition}
+
+The proofs are in Appendix~\ref{app:density}. We wrote them for this paper; the formal proofs of the
+source we did not compile. Part~(a) is also stated in Section~4 of~\cite{hughes2026-ouroboros} (2026-12-16), which gives no
+proof and refers to a companion work; the Lean theorem listed there for this wall concerns a sequence of integers and not
+the implication. The closest statement to the second half of~(b) that we found is Theorem~8 of~\cite{mathdiscoveries2026}.
+For $\alpha=1$ the bound $\mathrm U_f(1,Q')$ is false for some sparse edits, whatever $Q'$ is, and follows from
+$\mathrm U_T(1,Q)$ for others, as the appendix shows.
+
+By~(b), Nashida's bound holds, with some constant, in controls of Wall~1 for both conclusions, so it implies
+neither, and the same argument applies to Theorem~F. By~(a), a bound of the same form with an exponent above $1$ would
+imply $C_{\mathrm{div}}$, so it fails for every sparse edit. It would also imply that $T$ has finitely many cycles, since each has
+an element at most $1+(2Q)^{1/(\alpha-1)}$. By~(b), such a bound with an unspecified constant does not imply
+$C_{\mathrm{cyc}}$. With an explicit constant it could give both conclusions: if every start up to $1+(2Q)^{1/(\alpha-1)}$ is
+verified to reach $1$, then every orbit reaches $1$. By~(c), such a bound cannot come from the first $\log_2X$ steps alone,
+which allow no exponent above $\eta=0.05004$. Parzy's
+$0.073216$ is a limit of another kind: it is the maximum of $-s\psi/(s\ln\frac32-\psi)$ over $0<s\le1$, where
+$\psi=\ln\frac{1+3^s}{2^{s+1}}$, and we recomputed it (at $s=0.526$). It depends only on the slopes $\frac12$ and
+$\frac32$ of the two branches, hence the formula gives the same number for every $T_d$. The source also states upper bounds with
+exponents near this limit; we did not check them and do not use them.
+
+\subsection{An open gap: two basins of positive density}
+
+Posts~95 and~121 of~\cite{rs-post95,rs-post121} propose softer premises: the classes of the relation ``the orbits of
+$n$ and $n'$ meet'' are invariant in density under $x\mapsto2x$, $x\mapsto x+1$ and $x\mapsto T(2x+1)$, have
+logarithmic densities, and are equidistributed modulo every $M$. The conclusion in view is that exactly one class has
+positive density; if $T_{-1}$ satisfies the same list and has two classes of positive density, the list cannot imply
+it (a comment on post~121, 2026-11-27). For $T_{-1}$ equidistribution and the equality of natural and logarithmic
+density are proved~\cite{petojevic2026}, logarithmic densities are stated~\cite{sultanow2026shadows}, and the basins of
+$1$, $5$ and $17$ have measured densities near $0.33$, $0.32$ and $0.35$. We found no proof that any basin of
+$T_{-1}$ has positive lower density; Petojevi\'c and Tamura list as open whether the three densities add up to $1$
+(Problem~14.5), and Mazur's Theorem~1.1 is stated for $T$ only. So the model of this barrier is measured, not proved.

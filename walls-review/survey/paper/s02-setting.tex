@@ -1,0 +1,102 @@
+\section{Setting and notation}\label{sec:setting}
+
+\paragraph{The map.} We use the shortcut map
+\[ T(x)=\begin{cases} x/2 & x \text{ even},\\ (3x+1)/2 & x \text{ odd},\end{cases}\]
+on the ring $\Zt$ of rationals with odd denominator, where ``even'' means that the numerator is even, and
+on the $2$-adic integers $\Ztwo\supset\Zt$. We write $\mathbf N$ for the positive integers with the map $T$, and
+$\mathbf N^-$ for the negative integers with $T$. If $O\subset\Q_{>0}$ is a finite nonempty
+union of cycles of $T$ whose points are not integers, $\mathbf N\cup O$ is the set of the positive integers and the points of
+$O$, again with $T$. The set of
+the positive integers without a map is $\Z_{\ge1}$. The \emph{Collatz conjecture} says that every positive integer
+reaches $1$ under $T$. It is the conjunction of two statements about $\mathbf N$:
+\begin{itemize}[nosep]
+\item[$C_{\mathrm{cyc}}$:] the only cycle is $\{1,2\}$;
+\item[$C_{\mathrm{div}}$:] no orbit is unbounded.
+\end{itemize}
+Section~\ref{sec:barrier} says how the two are read for other structures, and Section~\ref{sec:cert-models} adds the
+conclusions that belong to certificates. Some sources use the $3x+1$ map, which
+sends an odd $n$ to $3n+1$, or the Syracuse map on odd numbers, $n\mapsto (3n+1)/2^{\vv(3n+1)}$. We translate their
+statements to $T$, or name the map.
+
+\paragraph{Parity words and slopes.} The \emph{parity word} of $x\in\Ztwo$ is the sequence of the parities of the
+points $x$, $T(x)$, $T^2(x)$, and so on. Write $m_s(x)$ for the number of odd terms among the first $s$. Then
+\[ T^s(x)=\frac{3^{m_s(x)}}{2^s}\,x+\frac{c_s(x)}{2^s},\qquad c_s(x)\ge 0 \text{ an integer depending only on
+the first $s$ parities.}\]
+We call $g_s(x)=3^{m_s(x)}/2^s$ the \emph{slope} after $s$ steps. A point is \emph{expanding} if
+$\sup_s g_s(x)=\infty$. Two points that agree modulo $2^s$ have the same first $s$ parities, and every
+word of length $s$ is the parity word of exactly one residue class modulo $2^s$
+(Terras~\cite{terras1976}, Everett~\cite{everett1977}).
+
+\paragraph{Rational cycles.} Let $w$ be a word of length $K$ with $m\ge1$ odd letters. There is exactly one
+$x_w\in\Ztwo$ whose parity word is $w$ repeated for ever. It is the rational number
+\[ x_w=\frac{c(w)}{2^K-3^m},\qquad c(w)=\sum_{j=1}^{m}3^{m-j}2^{i_j}, \]
+where $i_1<\dots<i_m$ are the positions of the odd letters (counted from $0$). It lies in $\Zt$, and its
+orbit is a cycle of $T$ whose length divides $K$ (B\"ohm and Sontacchi~\cite{bohmsontacchi1978},
+Lagarias~\cite{lagarias1990}). So $T$ has infinitely many cycles in $\Zt$. The cycle is positive exactly when
+$2^K>3^m$, and it lies in $\Z$ exactly when $2^K-3^m$ divides $c(w)$. (The word without odd letters gives the fixed
+point $0$.) In $\mathbf N^-$ there are the cycles $\{-1\}$, $\{-5,-7,-10\}$ and the cycle of length $11$ through
+$-17$; all three are expanding. The statement $C_{\mathrm{cyc}}$ says that among the positive rational cycles exactly
+one is integral.
+
+A rational number is \emph{integral at} a prime $p$ if $p$ does not divide its denominator in lowest terms. All
+points of a rational cycle have the same denominator in lowest terms, because a step of $T$ never adds a factor to
+it. So a rational cycle that does not lie in $\Z$ is integral at all but finitely many primes, and it fails to be
+integral at some prime $p\ge5$, since $2^K-3^m$ is prime to $6$.
+
+\paragraph{Controls.} The maps most often used for comparison are
+\[ T_d(x)=\begin{cases} x/2\\ (3x+d)/2\end{cases}\ (d \text{ odd}),\qquad
+   T_{-1}(x)=\begin{cases} x/2\\ (3x-1)/2\end{cases},\qquad
+   F_5(x)=\begin{cases} x/2\\ (5x+1)/2\end{cases}, \]
+each with the first line for even and the second for odd $x$, on the positive integers unless we say otherwise.
+\begin{itemize}[nosep]
+\item The map $x\mapsto -x$ carries $\mathbf N^-$ to the positive integers with $T_{-1}$. So $T_{-1}$ has the positive
+cycles $\{1\}$, $\{5,7,10\}$ and the cycle through $17$.
+\item For $d\ge1$ the map $x\mapsto dx$ carries $T$ on the rationals with denominator dividing $d$ to $T_d$ on the
+integers. For example, $T_5$ has the cycles $\{5,10\}$ and $\{1,4,2\}$ and the cycles through $19$, $23$, $187$ and
+$347$, because $T$ has the cycles $\{1,2\}$ and $\{\frac15,\frac45,\frac25\}$ and the cycles through $\frac{19}5$,
+$\frac{23}5$, $\frac{187}5$ and $\frac{347}5$. Not every $T_d$ is known to have a second cycle, and for $d=3^a$ it has
+exactly as many cycles as $T$ (Section~\ref{sec:uniform}).
+\item The map $F_5$ has the cycle through $1$ and the cycles through $13$ and $17$. It is expected, but not proved,
+to have unbounded orbits.
+\end{itemize}
+We call any structure used for comparison in this way a \emph{control}; other names in the sources are listed in
+Section~\ref{sec:independence}.
+
+\paragraph{Notation.} Table~\ref{tab:notation} lists the symbols that are used in more than one section. The letters
+for the status of a statement are explained in Section~\ref{sec:method}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{0.17\textwidth}L{0.74\textwidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$T$; $\Zt$, $\Ztwo$ & the shortcut map; the rationals with odd denominator, the $2$-adic integers\\
+$\mathbf N$, $\mathbf N^-$ & the positive integers with $T$; the negative integers with $T$\\
+$\mathbf N\cup O$ & the positive integers and finitely many cycles of positive rationals that are not integers, with $T$; $O$ is the union
+of these cycles\\
+$T_d$, $T_{-1}$, $F_5$ & the maps with odd branch $(3x+d)/2$, $(3x-1)/2$, $(5x+1)/2$\\
+$C_{\mathrm{cyc}}$, $C_{\mathrm{div}}$ & the two halves of the conjecture\\
+$(P,M)$; $\mathcal V$ & a model barrier: premises and model; a class of certificates
+(Definition~\ref{def:barrier})\\
+$w$, $K$, $m$ & a word, its length, its number of odd letters\\
+$c(w)$, $D$, $x_w$ & the numerator above, $D=2^K-3^m$, and the cycle point $x_w=c(w)/D$\\
+$m_s(x)$, $g_s(x)$ & the number of odd terms among the first $s$, and the slope $3^{m_s(x)}/2^s$\\
+$\theta$, $\delta$ & $\theta=\log_23$ and the slack $\delta=K-m\theta$, so that $D=3^m(2^\delta-1)$
+(from Section~\ref{sec:local} on)\\
+$v_p$, $\vv$ & the $p$-adic and the $2$-adic valuation\\
+\eqref{eq:v2} & the inequality $x+1\ge2^{\vv(x+1)}$ (Section~\ref{sec:pooled})\\
+$h$ & the binary entropy $h(t)=-t\log_2t-(1-t)\log_2(1-t)$; $h(\log_32)=0.94996$\\
+$\mathcal S$ & the $2$-adic integers whose slope never drops below $1$ (Section~\ref{sec:density})\\
+$S$; $H$, $X_0$ & a finite set of primes; bounds on the size of elements\\
+\bottomrule
+\end{tabular}
+\caption{Notation used in more than one section.}\label{tab:notation}
+\end{table}
+
+Some letters also have a local meaning, given where it is used. In Section~\ref{sec:density}, $p$ is $\log_32$ in the
+statements on entropy and a modulus in the description of a class of maps. In Section~\ref{sec:counting}, $\theta$ is a
+free exponent. The letter $M$ is a model, and a modulus in statements on residues. The map $T_{3759}$ of
+Section~\ref{sec:divergence} acts on polynomials and is not $3x+3759$. The paper~\cite{doan2026a} calls a set of
+rationals closed under $T$, with finitely many elements in each bounded interval, a \emph{world}, writes $W_+$ for the
+positive integers, and calls its five barriers Walls~1 to~5: density, local data, size, counting and certificates. The numbers and names
+are kept in Section~\ref{sec:walls}.

@@ -1,0 +1,72 @@
+\section{What the sources do not cover}\label{sec:gaps}
+
+We list the gaps that we met. Each is a place where a statement is missing, unproved, or proved only for
+part of what the informal barrier says.
+
+\begin{enumerate}[itemsep=3pt]
+\item \emph{What the models lack.} Every model for $C_{\mathrm{cyc}}$ differs from $\mathbf N$, but not always in the
+same way. The main ones are these.
+\begin{itemize}[nosep]
+\item $\mathbf N^-$ is integral at every prime and is not positive.
+\item $\mathbf N\cup O$, with $O$ a cycle of positive rationals that are not integers, is positive. The cycle is
+integral at all but finitely many primes. It fails at some prime $p\ge5$, and for every finite set $S$ of primes there
+are cycles $O$ for which all such primes lie outside $S$ (Theorem~\ref{thm:block}).
+\item The maps $T_{-1}$, $T_d$ and $F_5$ and the edited maps of Section~\ref{sec:edited} act on the positive integers.
+Here nothing is lost in positivity or integrality. What they lack is the map $T$ itself: its constant, its multiplier,
+or its value at some integers. (For $d>1$, $T_d$ can also be read as $T$ on the rationals with denominator dividing
+$d$; then the map is kept and integrality is lost.)
+\end{itemize}
+So none of the three, positivity, integrality and the map $T$, is missing in all models. By Proposition~\ref{prop:limits}(a), a proof of
+$C_{\mathrm{cyc}}$ has for each model a step that fails there. The barriers do not say which step, and they do not say
+that one step can serve for all models.
+\item \emph{Cycles with few circuits.} The inequality $x+1\ge2^{\vv(x+1)}$, which is \eqref{eq:v2}, follows from
+positivity together with integrality at all odd primes at once. Positivity with integrality at a finite set of primes
+does not imply it (Section~\ref{sec:pooled}). It is the step that the theorems of Steiner, of Simons and de Weger, and of
+Hercher have in common (Section~\ref{sec:crossing}). It does not exclude a second cycle: the model of
+Theorem~\ref{thm:pooledworld} satisfies it at every element. But that cycle can be chosen with more circuits than
+these theorems reach, and then it does not test them. We do not know whether a positive rational cycle with few
+circuits can satisfy \eqref{eq:v2} and lie above the verified range, and we found no source that asks this.
+\item \emph{Divergence.} We found no model for $C_{\mathrm{div}}$ that is $T$ on a subset of $\Zt$ and has a proved
+unbounded orbit. By Theorem~\ref{thm:periodicity} such a model exists if and only if the Periodicity Conjecture is
+false. The proved models are edited maps, other maps on the integers, and maps on other domains (Sections~\ref{sec:edited},
+\ref{sec:relaxed} and~\ref{sec:divergence}). For the edited map of~\cite{rs-paper460} we found no named premise that fails there, except the
+exact formula for $T$ at the odd integers. That a list of premises holds for all maps $3x+k$ with
+$k\equiv\pm1\pmod6$ is an obstacle for $C_{\mathrm{cyc}}$. It is not known to be one for $C_{\mathrm{div}}$. The non-existence barriers of
+Section~\ref{sec:cert-bounded} do concern $C_{\mathrm{div}}$, but they exclude only certificates of the stated classes.
+\item \emph{Two basins for $3x-1$.} One form of the density barrier, with premises on the classes of the relation ``the
+orbits meet'', needs a model in which two classes have positive density. For $T_{-1}$ this is measured and not proved
+(Section~\ref{sec:density}).
+\item \emph{A second cycle for every $T_d$.} For every $d$ prime to $3$ with $5\le d<400$ there is a second cycle by
+computation. We know no proof for all such $d$. It is proved that every class $d\equiv1\pmod M$ contains $d$ for which $T_d$ has
+as many cycles as we like (Section~\ref{sec:uniform}).
+\item \emph{Potentials that grow more slowly than the logarithm.} Theorem~\ref{thm:C} is stated for $\log n$ plus a
+bounded term. For $\log\log(n+2)$ plus a bounded term, a certificate that acts at every step exists if and only if
+$T^sn+2\le(n+2)^C$ for some $C$ and all $n$ and $s$, which is open (Remark~\ref{rem:C-sharp}).
+\item \emph{Certificates with unbounded memory.} Most barriers of Section~\ref{sec:certificates} concern
+corrections that are bounded, corrections that depend on a residue and finitely many valuations, or matrix
+interpretations with conditions on their entries. There are theorems beyond this.
+The sums over all binary windows in~\cite{nashida2026-matrix,rs-paper98} run over all digit positions; the theorems
+need a lower bound and a fixed drop at every step. The potentials of~\cite{rs-paper3} contain the number of prime
+factors. Those of~\cite{gettysburg2026} allow finitely many valuations and an error $o(\log n)$, and those
+of~\cite{rs-paper432} a continuous function of the frequencies of digit patterns with the same error. Some restriction is necessary: an integer-valued function that drops by $1$ at every step from $X_0$ on exists
+if and only if $T$ has no cycle contained in $[X_0,\infty)$~\cite{merle2026b}. We found no statement that says where
+between these cases the barrier ends.
+\item \emph{Relaxed constraints.} The barrier for the linear program covers a band of slopes at every length. Those for
+Sherali--Adams and Lasserre level~2 cover one and two sizes, and one additional exact constraint removes both instances of
+the latter (Section~\ref{sec:relaxed}). The sources say little about stronger hierarchies. For infinitely many words, the sizes
+along the word and the gaps between equal blocks have a real solution~\cite{aboukhalid2026}. That source does not treat the
+congruences from which the gaps come.
+\item \emph{Induction.} The model $\Z+t\,\Q[t]$ shows that order, parity and division do not suffice without some form
+of induction. An issue in~\cite{gettysburg2026} extends this to induction for formulas without quantifiers, as an idea and
+without a full proof. For the next fragments of arithmetic it asks the question, and we found no source that answers it
+(Section~\ref{sec:relaxed}).
+\item \emph{Formal proofs.} None of the consolidated theorems of this survey has a formal proof. Several sources contain
+formal proof files for special cases. We compiled none of them, and some we did not read. One
+source~\cite{redero2026} reports formal proofs that are not in its public record.
+\item \emph{Proofs we did not check.} These are the rows without the mark \chk{} in the tables. Among them are the
+density theorems of Nashida and Mazur, on which parts of Section~\ref{sec:density} rest, the edited map
+of~\cite{rs-paper460}, and most of the theorems on valuation, matrix and automaton certificates.
+\item \emph{Earlier informal statements.} The roots given in Sections~\ref{sec:roots} and~\ref{sec:cert-roots} come from
+a search that did not cover discussion forums before 2017 other than Stack Exchange, nor the literature that we
+could not obtain (Section~\ref{sec:method}).
+\end{enumerate}

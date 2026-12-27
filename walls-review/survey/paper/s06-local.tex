@@ -1,0 +1,378 @@
+\section{Wall 2: local data}\label{sec:local}
+
+The wall is Theorem~\ref{thm:wall2} (page~\pageref{thm:wall2}). For a finite set $S$ of primes its controls are $\mathbf N^-$
+and the structures $\mathbf N\cup O$ with $O$ integral at $S$ for $C_{\mathrm{cyc}}$, and the sparse edits for
+$C_{\mathrm{div}}$.
+
+This section collects the statements that local data cannot settle $C_{\mathrm{cyc}}$. The sources speak of
+congruences, of the $2$-adic and $3$-adic behaviour of an orbit, and of integrality at finitely many primes.
+Theorem~\ref{thm:wall2} makes this precise for a finite set $S$ of primes that contains $2$ and $3$, by three data:
+(i)~integrality at $S$; (ii)~the residues that are taken arbitrarily far out; (iii)~the residue of the image of a point
+as a function of the residue of the point. This
+section adds the sources with their dates, the construction of the controls (Theorem~\ref{thm:r58}), and the stronger
+statement that a map $T_d$ can have a cycle with any given parity word (Proposition~\ref{prop:blind}).
+
+\paragraph{Notation for Sections~\ref{sec:local}--\ref{sec:crossing}.} Throughout, $w$ is a word of length
+$K$ with $m\ge1$ odd letters, $D=2^K-3^m$, and $x_w=c(w)/D$ as in Section~\ref{sec:setting}. We write
+$\theta=\log_2 3$ and call $\delta=K-m\theta$ the \emph{slack}, so that $D=3^m(2^\delta-1)$. The
+\emph{reduced denominator} of a cycle is the least common denominator of its elements. A rational is
+\emph{integral at} a prime $p$ if $p$ does not divide its denominator in lowest terms, and $\vv$ is the
+$2$-adic valuation. A word is \emph{primitive} if it is not a power of a shorter word. A \emph{circuit} is a
+maximal factor $1^a0^b$ ($a,b\ge1$) of a word read cyclically; the word $1^m0^{K-m}$ is a single circuit.
+In Section~\ref{sec:counting}, $\theta$ is a free exponent instead.
+
+As in Section~\ref{sec:barrier}, $\mathbf N$ is the set of positive integers with $T$, and $\mathbf N^-$ the set of
+negative integers with $T$. For a cycle $O$ we write $\mathbf N\cup O$ for the union with $T$.
+
+Several sources number their work: rounds of \cite{principia2026}, rows of the barrier ledger of
+\cite{pang2026} (B-40 and so on), work files (``waves'') and table rows (F1 and so on) of
+\cite{evanoman-theoremM-2026}, and volumes of \cite{thomson2026}. We cite these labels as locators.
+\optsrc{The numbered cards of \cite{plasma2026} (L5 and so on) are cited in the same way.}
+
+\subsection{The primes $2$ and $3$ see nothing}
+
+Every word gives a rational cycle in $\Zt$ (Section~\ref{sec:setting}). Its denominator divides $D$, and
+$D$ is prime to $6$, because $2^K-3^m$ is odd and $2^K$ is prime to $3$. So every rational cycle is integral
+at $2$ and at $3$. Lagarias~\cite[Thm.~2.1 and p.~40]{lagarias1990} proves this and credits the formula for
+$x_w$ to B\"ohm and Sontacchi~\cite{bohmsontacchi1978}. DeDeo~\cite[Thm.~2]{dedeo2026} and
+Thomson~\cite[vol.~4, Thm.~4.4(1)--(2)]{thomson2026} restate the consequence as a dictionary:
+\begin{itemize}[nosep]
+\item only the primes dividing $D$ can obstruct integrality;
+\item the sign of $x_w$ is the sign of $D$, an archimedean fact.
+\end{itemize}
+Both points are also in Florendo~\cite[Thm.~2.9(c)--(d)]{florendo2026} (2026-12-24).
+The note of Merle and Macindoe~\cite[Sec.~4]{merle-macindoe2026} (this passage of 2026-07-24; the first text of the note is of 2026-07-18) has the
+first point, and adds without proof that no single prime obstructs all words.
+So no statement about residues modulo $2^a3^b$, or about $\Ztwo\times\Z_3$, can separate the integer cycle
+$\{1,2\}$ from the other rational cycles. A comment of 2026-12-01 in~\cite{rs-post131} says this for every relation that all
+cycles in $\Zt$ satisfy.
+
+The sharpest form we found of this for one word at a time is the following.
+\begin{proposition}[\cite{chessing2026}, \texttt{local\_blindness}]\label{prop:blind}
+Let $w$ be a word with $3^m<2^K$, and let $k\ge1$. Then there are an odd $d\equiv1\pmod{6^k}$ and a positive
+integer $x$ such that $T_d^K(x)=x$ and the parity word of $x$ under $T_d$ is $w$ repeated.
+\end{proposition}
+The source proves this in Lean and calls it a corollary of known results. It follows in one line from
+Lagarias's theorem. Write $x_w=a/q$ in lowest terms, so that $q$ is prime to $6$, and let $\varphi$ be
+Euler's function. Put $d=q^{\varphi(6^k)}$; then $d\equiv1\pmod{6^k}$ and $dx_w$ is a positive integer. The
+map $x\mapsto dx$ carries $T$ to $T_d$ (Section~\ref{sec:setting}), so $dx_w$ has the required properties.
+
+The structure here is $T_d$ on the positive integers. It has the data~(ii) of Theorem~\ref{thm:wall2}. It has the
+data~(iii) of $\mathbf N$ for the moduli $L$ with $2L\mid6^k$, since $(3x+d)/2\equiv(3x+1)/2\pmod L$ when
+$d\equiv1\pmod{2L}$, and not for the moduli with $d\not\equiv1\pmod{2L}$. So $T_d$ is a control up to a given precision,
+while a control $\mathbf N\cup O$ of Theorem~\ref{thm:wall2} has the data for all moduli at once.
+
+Further statements of the same kind:
+\begin{itemize}[nosep]
+\item Kontorovich and Lagarias~\cite[Sec.~11.1]{kontorovich-lagarias2009}: every parity pattern of period $K$
+is realised by a rational periodic point both for $T$ and for $F_5$, so on $\Zt$ the two maps have the
+same periodic structure.
+\item EvanOman~\cite{evanoman2026}: every positive integer is a $2$-adic limit of positive rational cycles.
+Florendo~\cite[Prop.~4.6]{florendo2026} (2026-12-24): the odd points of the negative rational cycles other than $\{-1\}$ are
+dense in the odd $2$-adic integers.
+\item A comment of 2026-12-10 in \cite{quandle2026}: for all $M,n\ge1$ there is a positive $b\equiv1\pmod M$ such that $T_b$
+has at least $n$ positive cycles, and for every word $v$ there is such a $b$ for which some positive cycle of $T_b$ has a
+parity word that begins with $v$. For the first part take $L_1<\dots<L_n$ with $L_i\ge3$, divisible by the order of $2$
+modulo each prime $p\ge5$ that divides $M$. Put $d_i=2^{L_i}-3$; it is prime to $2M$. Let $b\equiv1\pmod{2M}$ be a common
+multiple of the $d_i$. Then $T_b(b/d_i)=2^{L_i-1}b/d_i$, so $b/d_i$ is the only odd point of a cycle of length $L_i$.
+\item A comment of 2026-11-27 in \cite{rs-post123}: every word of length $\ell\le n$ begins the parity word of an integer in
+$[2^n,2^{n+1})$. This is the theorem of Terras and Everett. So a property of the first $\ell\le\log_2x$ letters that holds
+for every positive integer $x$ holds for the beginning of every parity word, those of the rational cycles among them.
+\item A comment of 2026-12-13 in \cite{quandle2026} has the statement of \cite{urrutiamartinez2026} in Table~\ref{tab:local} for
+every connected component of the graph of $T$, and matches the order and the residues of all points within a given number of
+steps.
+\end{itemize}
+
+\subsection{Finitely many further primes}
+
+The question is whether integrality at a finite set $S$ of primes, added to the $2$-adic data, can separate
+$\{1,2\}$ from all other positive cycles. It cannot, even for cycles that lie arbitrarily high:
+
+\medskip\noindent\textbf{(HS)} \emph{For every finite set $S$ of primes and every $H\ge1$ there is a cycle
+$O\subset\Q_{>0}$ of $T$ such that every element of $O$ exceeds $H$, and the reduced denominator of $O$ is
+greater than $1$ and prime to every prime of $S$.}
+\medskip
+
+As a barrier of form~(a) in Definition~\ref{def:barrier}, (HS) has the following parts.
+\begin{itemize}[nosep]
+\item $P$: the set is closed under $T$; its elements are positive; its local data (i)--(iii) at $S\cup\{2,3\}$
+(Theorem~\ref{thm:wall2}) are those of $\mathbf N$, so all elements are integral at these primes, and every class modulo an
+$L$ whose prime factors lie in $S\cup\{2,3\}$ contains arbitrarily large elements; the elements
+in $(0,H]$ are $1,\dots,\lfloor H\rfloor$.
+\item $M=\mathbf N\cup O$. Its cycles are those of $\mathbf N$ together with $O$; since $O$ is not
+$\{1,2\}$, $C_{\mathrm{cyc}}$ fails.
+\end{itemize}
+
+The sources that reach the prime condition all use the same arithmetic. Let $Q$ be the least common
+multiple of the numbers $p-1$ over the primes $p\ge5$ of $S$ ($Q=1$ if there are none). Choose $K$ and $m$
+in residue classes modulo $Q$, so that Fermat's theorem fixes $D$ modulo each such $p$:
+\begin{itemize}[nosep]
+\item $m\equiv0$ and $K\equiv1\pmod Q$ give $D\equiv 2-1=1$;
+\item $K\equiv0$ and $m\equiv1\pmod Q$ give $D\equiv1-3=-2$;
+\item $K\equiv1$ and $m\equiv1\pmod Q$ give $D\equiv2-3=-1$.
+\end{itemize}
+Then make $\delta$ small and positive, or at least $\delta/m$ small; since $\theta$ is irrational, both kinds of condition
+can be met together. For small $\delta$ height then comes free: by Lemma~\ref{lem:height}(a) in Section~\ref{sec:size}, every element of
+a positive cycle is at least $(1-(2/3)^m)/(2^\delta-1)$.
+
+For words near the balanced one it is enough that $\delta/m$ is small. Let $x_1,\dots,x_m$ be the odd elements of a positive
+cycle in cyclic order, with indices modulo $m$, and let $e_i=\vv(3x_i+1)$, so that $x_{i+1}=(3x_i+1)/2^{e_i}$. If the sum of
+any $j\ge1$ consecutive $e_i$ is at most $jK/m+s$, then
+\[ x_i=\sum_{j\ge1}3^{j-1}2^{-(e_{i-1}+\dots+e_{i-j})}\ \ge\ 2^{-s}\sum_{j\ge1}3^{j-1}2^{-jK/m}
+   =\frac1{3\cdot2^s\,(2^{\delta/m}-1)}. \]
+The series comes from iterating $x_i=2^{-e_{i-1}}(1+3x_{i-1})$, and an even element exceeds the next odd one, so the bound
+holds for every element. A balanced word has $s=1$. The words of \cite{quandle2026} and \cite{ross2026} below have $s=2$, and
+both sources bound the height in this way.
+
+The sources differ in the word they use, in whether
+they prove that the cycle is not integral, and in what else they require. Table~\ref{tab:hs} compares them.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.2cm}L{1.5cm}L{2.0cm}L{1.7cm}L{1.4cm}L{1.45cm}L{1.8cm}L{1.2cm}L{0.9cm}@{}}
+\caption{Who states (HS), or a part of it, and with which hypotheses. $H$ and $X_0$ are arbitrary given
+bounds. (\ref{eq:v2}) is the inequality $x+1\ge2^{\vv(x+1)}$ at every element (Section~\ref{sec:pooled}). Every row is
+integral at $2$ and $3$. ``In the proof'' marks a clause that the source proves but does not state in the
+proposition.}\label{tab:hs}\\
+\toprule
+Source & Date & Primes avoided & Height & Not integral & Primitive & Slack & \eqref{eq:v2} & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Primes avoided & Height & Not integral & Primitive & Slack & \eqref{eq:v2} & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{dedeo2026}, Prop.~4 & 2026-07-20 & one place at a time & one element $>2^{71}$, separately & no & -- & -- & -- & \sW\\
+\cite{dedeo2026}, Prop.~5 & 2026-07-20 & all of $S$ & one element $>2^{71}$ & not stated & -- & small & -- & \sA\\
+\cite{chessing2026} & 2026-09-05 & $2,3$ only & no & no & -- & $3^m<2^K$ & -- & \sL\\
+\cite{principia2026}, round 58 & 2026-11-11 & all of $S$, $D\equiv1$ & all $>H$ & proved & yes & in $(\kappa_1,\kappa_2)$ & fails & \sW\chk\\
+\cite{pang2026}, B-40 & 2026-11-29 & $2,3$ only & all $>X_0$ & proved & yes & in $(0,1)$ & holds & \sL\chk\\
+\optrow{\cite{plasma2026}, one run & 2026-12-04 & all of $S$, $D\equiv1$ & not stated & not stated & -- & any & fails & \sA\chk\\}
+\optrow{\cite{plasma2026}, blocks & 2026-12-04 & all of $S$, $D\equiv-2$ & all $>H$ & stated & not stated & in $(0,\varepsilon)$ & on two instances & \sA\chk\\}
+\cite{thomson2026}, vol.~4, Thm.~4.4(3) & 2026-12-07 & a finite set, $D\equiv-2$ & not stated & computed only & not stated & $3^m<2^K\le4^m$ & -- & \sW\\
+\optrow{\cite{plasma2026}, L13753(a4) & 2026-12-10 & primes of a given $n_*$ & no & yes & yes & -- & -- & \sW\\}
+\cite{numlogic2026} & 2026-12-13 to 12-17 & $2,3$ only & least element of order $K$ & proved & yes & $O(1/K)$ & holds & \sW\\
+\cite{evanoman-theoremM-2026}, F1 & 2026-12-14 & a finite set, $D\equiv1$ & no & no & -- & -- & -- & \sA\\
+\cite{doan2026a}, Prop.~4.5 & 2026-12-22 & all of $S$, $D\equiv-2$ & all $>X_0$ & proved & not stated & $\delta\ln2\in(\kappa/2,\kappa)$ & fails & \sW\chk\\
+\cite{quandle2026}, comment & 2026-12-24 & all of $S$, $D\equiv1$ & all $>H$ & proved & yes & grows with $K$ & holds above $15$ & \sW\chk\\
+\cite{ross2026}, Prop.~6 & 2026-12-26 & the primes of a given $n$, in the proof & all $>H$ & proved & yes & $\le2\varphi(n)$, in the proof & holds above $15$ & \sW\chk\\
+Thm.~\ref{thm:block} & -- & all of $S$, $D\equiv-2$ & all $>H$ & proved & yes & in $(\kappa/2,\kappa)$ & holds & \sW\chk\\
+\end{longtable}
+\endgroup
+
+\begin{theorem}[{\cite[round~58, \S4]{principia2026}}]\label{thm:r58}
+Let $H\ge1$, let $S$ be a finite set of primes and $Q$ as above. Fix $0<\kappa_1<\kappa_2<\log_2(1+1/H)$.
+Then there are infinitely many pairs $(K,m)$ with $m\equiv0$, $K\equiv1\pmod Q$ and
+$\delta\in(\kappa_1,\kappa_2)$ such that the cycle of the word $1^m0^{K-m}$ has the following properties:
+\begin{itemize}[nosep]
+\item it is positive, and every element exceeds $H$;
+\item its reduced denominator is greater than $1$ and prime to every prime of $S$;
+\item its word is primitive;
+\item $K/m=\theta+O(1/m)$.
+\end{itemize}
+\end{theorem}
+The proof there is written and short.
+\begin{itemize}[nosep]
+\item The congruences give $D\equiv1\pmod p$ for every $p\in S$ with $p\ge5$.
+\item The least element is $x_w=(3^m-2^m)/D$, which exceeds $H$ once $m$ is large, by
+Lemma~\ref{lem:height}(a).
+\item For non-integrality: $c(w)+D=2^m(2^{K-m}-1)$, so $D\mid c(w)$ would force $D\mid 2^{K-m}-1$. This is
+impossible once $D/2^{K-m}=2^m(1-2^{-\delta})>1$, which holds for $m>\log_2\bigl(1/(1-2^{-\kappa_1})\bigr)$,
+that is, for all but finitely many of the pairs.
+\end{itemize}
+The source's example is $(K,m)=(21,13)$:
+\begin{itemize}[nosep]
+\item $D=502829$, which is prime;
+\item $x_w=1586131/502829\approx3.1544$;
+\item every point exceeds $3$, and the cycle is integral at every prime below $502829$.
+\end{itemize}
+We recomputed this in exact arithmetic. With $S=\{5,7\}$ and $H=40$, one admissible choice of
+$\kappa_1,\kappa_2$ gives $(K,m)=(1921,1212)$, with least element $56.19$ and $D\equiv1$ modulo $5$ and $7$.
+The repository's only commit is dated 2026-11-11. The file also carries an internal date, 2026-08-16, which
+we cannot check. This is the earliest proof of (HS) that we found.
+
+The other rows of Table~\ref{tab:hs} relate to Theorem~\ref{thm:r58} as follows.
+\begin{itemize}
+\item \emph{DeDeo} \cite[Props.~4--5]{dedeo2026} (2026-07-20) treats one place at a time. For every
+$K\ge194$ and every place $p$ there is a word of length $K$, other than those of the known cycles, whose
+point is integral at $p$. For $p=\infty$ the condition is that some element exceeds $2^{71}$. The word depends on
+$p$: for $p\ge5$ one avoids one residue class of $m$ modulo the order of $3$ modulo $p$, and the word may be
+negative. The simultaneous version for a finite set of places is Proposition~5, which the source presents as
+likely to be provable and supports with a sketch; it does not ask for a denominator $>1$.
+\item \emph{Thomson} \cite[vol.~4, Thm.~4.4(3)]{thomson2026} (2026-12-07) gives infinitely many pairs
+$(K,m)$ with $3^m<2^K\le4^m$ and $D\equiv-2$ modulo every prime of a given finite set of primes $\ge5$. On
+such a pair every positive $x_w$ is integral at those primes, $2$ and $3$. This is the prime clause of (HS)
+alone.
+\item \emph{EvanOman} \cite[wave~60, row F1]{evanoman-theoremM-2026} (2026-12-14) asserts, in a table entry,
+the congruences $(K,m)\equiv(1,0)\pmod Q$. These are the congruences of Theorem~\ref{thm:r58}.
+\item \emph{Pang} \cite[B-40]{pang2026} (Lean, 2026-11-29) and \emph{numlogic} \cite{numlogic2026} have
+height, non-integrality and a primitive word, and no condition at primes $p\ge5$. Pang uses the balanced
+(Christoffel) word of Section~\ref{sec:size} with coprime $(K,m)$ and $3^m<2^K<2\cdot3^m$. numlogic uses
+words in the blocks $110$ and $10$ with $\delta=O(1/K)$. Neither word has a run of more than two odd
+letters, and their elements exceed $3$, so both satisfy \eqref{eq:v2} (Lemma~\ref{lem:v2}(c)), which the
+circuit $1^m0^{K-m}$ fails. Pang's
+explicit witness is $(K,m)=(65,41)$, where every numerator exceeds $866\,D$. We recomputed the least element
+of that cycle as $867.14$.
+\item \emph{Doan} \cite[Prop.~4.5]{doan2026a} (2026-12-22) uses the same word as Theorem~\ref{thm:r58}, or
+the word with its last odd letter moved one place right. It takes the second congruence, $D\equiv-2$, and
+$\delta\ln2\in(\kappa/2,\kappa)$, and adds the bound $\binom Km/D<\varepsilon$ for a given $\varepsilon$. The
+source's example is $S=\{5,7\}$, $X_0=40$, $(K,m)=(6240,3937)$. We recomputed it: $x_w$ is not an integer,
+the least element is $547.08$, and $\log_{10}(\binom Km/D)=-93.2$.
+\item \emph{quandle} \cite{quandle2026} (comment of 2026-12-24) takes $m=2d$, with $d$ divisible by the orders of $3$ and
+$K\equiv1$ modulo $2$ and the orders of $2$ at the primes of $S$, so that $D\equiv1$. It takes the balanced word and, at two
+odd letters that are $d$ odd letters apart, moves one zero from behind the letter to behind the odd letter before it. The cycles are positive and primitive. For
+a given height it takes $K/m$ close enough to $\theta$; along the family with this $K/m$, on which $\delta$ grows with $K$,
+every element exceeds the height, and the cycles are not integral once $K$ is large. The proof is brief; we followed it and
+found no gap. We recomputed one instance, $(K,m)=(913,576)$ for $S=\{5,7\}$, with the zeros moved from behind the odd letters
+number $6$ and $294$ of the balanced word to behind the letters number $5$ and $293$: $D\equiv1$ modulo $5$ and $7$, $x_w$ is
+not an integer, and the least element is $2185.77$.
+\item \emph{Ross} \cite[Prop.~6]{ross2026} (2026-12-26) fixes an odd number $n$ and gives primitive words, of unbounded
+length, whose positive cycles are not integral and have a least element that tends to infinity. For each of these words and
+every $k\ge1$ some positive odd integer follows the word once and returns to its class modulo $2^kn$. The proposition does not
+speak of the denominators, but its proof shows that $D$ is prime to $n$. So, with $n$ the product of the odd primes of $S$, the
+construction gives (HS); the source does not draw this conclusion. The proof starts from a pair $(K_0,m_0)$ with
+$K_0\equiv m_0\equiv1\pmod{2\varphi(n)}$ and $0<K_0-m_0\theta\le2\varphi(n)$, for which $2^{K_0}-3^{m_0}\equiv-1$ at every prime that
+divides $n$. It divides $K_0$ and $m_0$ by their greatest common divisor to get $(K,m)$; so $D$ divides $2^{K_0}-3^{m_0}$, and
+$0<\delta\le2\varphi(n)$. The words have one or three letters from each odd letter to the
+next, in balanced order. Two rotations have numerators whose difference is a product of powers of $2$ and $3$, so $D$ is
+prime to the numerators. The proposition appears first in the fourth version of the work, deposited on 2026-12-26 with a text
+dated 2026-12-25. We read the texts of the three earlier versions, deposited on 2026-03-15, 2026-06-29 and 2026-08-30 (the
+text of the last is dated 2026-09-19). None has the proposition or another construction of rational cycles
+above a given height. We checked the proof and recomputed two instances: the source's example $(21,13)$, with $D=502829$ and
+least element $8.87$, and $(K,m)=(2861,1805)$ for $n=35$, with $D\equiv-1$ modulo $5$ and $7$ and least element $3292.10$.
+\end{itemize}
+The last two sources do not mention \eqref{eq:v2}; the following is our remark. In a balanced word with $K>m\theta$ any two
+consecutive $e_i$ have a sum of at least $3$, so after the change in \cite{quandle2026} no cyclic run has more than three odd
+letters. In the words of \cite{ross2026} the $e_i$ are $1$ and $3$, and at least one of any four consecutive ones is $3$, since
+$2(K/m-1)>2(\theta-1)>1$; so no cyclic run has more than four odd letters. By Lemma~\ref{lem:v2}(c) the cycles of both satisfy
+\eqref{eq:v2} once every element exceeds $15$.
+
+\optsrc{The repository \cite{plasma2026} has three further statements of this kind.
+\begin{itemize}[nosep]
+\item 2026-12-04: the congruences $m\equiv0$, $K\equiv1\pmod Q$ for the circuit, with the instance
+$(K,m)=(5041,3180)$. Its denominator is $\equiv1$ modulo $5,7,11,13$, but its least element is $1.31$, and
+neither height nor non-integrality is stated.
+\item 2026-12-04: the full statement (HS), stated without proof, for words of $L$ blocks $100$ and $101$
+with $L\equiv0$, $m\equiv1\pmod Q$ and $D\equiv-2$. We recomputed its instances $(L,m)=(46,87)$ and
+$(2004,3793)$, in the balanced order of blocks, with least elements $211.41$ and $4160.42$. Theorem~\ref{thm:block} in
+Section~\ref{sec:pooled} proves this statement.
+\item 2026-12-10: clause (a4) of card L13753 gives long primitive positive rational cycles whose
+denominator avoids the primes of a given $n_*$ prime to $6$, without a height clause.
+\end{itemize}}
+
+\begingroup\footnotesize
+\begin{longtable}{@{}L{2.6cm}L{1.6cm}L{6.2cm}L{2.6cm}L{0.9cm}@{}}
+\caption{Further statements about local data. ``Fact'' marks a statement that names no premises and no
+model. Every other row, except the one on a class of congruences, is a barrier of form~(a) whose premises are the data in the
+third column. Its conclusion is $C_{\mathrm{cyc}}$ unless the row names another. The \emph{exponents} of an odd point are the
+numbers $\vv(3x+1)$ at the odd points of its orbit. ``Read'' gives the date of the version we read, if it is later than the
+first.}\label{tab:local}\\
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{lagarias1990}, Thm.~2.1 & 1990 & every word has exactly one periodic point $x_w$ in $\Zt$, and $D$ is prime to $6$ & fact & \sW\chk\\
+\cite{kontorovich-lagarias2009}, Sec.~11.1 & 2009 & the map, extended to $\Zt$, has every periodic parity pattern; this holds for $T$ and for $F_5$ & $F_5$ on the positive integers, with cycles through $1$, $13$ and $17$ & \sW\\
+\cite{dejesus2026-modular-nogo}, Thms.~1--2 & 2026-05-30 & a fixed residue of $c(w)$ that is common to all words with the same $(K,m)$ excludes no prime factor of $D$: $3\nmid c(w)$, but $3\nmid D$; and for $p\ge5$ and $K>m\ge2$ the numbers $c(w)$ are not all congruent modulo $p$ & class: congruences common to all words with given $(K,m)$ & \sW\chk\\
+\cite{urrutiamartinez2026}, Thm.~11.3 & 2026-06-01; read 2026-06-03 & for every $M$, every class modulo $M$ that contains an odd number contains infinitely many odd integers that reach $1$ & fact & \sW\\
+\cite{dedeo2026}, Thm.~2, Prop.~4 & 2026-07-20 & only primes dividing $D$ obstruct; integrality at one place $p$ at a time & $\mathbf N\cup O_p$, with a cycle $O_p$ for each $p$ & \sW\chk\\
+\cite{moon2026}, Thms.~4.4 and~5.3 & 2026-07-21 & any function of the first $L$ exponents of a point $x\in\Ztwo$; conclusion: $x$ is a positive integer. \cite{dejesus2026-realization}, Cor.~3.4 (2026-10-20), has the other direction: every finite word of exponents occurs at arbitrarily large positive integers, so no such function excludes them & the points of $\Ztwo$ with given first $L$ exponents and all later exponents $1$; they are negative & \sW\chk\\
+\cite{coppi2026}, Sec.~9.9 & 2026-07-22; read 2026-08-29 & $T$ on odd numbers, computed with $3n+1$ reduced modulo $2^{12}$ & the reduced map, with a cycle of $25$ points that is no cycle of $T$ & \sC\chk\\
+\cite{chessing2026} & 2026-09-05 & Proposition~\ref{prop:blind}: congruences modulo $6^k$ & $T_d$ on the positive integers, $d\equiv1\pmod{6^k}$ & \sL\chk\\
+\cite{dejesus2026-after-reduction}, Thm.~7.2 & 2026-09-23 & the equation of an orbit segment, up to the sign of its constant term; the parity words; the sign of $D$; and the condition that the first $j$ exponents have sum at most $j\theta$, for every $j$. Conclusion: no odd point satisfies the condition & $T_{-1}$, where $1$ satisfies it & \sW\chk\\
+\cite{principia2026}, round 58 & 2026-11-11 & Theorem~\ref{thm:r58} & $\mathbf N\cup O$ & \sW\chk\\
+\cite{rs-post123}, comment & 2026-11-27 & the first $\ell\le\log_2x$ letters of the parity word of $x$ & $\mathbf N\cup O$ & \sW\chk\\
+\cite{yuno2026}, III, Sec.~3 & 2026-11-27; read 2026-12-08 & the stationary law of the odd map modulo $3^k$ and the $2$-adic Haar measure; for $3x+q$ with $\gcd(q,3)=1$ the law is the image of that for $3x+1$ under $x\mapsto qx$ & $T_{-1}$, $T_5$, $T_{13}$ & \sA\\
+\cite{thomson2026}, vol.~4, Thm.~4.4 & 2026-12-07 & integrality at every prime dividing $D$ is integrality; the sign is archimedean; part (3) above & $\mathbf N\cup O$, $O$ a positive rational cycle & \sW\chk\\
+\cite{rs-post144}, comment & 2026-12-07 & $d\nmid c(w)$ for every divisor $d>1$ of $D$; this holds for $839$ of the $940$ primitive words, up to rotation, with $m\le6$, exponents at most $4$ and a positive cycle that is not integral & $\mathbf N\cup O$, $O$ one of the $839$ cycles & \sC\chk\\
+\cite{evanoman2026} & 2026-12-09 & every positive integer is a $2$-adic limit of positive rational cycles & $\mathbf N\cup O$, with $O$ through a given class modulo $2^n$ & \sL\\
+\cite{quandle2026}, comment & 2026-12-10 & congruences modulo any given $M$, and any given first letters of the parity word & $T_b$ on the positive integers, $b\equiv1\pmod M$, with any given number of positive cycles & \sW\chk\\
+\cite{rs-post160} & 2026-12-10 & the transition kernel modulo $q$ for the pair of images of $n$ and $n+2$ under the odd map, computed for $q=11$ and $13$ & $T_5$, $T_7$ & \sC\\
+\cite{quijada2026}, Sec.~9 & 2026-12-11 & for all large $x$, the orbit of every start until it first falls below $x$; conclusion: the divergent starts have density $0$ & the odd map changed at one point $v_0$ and on a sequence of multiples of $3$, along which it grows; all predecessors of $v_0$ diverge & \sW\\
+\cite{rs-post166} & 2026-12-12 & properties of the points of a cycle that $x\mapsto\lambda x$, $\lambda>0$, preserves, such as positive semidefinite Toeplitz matrices & $T_d$; $\mathbf N\cup O$ with $O$ through $\frac57$ & \sW\\
+\cite{hughes2026-ouroboros}, Thm.~10 & 2026-12-16 & not $T$ but $G_c$ for $c\equiv1\pmod{10}$, where $G_c(n)=n/2$ for even $n$ and $\frac12((n\bmod10)\,n+c)$ for odd $n$: if $p\nmid c$ then $p^e\mid G_c^k(cn)$ if and only if $p^e\mid G_1^k(n)$, for all $e,k,n$. Conclusion: a given length of cycle does not occur for $G_1$ & $G_c$ with $c=19(2^{86}-15^{22})$, prime to $30$ and $\equiv1\pmod{10}$, with a positive cycle of $86$ points outside $c\Z$ & \sL\chk\\
+\cite{manoharan2026b}, Thm.~2 & 2026-12-17 & $T(n)$ modulo $2^k$ is not a function of $n$ modulo $2^k$: take $n=2^k$ and $n=2^{k+1}$. For the modulus $24$, \cite{soltan2026} has the pair $5$, $29$ & fact & \sL\chk\\
+\cite{doan2026a}, Thm.~4.3 & 2026-12-22 & $\mathbf N^-$, and $\frac1d\Z_{\ge1}$ with $d=2^K-3$ prime to $6$ and $S$, agree with $\mathbf N$ in $2$-adic residues and integrality at $S$ & $\mathbf N^-$; $\frac1d\Z_{\ge1}$, equivalent to $T_d$ & \sW\chk\\
+\cite{quandle2026}, comments & 2026-12-23 & points of one cycle, in a given order, near finitely many given positive reals, with given first letters, given residues modulo $3^k$ that are prime to $3$, and given powers of finitely many primes $p\ge5$ in the denominator, under one condition on the numerators & $\mathbf N\cup O$; also $T_5$, where the components of two cycles meet the same classes modulo every $M$ & \sW\\
+\cite{rs-paper432}, Sec.~4 & 2026-12-23 & for a start $x$ with $d$ binary digits: the frequencies of given digit blocks in given bases, up to a given error, at the steps $d,\dots,d+h$ and at finitely many earlier ones. Conclusion: the parities at the steps $d,\dots,d+h-1$ & for every word of length $h$, positive integers with that word from step $d$ on, all these frequencies close to uniform, and $d-o(d)$ odd steps before step $d$ & \sW\\
+\cite{rs-paper460} & 2026-12-26 & for every fixed $a$ and all large $n$, the residues modulo $2a$ of the first $\log_2n/(128\sqrt{\ln(\log_2n+2)})$ iterates; conclusion: $C_{\mathrm{div}}$ & a map $F$ that differs from $T$ at $O(\ln Y)$ points of any interval of $Y$ integers & \sW\\
+\end{longtable}
+\endgroup
+
+\paragraph{Divergence.} For $C_{\mathrm{div}}$ the controls of Theorem~\ref{thm:wall2} are the sparse edits, which agree with
+$T$ in datum~(iii), that is, for one step. The map $F$ of \cite{rs-paper460} (2026-12-26) agrees with $T$ in the residues for a
+number of steps that grows almost like $\log_2n$, and a set of starts of positive lower density joins one unbounded orbit
+of $F$. The source adds that this is close to the most that is possible. Suppose that $f(n)$ and $T(n)$ differ by at most
+$n^{o(1)}$, and that for some $\varepsilon>0$ and all large $n$ the first $\varepsilon\log_2n$ parities agree. Then
+$f(n)=T(n)$ for all large $n$, since $f(n)-T(n)$ is divisible by a power of $2$ that exceeds it. The row on
+\cite{quijada2026} has a weaker conclusion than $C_{\mathrm{div}}$: there $T$ is changed so that the density of the divergent
+starts is positive, if the predecessors of $v_0$ have a positive density.
+
+\paragraph{Order of strength.} As stated:
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:block} implies (HS), and with it the height, prime, non-integrality and primitivity
+clauses of Theorem~\ref{thm:r58} for another word, and Proposition~4.5 of \cite{doan2026a}.
+\item The construction in the proof of Proposition~6 of \cite{ross2026} and that of 2026-12-24 in \cite{quandle2026} give (HS)
+too, with primitive words. They are of a later date than Theorem~\ref{thm:r58}. In the first $\delta\le2\varphi(n)$, a constant
+that depends on the primes; in the second $\delta$ grows with $K$. Theorems~\ref{thm:r58} and~\ref{thm:block} make it as small as one likes.
+\item Theorem~\ref{thm:r58} implies the content of Thomson's Theorem~4.4(3), integrality at the given primes
+on infinitely many pairs, with $D\equiv1$ in place of $D\equiv-2$. It implies EvanOman's row F1, and DeDeo's
+Proposition~5 for a sparse set of $K$. \optsrc{It also implies the first statement of \cite{plasma2026}
+listed above.}
+\item Theorem~\ref{thm:r58} implies Proposition~4.5 of \cite{doan2026a} as well. Its pairs have $\delta>\kappa_1$
+and $K/m\to\theta$, and Step~7 of the proof of Theorem~\ref{thm:block} then gives
+$\binom Km/D\to0$.
+\item DeDeo's Proposition~4 holds for every $K\ge194$ but one place at a time. It is incomparable with
+Theorem~\ref{thm:r58}.
+\item Pang's B-40 and numlogic's theorem have \eqref{eq:v2} and no prime condition, so they are incomparable with
+Theorem~\ref{thm:r58}. Theorem~\ref{thm:block} has their clauses of height, non-integrality and
+primitivity, and \eqref{eq:v2}. It has neither Pang's coprime pairs $(K,m)$ nor numlogic's slack $O(1/K)$ and spacing
+inequalities. The cycles of \cite{ross2026} and of the comment of 2026-12-24 in \cite{quandle2026} have the same four
+properties, if every element exceeds $15$.
+\item Most rows of Table~\ref{tab:local} have different models and are incomparable with each other. The comment of 2026-12-10 in
+\cite{quandle2026} has every modulus $M$ where Proposition~\ref{prop:blind} has the powers of $6$, and the first letters of the
+word where that proposition has the whole word. The premises of \cite{rs-paper432} are not residues. An integer with $d$ binary
+digits is determined by its first $d$ parities, and so are the later ones; the row says that digit frequencies do not
+show them. The agreement in the row of \cite{rs-paper460} is stronger than
+datum~(iii) of Theorem~\ref{thm:wall2}. On the other hand the starts with a changed orbit have positive lower density there,
+while for the sparse edits of Theorem~\ref{thm:thinedit} they are as rare as one likes.
+\end{itemize}
+Through its argument, Proposition~\ref{prop:blind} follows from Lagarias's Theorem~2.1.
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item Thomson's Theorem~4.4(3) \cite[vol.~4]{thomson2026} does not prove that any cycle on its pairs is
+non-integral; the text reports $200$ random words at $(K,m)=(120,61)$, all non-integral.
+\item DeDeo's Proposition~4 \cite{dedeo2026} is announced as ``every local test passes at every place''.
+At $p=\infty$ it uses the largest element, and at $p\ge5$ it allows negative words.
+\item EvanOman's row F1 \cite{evanoman-theoremM-2026} is a table entry without proof.
+\item Yuno \cite{yuno2026} states the row on stationary laws in one sentence, for all odd primes $p$ in place of $3$. The
+statement on $x\mapsto qx$ follows from the map $x\mapsto dx$ of Section~\ref{sec:setting}. The argument of \cite{quijada2026} is given as
+a sketch.
+\item De Jesus adds in \cite[Remark~7.3]{dejesus2026-after-reduction} that Theorem~7.2 there does not explain the difficulty of
+the problem: the same obstruction holds for $5x-1$ and $5x+1$, and there the question for $5x-1$ is settled by size.
+\optsrc{\item In \cite{plasma2026} the full statement (HS) is given without proof, and the part derived
+on the page states neither height nor non-integrality.}
+\item Pang's least element at $(65,41)$ is given as $867.9$ in a comment of the source; we find $867.14$.
+Both exceed the proved bound $866$.
+\item Formal proofs. For \cite{evanoman2026} we took the statement from the repository's status table and did
+not read the Lean file. For \cite{chessing2026} and \cite{pang2026} we read the formal statements;
+Proposition~\ref{prop:blind} is proved above, and the definition of Pang's word is in an imported file that we
+did not read. The Lean file of \cite{manoharan2026b} was not read; its two witnesses are checked at once.
+\item The statements of \cite{florendo2026} that we cite here and in Section~\ref{sec:size} are in the texts of 2026-12-24. The
+first version of the work, of 2026-10-10, has none of them and asks which cycles of its graph come from orbits.
+\item We recomputed the cycle of $86$ points of \cite{hughes2026-ouroboros} from the source's point
+$x_0=1140\cdot15^{21}+5c$, with $c$ as in Table~\ref{tab:local}. Its Lean proof is in a companion package that we did not read. We also recomputed the cycle of
+$25$ points of \cite{coppi2026}, the numbers $940$ and $839$ of \cite{rs-post144}, and an
+instance of the maps $T_b$ of \cite{quandle2026} with $M=5040$ and three cycles.
+\item Of \cite{rs-paper460} and of the comments of 2026-12-13 and 2026-12-23 in \cite{quandle2026} we read the statements, not
+the whole proofs. The row of \cite{rs-paper432} rests on a theorem on the distribution of digits (Section~3 there) whose
+proof we did not check.
+\end{itemize}

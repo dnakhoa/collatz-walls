@@ -1,0 +1,48 @@
+\section{Citations and names}\label{sec:independence}
+
+\paragraph{Citations among the recent sources.} Of the \NumSources{} sources, \NumRecent{} were first
+public in 2025 or 2026. In the parts that we read there are \NumRecentEdges{} citations of one of these
+\NumRecent{} by another. \NumCiteNone{} of them cite none of the others, \NumCitedByNone{} are cited by none of the
+others, and \NumIsolated{} are isolated in both directions. The most cited, with the
+number of citations by works of other authors, are \TopCited.
+
+\paragraph{Repeated statements.} We took \NumCertStatements{} statements about certificates from \NumCertSources{}
+sources (Section~\ref{sec:certificates}). They are not one barrier stated many times: they concern different classes
+of certificates, and a few are questions, equivalences or positive results. One special case is repeated. That no
+potential $\log n+c(n\bmod2^k)$ descends, because of the integers close to $-1$, is stated in nine of the
+\NumRecent{} recent sources and in~\cite{doan2026a} (Section~\ref{sec:cert-bounded}).
+
+\paragraph{Dates.} Counting first public dates of the \NumRecent{} recent sources by month gives \MonthCounts; for
+\NumNoMonth{} we have only the year. More than half are of the last three months of 2026. These counts depend on where we
+searched: in the second pass of Section~\ref{sec:method} we read all titles only for 2025--26.
+At least \NumDeclareAI{} of the \NumRecent{} recent sources say, or show in their files, that a language model was used in
+the work.
+
+\paragraph{What the numbers show.} They show that most of the recent sources do not refer to each other. They do not
+show that results were found independently, since an author may know a work and not cite it. They also depend on where
+we searched, and for the large repositories on which files we read. For a reader the effect is the same: from the
+reference list of one source one usually cannot find the others.
+
+\paragraph{Names.} The same objects carry many names, which is one reason why the sources are hard to find from each
+other. Table~\ref{tab:terms} lists them.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{0.36\textwidth}L{0.56\textwidth}}
+\toprule
+Object & Names in the sources (number of sources using the word)\\
+\midrule
+A statement that a kind of data or a kind of certificate cannot settle the conjecture & barrier (29), obstruction
+(29), no-go (21), wall (15), impossibility (2), lock (1)\\
+A structure that shares the data and violates the conclusion & control (13), ghost (7), shadow (6),
+mirror (4), counter-model (3), twin (2), phantom (2), pseudo-cycle (2), fake (2), sheet (2), foil (1),
+decoy (1)\\
+A check that a method fails on the control as it should & kill test or kill gate (6), falsifier (2),
+calibration (2)\\
+The orbit of an integer close to $-1$ in $\Ztwo$ & shadow of $-1$, Mersenne tail, the numbers $2^L-1$\\
+\bottomrule
+\end{tabular}
+\caption{Names for the same objects. Counts are of sources, out of \NumSources, in whose vocabulary we recorded the word; they are lower bounds.}\label{tab:terms}
+\end{table}
+
+In this paper we use \emph{barrier} for the first, in one of the two forms of Definition~\ref{def:barrier},
+\emph{control} or \emph{model} for the second, and \emph{test} for the third.

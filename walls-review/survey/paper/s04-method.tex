@@ -1,0 +1,105 @@
+\section{How the survey was made, and its limits}\label{sec:method}
+
+\paragraph{What counts as a source.} We include a work if it states, with or without proof, that some kind
+of data or some kind of argument cannot settle $C_{\mathrm{cyc}}$ or $C_{\mathrm{div}}$, or if a later
+source rests such a statement on it. We do not include claimed proofs of the conjecture unless they
+contain such a statement. We include preprints, repository files, forum posts and comments on the same
+footing as journal papers, because most of the statements of 2025--26 exist only in those forms.
+
+\paragraph{Where we searched.} The search had two passes. The first was by keyword: arXiv; Zenodo, through its search interface, with the words
+\emph{barrier}, \emph{obstruction}, \emph{no-go}, \emph{wall}, \emph{impossibility}, \emph{certificate} and
+\emph{control} together with \emph{Collatz} or \emph{3x+1}; public GitHub repositories whose name or
+description contains \emph{collatz} or \emph{3x+1}, by listing their files and reading those whose names
+or first lines match the same words; the rStation Collatz forum (224 posts) and its paper list, in full
+text; MathOverflow and Mathematics Stack Exchange; T.~Tao's blog posts on the problem and their comments
+for 2011, 2019 and 2020; the reference lists of the sources that we read in full. Search inside a GitHub repository
+through the site's own code search returned nothing for repositories that are full of such files, so we
+did not rely on it.
+
+The second pass was by listing, because a search by keyword finds only the works that use the words of the search. We
+listed every arXiv record that contains \emph{Collatz}, \emph{3x+1}, \emph{3n+1} or \emph{Syracuse} ($682$ papers, to
+19~December 2026), and every work in the OpenAlex index with one of the first three in its title ($3{,}445$ works, to
+26~December 2026; for 2025--26 most are records of Zenodo, and the others are on OSF, Figshare, SSRN, arXiv and
+Preprints.org). For 2025--26 we read all $2{,}252$ distinct titles of the second list, and the description or the text
+of every work whose title suggested a statement about methods or a comparison of approaches. We did the same for $87$
+works of 2024--26 with \emph{Syracuse}, \emph{qx+1} or \emph{3x+c} in the title, and for the $1{,}042$ works from
+2015 on that cite one of the standard
+references~\cite{lagarias1985,lagarias2010,tao2019,chang2026,hh1997,kl2003,kontorovich-lagarias2009,bl1996,monks2006,yah2021}.
+Of the $140$ works of 2025--26 whose title names a barrier, an obstruction, an impossibility or an audit, the first
+pass had found $66$. The other $74$ were examined in the second, most of them from the description of the record: $24$ state or show that a named method cannot settle the conjecture, $13$ are claimed proofs, $28$ are results that make no claim about methods, and $9$ are not about the problem or could not be read. None of them compares statements of several authors.
+
+\paragraph{Earlier surveys of barriers.} In both passes we looked for an earlier work that collects barrier statements
+from several authors under one definition, and found none. The nearest works are listed in Section~\ref{sec:intro}.
+This is a statement about the venues and dates above and not a claim that no such work exists.
+
+\paragraph{How we read.} For each source we recorded each barrier statement in the notation of
+Section~\ref{sec:setting}, the control it uses, where it is in the source, how it is supported there, what earlier
+work it credits, and which other sources of this survey it cites. We consulted \NumConsulted{} works and took at
+least one statement from \NumSources{} of them. These \NumSources{} are the \emph{sources} of the survey, listed in
+Appendix~\ref{app:sources}, and the \NumStatements{} statements are theirs. \NumListOnly{} of the sources appear only in that
+list, because neither a section nor Appendix~\ref{app:certificates} uses what we took from them: most of these state results inside one method, or a claim that we
+could not place under a wall. One source, a discussion thread~\cite{\LargestSource}, has \NumLargestSource{} of the
+statements, most of them results inside its own method; the sections use those of its statements that name a control or
+a class of certificates. Not all of the statements are barriers:
+some are facts, tests, reformulations or objections. \NumReadFull{} of the sources were read from start to end. The
+others were read at the statement and, for many of them, at its proof; long repositories were read at the files that
+state barriers. For the statements on which the sections below rest, we opened the source a second time and read the
+statement again. We did not read every proof. The sections say so for the main theorems that
+we take from the statement only, among them the density theorems of Nashida and Mazur (Section~\ref{sec:density}) and
+Hong's theorem (Section~\ref{sec:counting}).
+
+\paragraph{Works outside the count.} The tables also have rows for $14$ works that are not among the \NumSources{}
+sources and enter none of the counts. Two are the earlier papers of the author~\cite{doan2026a,doan2026b}. The other
+twelve came in when the statements were read a second
+time~\cite{matsuura2026,aaronson2017unary,applegatelagarias2006,caraiani2010,evanoman-wave99a-2026,mazur2026density,nashida2026density,sultanow2026shadows,tao2019blog,tao2020comment,yolcu2020matrix,zaimi2017nrational}.
+A few more works are cited in the text for a fact or for a step of a proof.
+
+\paragraph{Status of a statement.} The tables give for each statement how it is supported in its source.
+\begin{itemize}[nosep]
+\item \sL: the source contains a formal proof file (Lean) for the statement. We compiled none of these files, and some
+of them we did not read. So \sL{} reports what the source provides and is not our own verification.
+\item \sW: the source contains a written proof.
+\item \sC: the statement is supported by a computation only.
+\item \sA: the statement is asserted without proof.
+\item \sR: the statement is taken from an earlier work, which is then named, or we take it from a later account of a
+work that we could not obtain.
+\item \chk: we recomputed the witness or checked the proof ourselves. If the mark covers only a part of the row, the
+text says so.
+\end{itemize}
+In a row without the mark \chk{} the proof or computation was not checked by us. We did not run the programs of any
+source.
+
+\paragraph{Dates.} For a paper the date is that of the first public version. For a repository it is the
+date of the first commit that contains the statement; such dates are set by the committer and are not
+evidence of when the file became public. Where a repository's creation date is known and later, we say
+so.
+
+\paragraph{Limits.} The survey is not complete, and no statement in it of the form ``the earliest we
+found'' is a claim that nothing earlier exists.
+\begin{itemize}[nosep]
+\item Not searched: Reddit, MathSciNet and zbMATH, viXra, and discussion forums before 2017 other than
+Stack Exchange. Works that carry none of the words of the second pass in the title, and are cited by no work that
+does, were not listed. About fifteen works that the listing gave could not be read: three had been withdrawn, and the
+others are restricted, available only after signing in, or closed to automated reading. Searched by title only: Qeios, Authorea, TechRxiv, Research Square, SSRN, Preprints.org.
+
+\item A third pass was made on 27~December 2026, the day of this version, over GitHub, where a search by keyword finds a
+repository only by its name and its description. We listed the public repositories with \emph{Collatz}, \emph{3x+1},
+\emph{3n+1} or \emph{Syracuse} in the name or the description ($5{,}720$), and for the $1{,}500$ of them that were updated
+since 1~January 2025 and hold at least 20~kB we read the names of all files. In $126$ repositories a text file is named
+after a wall, a barrier, an obstruction, a no-go result, an atlas, or a survey of the literature; $32$ of these were sources
+already. From the other $94$ we read $83$ files, most of them in part only. This gave six sources:
+\cite{pang2026b,valentil2026,palmqvist2026,naude2026,morris2026,raab2026}; the first was found the same day through a record
+of Zenodo. Repositories last updated before 2025, repositories that name the problem only in a file, and files whose names
+say nothing of the kind were not read, so a list of barriers under another file name can have been missed.
+\item Not obtained: B\"ohm and Sontacchi 1978, Conway 1972, Lehtonen 2008, Rozier 1991, Seifert 1988, Steiner 1977, and
+the books of Guy and of Wirsching. Of Eliahou 1993, of Belaga and Mignotte 1998 and of version~3 of
+Sultanow~\cite{sultanow2026shadows} we saw only the abstract, and of Kurtz and Simon 2007 only a draft without the
+proof of the main theorem. The results of Applegate and Lagarias~\cite{applegatelagarias2006} and of
+Caraiani~\cite{caraiani2010} are taken from~\cite{atlas2026}. Statements from works that we did not see are taken from
+later sources that quote them.
+\item Read in part: three large repositories (about $15{,}000$, $2{,}900$ and several hundred files
+on the problem); about fifteen further repositories that we judged substantial were not read at all.
+\item All searches were made in English.
+\end{itemize}
+The records behind every table, with the version of each source that was read, are in the files that
+accompany this paper, so that a reader can check a row or add one.

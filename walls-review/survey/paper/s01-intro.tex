@@ -1,0 +1,126 @@
+\section{Introduction}\label{sec:intro}
+
+This paper gives one definition of a barrier for the Collatz conjecture and seven numbered walls with a theorem for each, and
+places under them the statements of the sources that fit. A barrier says that a stated list of premises, or a defined class of certificates, cannot give
+the conjecture or one of its halves (Definition~\ref{def:barrier}). A wall is a family of structures in which the conclusion
+fails, or a class of certificates of which none is valid (Definition~\ref{def:wall}). The walls are density, local data,
+size, counting, certificates, uniform premises and a larger domain. Theorems~\ref{thm:wall1} to~\ref{thm:wall7} say what is
+behind each of them, and Table~\ref{tab:walls} collects them.
+
+The conjecture has been attacked with density estimates, congruences, $2$-adic dynamics, bounds
+on linear forms in logarithms, transfer operators, termination provers and formal proof systems. Each of
+these gives theorems, and none gives the conjecture. For many of them a reason is known, and it has one of two
+forms.
+\begin{itemize}[nosep]
+\item What the method uses is also true in a neighbouring problem in which the conclusion is false. The map $3x-1$
+has cycles through $1$, $5$ and $17$ in the positive integers. The map $3x+1$ has infinitely many cycles in the
+rationals with odd denominator. The map $5x+1$ has cycles through $13$ and $17$ and is expected to have unbounded
+orbits.
+\item The method looks for an object, such as a function that decreases along every orbit, and it is proved that
+no object of the kind it can find exists.
+\end{itemize}
+
+Statements of this kind are called barriers, obstructions, no-go results or walls, and the same word can mean different
+things in different sources (Section~\ref{sec:earlierdefs}). The facts behind them are old.
+The earliest text we found that names the premises, a model and the consequence for the method is of 1997
+\cite{hh1997}. Most of the texts are recent: \NumRecent{} of the \NumSources{} sources are of 2025--26, almost all of them of
+2026. They are spread over preprints, repositories and forums, and \NumCiteNone{} of them cite none of the others.
+
+\paragraph{How to use it.} \emph{To test an argument against a wall}, list its premises as statements about a structure.
+\begin{itemize}[nosep]
+\item For a wall of models (Walls~1 to~4, 6 and~7), take a control from Table~\ref{tab:walls} and decide for each premise
+whether it holds there. If all of them hold, the argument is behind the wall and does not prove the conclusion. If one fails,
+the argument uses at that point something that the positive integers have and the control lacks, and that premise is the one to
+examine.
+\item For Wall~5, ask whether the argument exhibits a certificate, and whether the certificate lies in the class of
+Theorem~\ref{thm:wall5} or in one of the classes that Section~\ref{sec:certificates} and
+Appendix~\ref{app:certificates} exclude. If it lies in one of them, it is not valid. If it lies outside all of them, the
+feature that puts it outside is the thing to examine. An argument that uses no certificate is not behind this wall.
+\end{itemize}
+Corollary~\ref{cor:walls} names, for each half of the conjecture, the controls to begin with. One of them belongs to several
+walls at once: for $C_{\mathrm{cyc}}$ the structure of Theorem~\ref{thm:pooledworld} (Walls~1 to~4), for $C_{\mathrm{div}}$ a
+sparse edit (Walls~1 to~3 and~6). The others are the negative integers and the rationals with odd denominator for
+$C_{\mathrm{cyc}}$, and the $2$-adic integers for $C_{\mathrm{div}}$. The test says
+nothing in favour of an argument that passes it: to cross every wall is necessary and not sufficient
+(Proposition~\ref{prop:cross}). An argument that names as premises only that the points are the positive integers and that
+the map is $T$ crosses every wall of models and proves nothing (Remark~\ref{rem:trivial}). So the premises to list are the
+lemmas that the steps of the argument use. Section~\ref{sec:crossing} names the premises with which the theorems of Steiner, of Simons and
+de Weger, and of Hercher, among others, cross these controls or fail to.
+
+\emph{To cite a wall}, give its number and name, its theorem, the half of the conjecture, and for Walls~2, 3 and~6 the
+parameter (the set $S$ of primes, the height $H$, or the class of maps), for example ``Wall~3 (size) at height $H$,
+Theorem~\ref{thm:wall3}, for $C_{\mathrm{cyc}}$''. Other projects number walls of
+their own (Section~\ref{sec:earlierdefs}), so the name and the reference belong to the citation. A claim that an argument
+crosses a wall should name the control and the
+premise that fails there. For the date of a statement, or for a stronger one, cite the source, which the section of
+that wall gives. The walls are these; Table~\ref{tab:walls} on page~\pageref{tab:walls} has their controls and says what it
+takes to cross each.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Wall & Statement & Page & Sources\\
+\midrule
+1 (density) & Theorem~\ref{thm:wall1} & \pageref{thm:wall1} & Section~\ref{sec:density}\\
+2 (local data) & Theorem~\ref{thm:wall2} & \pageref{thm:wall2} & Section~\ref{sec:local}\\
+3 (size) & Theorem~\ref{thm:wall3} & \pageref{thm:wall3} & Section~\ref{sec:size}\\
+4 (counting) & Theorem~\ref{thm:wall4} & \pageref{thm:wall4} & Section~\ref{sec:counting}\\
+5 (certificates) & Theorem~\ref{thm:wall5} & \pageref{thm:wall5} & Section~\ref{sec:certificates}\\
+6 (uniform premises) & Theorem~\ref{thm:wall6} & \pageref{thm:wall6} & Section~\ref{sec:uniform}\\
+7 (larger domain) & Theorem~\ref{thm:wall7} & \pageref{thm:wall7} & Section~\ref{sec:relaxed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What the survey contains.}
+\begin{itemize}[nosep]
+\item Section~\ref{sec:barrier} defines a barrier, says what follows from one and what does not
+(Proposition~\ref{prop:limits}), answers the objection that the comparison with $3x-1$ is empty when made precise,
+and traces the requirement on proofs to its sources. Section~\ref{sec:walls} states and proves the seven walls and compares
+earlier definitions.
+\item Sections~\ref{sec:density} to~\ref{sec:relaxed} treat one wall each. They give
+the statements in common notation, their dates, their status in the source, and their order of strength where they
+can be compared. Statements that are given in neither form are labelled as heuristics, reformulations or facts
+(Section~\ref{sec:labels}).
+\item Where several sources prove cases of one statement we state and prove a theorem that contains many of them:
+Theorem~\ref{thm:C} and Theorem~\ref{thm:R} for certificates, Theorem~\ref{thm:block} for rational cycles,
+Theorem~\ref{thm:samedata} for counting, Theorem~\ref{thm:thinedit} for edited maps. These are consolidations. Each
+names the sources it rests on, and the text says what it does not contain.
+\item Section~\ref{sec:pooled} treats pooled barriers, where one model matches the positive integers in several kinds of data at once.
+Theorem~\ref{thm:pooledworld} gives a model that matches them in density, in integrality at a given finite set of
+primes, in every number up to a given bound and in the inequality $x+1\ge2^{\vv(x+1)}$, and that has a second cycle.
+\item Section~\ref{sec:crossing} goes through eight theorems that exclude cycles, and names the steps at which each uses positivity and
+integrality. Each of them uses at least one of the two.
+\item Section~\ref{sec:divergence} treats the divergence half of the conjecture separately. A model for it that
+is $T$ on a set of rationals with odd denominator exists if and only if the Periodicity Conjecture is false. The
+models with a proved unbounded orbit are other maps or other domains.
+\item Sections~\ref{sec:tests} to~\ref{sec:gaps} record the tests in use, the counts that have been made of failed attempts,
+how far the recent sources cite each other, and what no source covers.
+\end{itemize}
+
+\paragraph{Related work.} The nearest works that we found are of four kinds. Reasons why the problem is hard are given by
+Lagarias (1985, 2010)~\cite{lagarias1985,lagarias2010}, Akin (June 2002)~\cite{akin2004} and Tao (2011,
+2020)~\cite{tao2011,tao2020}. Two questions ask for a framework of the kind used here, one on Mathematics Stack Exchange
+(2017-10-31)~\cite{mse2498259} and one on LessWrong (2022-08-24)~\cite{alfour2022}. Maps of approaches, with the place where
+each stops, are given by Matsuura (2026-01-02)~\cite{matsuura2026}, Chang (2026-03-10)~\cite{chang2026}, Fujimoto
+(2026-05-28)~\cite{fujimoto2026} and the literature map of~\cite{othernes2026-litmap} (2026-12-08); the review of Frosio
+Roncalli (2026-12-07)~\cite{frosioroncalli2026} sorts published results by their logical scope, with methodological limits as
+one of four categories. Lists of barriers or walls inside one project are, among others, \optsrc{the pages of~\cite{plasma2026} (2026-07-26),
+}the closure map of~\cite{chessing2026} (2026-08-22), the atlas of~\cite{atlas2026} (2026-09-23), the closed routes and the
+criterion of De Jesus~\cite{dejesus2026-after-reduction} (2026-09-23), the five barriers of~\cite{bohemian2026} (2026-11-27),
+the ledger of Pang~\cite{pang2026} (2026-11-28), the wall map of Thomson~\cite{thomson2026} (2026-12-01), the hardness map of
+Mangano~\cite{numlogic2026} (2026-12-16), the four-wall map of Pang~\cite{pang2026b} (2026-12-21), which sorts the entries of
+that project's own atlas of barriers and adds a paragraph on the literature of 2025--26, the six obstructions of Soltan~\cite{soltan2026} (2026-12-21), and the papers of Said
+Duran~\cite{saidduran2026} and of the author~\cite{doan2026a} (both 2026-12-22). Three earlier texts are nearer to the present one in form. A research note of 2026-07-25~\cite{valentil2026} lists seven
+named walls of one project and proposes to state each as a theorem; it states none. Palmqvist~\cite{palmqvist2026}
+(2026-10-09) collects five no-go theorems, three with proofs, ``to delimit where a proof can live''; they concern potentials
+and certificates. Naude~\cite{naude2026} (2026-12-12) puts one test, that a result must fail for $3x-1$, to the results of
+five neighbouring fields, and gives a table of seven routes with the reason why each stops (2026-12-01). Lists for one lane
+with the barriers of other projects are in~\cite{morris2026} (2026-10-05) and~\cite{raab2026} (2026-12-18). This paper
+applies one definition to all of these and to the other sources, with a date for each statement and a proof for each wall.
+What it adds to the three is the definition by premises and controls, the walls beyond certificates and sign, and the sources.
+
+\paragraph{What the survey is not.} It is not a survey of the Collatz problem; for that see
+Lagarias~\cite{lagarias1985,lagarias2010}. It does not propose a way to prove the conjecture. Its tables
+are as complete as the search described in Section~\ref{sec:method}, which has stated limits. An earlier
+paper of the author~\cite{doan2026a} presented part of this material as its own; Section~\ref{sec:corrections}
+corrects it.

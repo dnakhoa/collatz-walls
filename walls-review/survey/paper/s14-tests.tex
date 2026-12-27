@@ -1,0 +1,107 @@
+\section{Controls in use as tests}\label{sec:tests}
+
+A test asks whether a proposed argument also applies to a control, where its conclusion is false. It is a model barrier (Definition~\ref{def:barrier}(a)) that names $M$ and leaves $P$ open. If every step of the argument is also valid for $M$, the argument proves something false and is wrong. If some step fails for $M$, the argument
+has passed the test, and nothing more is shown. Pirinen~\cite{pirinen2026} (2026-12-08, \S5.1) says the same of impossibility theorems: a method for which one hypothesis fails has not thereby escaped the conclusion. Table~\ref{tab:controls} says what each control shares with $T$ on the positive integers and which conclusion it can test. Table~\ref{tab:tests}
+lists the sources that run controls.
+
+{\small
+\begin{longtable}{L{0.19\textwidth}L{0.33\textwidth}L{0.37\textwidth}}
+\caption{What each control can test.}\label{tab:controls}\\
+\toprule
+Control & Shares with $T$ & Can test\\
+\midrule
+\endfirsthead
+\toprule
+Control & Shares with $T$ & Can test\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$T_{-1}$, or $T$ on the negative integers & Integers, parity words, slopes, sizes $|x|$ & $C_{\mathrm{cyc}}$. No unbounded orbit is known, so it is not a model in which $C_{\mathrm{div}}$ fails; it does test one consequence of $C_{\mathrm{div}}$, that no positive integer $n$ has $g_s(n)>1$ for all $s\ge1$ (Section~\ref{sec:density})\\
+$F_5$, that is $5x+1$ & Positive integers, the constant $+1$, words in bijection with classes modulo $2^k$ & $C_{\mathrm{cyc}}$ (cycles through $13$ and $17$). Slopes grow on average; unbounded orbits are expected, not proved\\
+$T_d$, $d>1$ prime to $6$ & Positive integers, words, slopes & $C_{\mathrm{cyc}}$, for $d$ with a further cycle; $d\equiv1\pmod{2\cdot6^k}$ also matches $T$ modulo $6^k$\\
+Positive rational cycles & The map itself, positivity, integrality at any given finite set of primes & $C_{\mathrm{cyc}}$\\
+$T$ changed so that the set of starts whose orbits change has density zero & Every density of starting values, all other values of the map & $C_{\mathrm{cyc}}$ and $C_{\mathrm{div}}$, both by proved examples\\
+Maps of $\mathbb F_2[x]$ & Degree in place of size, words, average slope; no carries and no order & $C_{\mathrm{div}}$: some have an unbounded orbit, with proof. $C_{\mathrm{cyc}}$: some have further cycles\\
+Altered sequences (shuffled, spliced, synthetic) & Statistics of the parity word & Statistics only. They are not orbits of $T$\\
+\end{longtable}}
+
+The controls $T_{-1}$ and $F_5$ complement each other. The map $T_{-1}$ has the slopes of $T$ and lacks the sign of the constant; $F_5$ has the sign and lacks
+the slopes. An argument that fails for only one of them has not used what separates $T$ from the other. The rational cycles and the maps $T_d$ are the same
+objects in two forms, $x$ and $dx$ (Section~\ref{sec:setting}): the first keeps the constant and gives up integrality, the second does the reverse.
+
+{\small
+\begin{longtable}{L{0.16\textwidth}L{0.105\textwidth}L{0.07\textwidth}L{0.05\textwidth}L{0.14\textwidth}L{0.10\textwidth}L{0.195\textwidth}}
+\caption{Sources that run controls. A bullet means that the control is run or prescribed. ``Rat.'' stands for rational cycles. Dates are those of the part that contains the control, where we know them.}\label{tab:tests}\\
+\toprule
+Source & Date & $T_{-1}$ or $\Z_{<0}$ & $F_5$ & $T_d$, with $d$ & Rat. & Other\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & $T_{-1}$ or $\Z_{<0}$ & $F_5$ & $T_d$, with $d$ & Rat. & Other\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{hh1997} & 1997 & & & & $\bullet$ & \\
+\cite{seligman2017} & 2017-02-20 & & $\bullet$ & & & \\
+\cite{tao2020}, slides & 2020-02-01 & $\bullet$ & & & & FRACTRAN programs\\
+\cite{dejesus2026-primitive-barriers}, note on a null model & 2026-06-09 & & & & & sums of independent random letters\\
+\cite{macindoe2026} & 2026-07-17 & $\bullet$ & & & & \\
+\cite{gettysburg2026} & 2026-07-21 & & $\bullet$ & & & points of $\Zt$ such as $-\frac{19}{11}$\\
+\optrow{\cite{plasma2026} & 2026-07-26 & $\bullet$ & $\bullet$ & $5$; $2^K-3^m$ & over $\Z[\frac15]$ & constant $0$; the conjugate map $u=x+c/3$; an abstract unbounded orbit\\}
+\cite{diedrich2026} & 2026-08-08 & $\bullet$ & & & & \\
+\cite{chessing2026} & 2026-08-22 & $\bullet$ & & $5,7,11,13$; from 2026-09-05 also $d\equiv1\ (6^k)$ & & \\
+\cite{atlas2026,cassidy-mod192-2026} & 2026-09-23 & $\bullet$ & $\bullet$ & & $\bullet$ & two maps equal to $T$ off a set of density zero, with unbounded orbits; Conway's maps\\
+\cite{dejesus2026-after-reduction} & 2026-09-23 & $\bullet$ & $\bullet$ & & & $5x-1$\\
+\cite{rs-post22} & 2026-10-20 & & & $5,7,11,13$ & & \\
+\cite{stgoa-collatz-2026} & 2026-10-20 & $\bullet$ & & $2^k-3$ for $3\le k\le9$ & & \\
+\cite{rs-post44} & 2026-10-25 & $\bullet$ & & $2^K-3^m$ & & the cycle $\{1,2\}$ itself\\
+\cite{rs-post55} & 2026-10-30 & & $\bullet$ & & & \\
+\cite{rs-paper82} & 2026-11-01 & & & & & $\mathbb F_2[x]$\\
+\cite{rs-paper32} & 2026-11-03 & $\bullet$ & & & & \\
+\cite{principia2026} & 2026-11-11 & $\bullet$ & & & $\bullet$ & maps with the same cycles and an unbounded orbit\\
+\cite{rs-paper170} & 2026-11-18 & $\bullet$ & $\bullet$ & all & $\bullet$ & $(ax+b)/2$ with $a\ge3$ and $b$ odd\\
+\cite{rs-post95} & 2026-11-19 & $\bullet$ & & & & \\
+\cite{rs-post101} & 2026-11-20 & & & & & $\mathbb F_2[x]$\\
+\cite{moreisee-lean-2026} & 2026-11-26 & $\bullet$ & & & & \\
+\cite{yuno2026} & 2026-11-27 & $\bullet$ & & $5,13$ & & $35$ cycles of seven neighbouring maps\\
+\cite{pang2026} & 2026-11-28 & $\bullet$ & $\bullet$ & $5,7$; $2^{2K+1}-3^K$ & $-\frac57$ and others & FRACTRAN programs; bounded sets of exceptions\\
+\cite{rain1-census-2026} & 2026-11-28 & $\bullet$ & & & & a catalogue of maps affine on residue classes, on all of $\Z$\\
+\cite{rs-post141} & 2026-12-01 & & & those with a further cycle & & Vasilyev's maps with the odd branch on an altered set of integers~\cite{vasilyev2026b}\\
+\cite{rs-post145} & 2026-12-01 & $\bullet$ & & $5$ & & \\
+\cite{rs-post146} & 2026-12-01 & & $\bullet$ & & & $7x+1$, $9x+1$, all modulo a prime\\
+\cite{quandle2026} & 2026-12-06 & $\bullet$ & & $5$; $d\equiv1\ (M)$ & $\bullet$ & \\
+\cite{thomson2026} & 2026-12-06 & $\bullet$ & $\bullet$ & & $\frac{76}5$, $\frac{251}{13}$ & base $4$ and base $5$ digit problems; plain halving; $\Z+t\Q[t]$\\
+\cite{othernes2026} & 2026-12-08 & $\bullet$ & $\bullet$ & $47$ & $\bullet$ & $7x+1$; the cycle $\{1,2\}$; changes of $(a,b)$\\
+\cite{manoharan2026d} & 2026-12-09 & $\bullet$ & & & & \\
+\cite{ouroboros-2026} & 2026-12-10 & $\bullet$ & & & & $T$ with $11$ made a fixed point; four further edits of $T$\\
+\cite{quijada2026} & 2026-12-11 & $\bullet$ & & $5$ & & an edited map with an unbounded orbit\\
+\cite{evanoman2026} & 2026-12-13 & $\bullet$ & $\bullet$ & $5$ & $\bullet$ & $\mathbb F_2[t]$; $(3x+d(x))/2^a$ with $d(x)\le47$, $d(x)\equiv1\ (6)$\\
+\cite{numlogic2026} & 2026-12-16 & $\bullet$ & & $5$ & $\bullet$ & maps equal to $T$ below $2^k$; an edit of density zero\\
+\cite{hughes2026-ouroboros} & 2026-12-16 & $\bullet$ & & $5$ & & the map $n/2$, $((n\bmod10)n+c)/2$ with $c=11,161,391$\\
+\cite{duyvt2026} & 2026-12-19 & $\bullet$ & & $5$ to $25$ & $\bullet$ & shuffled, rearranged, synthetic and spliced sequences\\
+\cite{mathdiscoveries2026} & 2026-12-21 & & & & & two maps with an unbounded orbit, one of them an edit of $T$\\
+\cite{rs-post225} & 2026-12-21 & $\bullet$ & & & & \\
+\cite{rs-post226} & 2026-12-22 & $\bullet$ & & & & \\
+\cite{doan2026a} & 2026-12-22 & $\bullet$ & & all prime to $6$ & $\bullet$ & $\mathbf N\cup O$ for one rational cycle $O$\\
+\cite{doan2026b} & 2026-12-22 & $\bullet$ & $\bullet$ & all & & \\
+\cite{berglund2026} & 2026-12-26 & $\bullet$ & $\bullet$ & $5,7$ & & \\
+\cite{rs-paper460} & 2026-12-26 & & & & & $T$ with pairs of odd values exchanged\\
+\end{longtable}}
+
+\paragraph{Statements proved for a whole family.} Several works prove a theorem for a control as well as for $T$ and present this as an extension, not as a test. Every such theorem is a
+premise shared with the control. Crandall~\cite{crandall1978} conjectures that among the maps $qx+r$ only $(3,1)$ sends every positive integer to $1$, and proves the failure for $r>1$ and for
+$(q,r)=(5,1),(181,1),(1093,1)$. Lagarias~\cite{lagarias1990} and Bernstein and Lagarias~\cite{bl1996} treat $T_k$; Brox~\cite[Remark~4.1]{brox2000} extends his finiteness theorem for cycles to $T_d$; Kontorovich and
+Lagarias~\cite{kontorovich-lagarias2009} treat $F_5$. Quijada~\cite{quijada2026} treats the maps $3x+c$ with $c\ge-1$, and Berglund~\cite{berglund2026} all $qx+d$ with $q$, $d$ odd, with the remark that such results cannot exclude a second cycle for $T$. For Tao's almost-all theorem, Gon\c{c}alves, Greenfeld and Madrid~\cite{ggm2025} prove an analogue whose hypotheses $3x-1$ satisfies, and Wegner~\cite{wegner2021}
+and Petojevi\'c and Tamura~\cite{petojevic2026} transfer parts of the argument to $T_k$ and to $T_{-1}$.
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item Only a control with a proved unbounded orbit is a model in which $C_{\mathrm{div}}$ fails. In Table~\ref{tab:tests} these are the edited maps of~\cite{cassidy-mod192-2026,ouroboros-2026,quijada2026,mathdiscoveries2026,rs-paper460}, except the edit with $11$ as a fixed point, those of Vasilyev used
+in~\cite{rs-post141}, the maps of $\mathbb F_2[x]$ in~\cite{rs-paper82,rs-post101}, one program of~\cite{pang2026}, the comparison maps of~\cite{principia2026} and
+\cite{mathdiscoveries2026}, and the ring $\Z+t\Q[t]$. The edit in the row of~\cite{numlogic2026} is not one: under it every positive integer reaches $1$. Most sources run no control of this kind. The control in most rows is $T_{-1}$, which is not one.
+\item The tool of~\cite{duyvt2026} rejects an argument if at least $8$ of $16$ samples of a false family pass its numerical test. This is a screen and not a barrier, and the source calls survival ``necessary, not sufficient''.
+\item \cite{macindoe2026} states the test in one sentence, and we found no run of it. For \cite{rs-paper32} and for the changes of $(a,b)$ in~\cite{othernes2026} we did not check how the test is run.
+\item Two repositories were created after the commit date given here: \cite{moreisee-lean-2026} on 2026-11-27 and \cite{stgoa-collatz-2026} on 2026-10-28.
+\end{itemize}

@@ -1,0 +1,177 @@
+\section{Wall 3: size}\label{sec:size}
+
+The wall is Theorem~\ref{thm:wall3} (page~\pageref{thm:wall3}). For a height $H$ its controls are the structures
+$\mathbf N\cup O$ with every point of $O$ above $H$ for $C_{\mathrm{cyc}}$, and the sparse edits $f$ with
+$A_f\cap[1,H]=\emptyset$ for $C_{\mathrm{div}}$.
+
+This section collects the statements that size cannot settle $C_{\mathrm{cyc}}$. Size means three things:
+\begin{itemize}[nosep]
+\item bounds on the elements of a cycle;
+\item a verified range of starting values;
+\item lower bounds for $|2^K-3^m|$ of Baker type.
+\end{itemize}
+All of these hold for every positive rational cycle, and positive rational cycles exist above any height.
+This section adds to the wall the sources with their
+dates, the relation between the height and the slack of a cycle (Lemma~\ref{lem:height}), and the length estimates that hold
+for rational cycles.
+The notation is that of Section~\ref{sec:local}: $\theta=\log_23$ and $\delta=K-m\theta$.
+
+\subsection{Height and slack}
+
+\begin{lemma}\label{lem:height}
+Let $w$ be a word of length $K$ with $m\ge1$ odd letters and $2^K>3^m$, and let $O$ be the cycle of $x_w$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Every element of $O$ is at least $\dfrac{3^m-2^m}{2^K-3^m}=\dfrac{1-(2/3)^m}{2^\delta-1}$.
+\item The least element of $O$ is less than $\dfrac{m}{3(K\ln2-m\ln3)}=\dfrac{m}{3\delta\ln2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every element of $O$ is $c(v)/D$ for a rotation $v$ of $w$, and $c(v)=\sum_{j=1}^m3^{m-j}2^{i_j}$ with
+$i_j\ge j-1$. So $c(v)\ge\sum_j3^{m-j}2^{j-1}=3^m-2^m$.
+
+(b) If $w=u^e$, the cycle is that of $u$, and the bound is the same for $(K/e,m/e)$; so we may assume $w$
+primitive, and then the cycle has $K$ elements, $m$ of them odd. The least element of a positive cycle is
+odd, since $x/2<x$. Over the cycle,
+$\prod T(x)/x=1$, where $T(x)/x$ is $\frac12$ for even $x$ and $\frac12(3+\frac1x)$ for odd $x$. So
+$\prod(3+1/x)=2^K$, the product taken over the $m$ odd elements. Taking logarithms,
+\[ K\ln2=m\ln3+\sum\ln\Bigl(1+\frac1{3x}\Bigr)<m\ln3+\frac{m}{3\min O}. \qedhere \]
+\end{proof}
+The inequality in (a) is used by Lagarias~\cite[proof of Thm.~3.5]{lagarias1990} for negative cycles and by
+\cite[round~58]{principia2026} and \cite[Lemma~2.1(c)]{doan2026a} for positive ones. The identity in (b) is
+Eliahou's~\cite{eliahou1993}. Thomson~\cite[vol.~4, Prop.~2.11]{thomson2026} states (b) as a ``cycle
+ceiling'' and notes that $T_{-1}$ and $F_5$ satisfy it too.
+
+So the height of a positive rational cycle is fixed by its slack $\delta$, up to a factor of order $m$.
+\begin{itemize}[nosep]
+\item If $2^\delta-1<(1-(2/3)^m)/H$, every element of the cycle exceeds $H$.
+\item Such pairs $(K,m)$ exist for every $H$, because the fractional parts of $m\theta$ are dense in $[0,1)$.
+\end{itemize}
+Hence a verified range $[1,X_0]$ never excludes rational cycles. Section~\ref{sec:local} shows that such
+cycles can also be chosen integral at any finite set of primes.
+
+\subsection{Length estimates that hold for rational cycles}
+
+The classical lower bounds for the length of a nontrivial cycle use three inputs:
+\begin{itemize}[nosep]
+\item the least element;
+\item positivity;
+\item a verified range.
+\end{itemize}
+Halbeisen and Hungerb\"uhler~\cite[Sec.~5, p.~238]{hh1997} make the point. All estimates of the length of
+a cycle known in 1997 hold for rational cycles, although they were stated for integer cycles. Since rational
+cycles with large least element exist, such an approach cannot prove $C_{\mathrm{cyc}}$.
+
+Their Lemma~5 identifies the word of length $K$ with $m$ odd letters whose cycle has the largest least
+element. It is the \emph{balanced word}, with letters $s_i=\lceil im/K\rceil-\lceil(i-1)m/K\rceil$ for
+$1\le i\le K$. Knight~\cite{knight2026} calls its cycle the \emph{high cycle}. Theorem~4.6 there says
+that among these words the point is largest at $K=\lceil m\theta\rceil$. Theorem~4.7 there restates
+Lemma~5 of \cite{hh1997}.
+
+As a barrier of form~(a) in Definition~\ref{def:barrier}, each estimate of this kind has two parts.
+\begin{itemize}[nosep]
+\item $P$: the estimate, positivity, and the elements up to the verified bound $X_0$.
+\item $M=\mathbf N\cup O$, where $O$ is a positive rational cycle above $X_0$. Examples are the cycles of Theorem~\ref{thm:r58} and of Theorem~\ref{thm:block}.
+\end{itemize}
+Table~\ref{tab:size} lists the statements.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}L{2.7cm}L{1.6cm}L{6.0cm}L{2.6cm}L{0.9cm}@{}}
+\caption{Size statements. In the rows with a model, the statement is a premise (or gives the cycle) of a
+barrier of form~(a) to $C_{\mathrm{cyc}}$, or to the conclusion that the row names; $O$ is a positive rational cycle above the verified range. ``Fact''
+marks a statement about cycles that names no model, and ``heuristic'' is used as in
+Definition~\ref{def:barrier}.}\label{tab:size}\\
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{crandall1978}, Thm.~7.2 & 1978 & a nontrivial cycle with least element $x_{\min}>1$ and $m$ odd elements has $m>\min\{q_n,2x_{\min}/(q_n+q_{n+1})\}$ for $n>4$, where $q_n$ are the denominators of the convergents of $\theta$; the proof uses only that $x_{\min}$ is the least element and is positive & $\mathbf N\cup O$ & \sW\chk\\
+\cite{lagarias1990}, Thms.~3.4--3.5 & 1990 & a positive integer in a primitive cycle of some $T_d$ is in one for infinitely many $d$, so the corresponding rational points of $T$ tend to $0$; every point of a negative rational cycle is $\le-1$ & fact & \sW\chk\\
+\cite{eliahou1993}, Thm.~2.1, via \cite[eq.~(2.3)]{my2004} & 1993 & $\ln2/\ln(3+1/\min O)\le m/K\le\ln2/\ln(3+1/\max O)$ & $\mathbf N\cup O$ & \sR\\
+\cite{hh1997}, Thm.~3 & 1997 & a lower bound for the length of a positive cycle in $\Zt$ with more than $160$ elements, from its least element and the convergents of $\theta$ & $\mathbf N\cup O$ & \sW\chk\\
+\cite{hh1997}, Lemma~5, Thm.~4, Sec.~5 & 1997 & the length criterion is attained by the balanced word; the estimates hold for rational cycles & $\mathbf N\cup O$, $O$ the cycle of a balanced word & \sW\chk\\
+\cite{hh1997}, Remark~1 & 1997 & $\frac1{20}\le\mu/(m3^m)\le\frac7{10}$, where $\mu$ is the largest least numerator over words with $m=\lfloor K\log_32\rfloor$ & fact, not proved there & \sA\\
+\cite{knight2026}, Thms.~4.6--4.7 & 2023-10-26 & among balanced words with $m$ odd letters the point is largest at $K=\lceil m\theta\rceil$; it bounds the least element of every cycle with the same $(K,m)$ & fact & \sW, \sR\\
+\cite{merle2026}, Lemma~5.1 & 2026-04-26 & the chain of a Baker-type bound and the product bound gives no bound on the least element below $2^{71}$ uniform in $K$; the proof is withdrawn in the author's erratum of 2026-10-20. A note with Macindoe \cite[Sec.~2]{merle-macindoe2026} (2026-07-18) announces a statement of this kind & heuristic, withdrawn & \sA\\
+\cite{coppi2026}, Prop.~8.1 & 2026-07-22; read 2026-08-29 & for fixed $m\ge2$ the largest numerator $c(w)$ of a word of length $K$ that begins with an odd letter satisfies $c(w)/D\to(3/2)^{m-1}-1$ as $K\to\infty$; so for $m\ge3$ a comparison of this numerator with a lower bound for $D$ excludes only finitely many $K$ & fact & \sW\chk\\
+\optrow{\cite{plasma2026}, L5 & 2026-07-26 & for every bound $X_0$ there are infinitely many $(K,m)$ with real $x_j\ge X_0$ satisfying the product identity $\prod(3+1/x_j)=2^K$ & the real numbers $\ge1$ as the domain of the $x_j$, in place of the positive integers & \sW\\}
+\cite{rs-post108} & 2026-11-22 & for the parity word of an infinite rational orbit: no word of length $n$ occurs twice in the first $\rho n-C$ letters, with $\rho=1+1/\log_2(3/2)$. Conclusion: a bound $\liminf p(n)/n\ge c$ with $c>2.6628$, where $p(n)$ is the number of words of length $n$ that occur & explicit binary words that are not eventually periodic & \sC\\
+\cite{pang2026}, B-40 & 2026-11-29 & for every $X_0$ and $n_0$ there are coprime $(K,m)$ with $3^m<2^K<2\cdot3^m$, $m>2n_0$, $K-m\ge n_0$, whose balanced cycle has every element $>X_0$ and is not integral & $\mathbf N\cup O$ & \sL\chk\\
+\cite{rs-paper250}, Sec.~5 & 2026-11-30 & rational cycles above any height along convergents of $\theta$. \cite{florendo2026}, Prop.~4.14 (2026-12-24), has this for every word with the given $(K,m)$ & $\mathbf N\cup O$ & \sW\\
+\cite{thomson2026}, vol.~4, Prop.~2.11 & 2026-12-07 & Lemma~\ref{lem:height}(b); it holds for $T_{-1}$ and $F_5$ & $T_{-1}$, $F_5$ & \sW\chk\\
+\cite{rs-post160} & 2026-12-10 & that the $m$ odd elements of a cycle are distinct lowers the bound $(3+1/x_{\min})^m$ for $\prod(3+1/x)$ by a factor of at least $1-m(m-1)/(3x_{\min}^2)$, so it gives almost nothing while $m$ is small against $x_{\min}$ & fact & \sC\chk\\
+\cite{numlogic2026} & 2026-12-13 to 12-17 & every spacing inequality $|x_i-x_j|\ge2^\ell3^r$ holds, with slack $\to\infty$, on infinitely many non-integral positive rational cycles & $\mathbf N\cup O$, $O$ a cycle on the blocks $110$, $10$ & \sW\\
+\cite{doan2026a}, Thm.~4.6 & 2026-12-22 & the signs and the elements up to $X_0$ do not determine $C_{\mathrm{cyc}}$ & $\mathbf N\cup O$ & \sW\chk\\
+\end{longtable}
+\endgroup
+\optsrc{For card L5 of \cite{plasma2026} the structure is the domain in which the unknowns $x_1,\dots,x_m$ live.
+The premises are the order and the arithmetic of real numbers used in the estimate. The conclusion is that
+only finitely many pairs $(K,m)$ admit a solution in the domain with every $x_j\ge X_0$. It fails for the real
+numbers $\ge1$.}
+
+\paragraph{Baker-type bounds.} A lower bound for $|2^K-3^m|$ is a statement about the pair $(K,m)$. Examples
+are the bound of Baker and Feldman used by Brox~\cite[Sec.~4]{brox2000}, Rhin's bound used by Simons and de
+Weger~\cite[Lemma~14]{sdw2005}, and Ellison's bound used by Knight~\cite[Lemma~3.3]{knight2026}. Such a bound
+is true for every pair, so it holds on every rational cycle. Combined with Lemma~\ref{lem:height}(b) it
+bounds the length of a cycle from below in terms of its least element. It cannot separate an integer cycle
+from a rational one with the same $(K,m)$. Florendo~\cite[Prop.~4.13]{florendo2026} (2026-12-24) makes the first point
+explicit when the number of circuits is not bounded: from $K\ln2-m\ln3\ge Cm^{-\mu}$ one gets $m>(3CX_0)^{1/(\mu+1)}$ for a
+cycle above $X_0$, and no upper bound on $m$. Pang's file \cite[B-40]{pang2026} proves this in Lean for its
+balanced cycles. In a variant of the theorem the hypothesis is a Rhin-type lower bound with arbitrary
+constants (\texttt{ScaledRhinForm23}), and the conclusion is the same. Section~\ref{sec:crossing} shows where
+the classical exclusions of short cycles bring in integrality besides size.
+
+\paragraph{Spacing.} Take two positions $x_i,x_j$ of an integer cycle whose next $\ell$ parities agree and
+whose common preceding word has $r$ odd letters. Then $x_i\equiv x_j\pmod{2^\ell3^r}$, so
+$|x_i-x_j|\ge2^\ell3^r$. numlogic~\cite{numlogic2026} proves the following about its block cycles.
+\begin{itemize}[nosep]
+\item There are infinitely many primitive, positive, non-integral rational cycles on the blocks $110$ and
+$10$.
+\item They have $\delta=O(1/K)$, so by Lemma~\ref{lem:height}(a) their least element is at least of order
+$K$.
+\item They satisfy all these inequalities, and the ratio $|x_i-x_j|/2^\ell3^r$ tends to infinity
+uniformly.
+\end{itemize}
+So the spacing test, which mixes size with $2$- and $3$-adic data, does not separate either.
+
+\paragraph{Order of strength.} As stated:
+\begin{itemize}[nosep]
+\item Lemma~\ref{lem:height}(a) gives positive rational cycles above every height. With it, every row that
+holds for all positive rational cycles gives a barrier. It implies the statement of \cite[Sec.~5]{rs-paper250},
+Proposition~4.14 of \cite{florendo2026} and Theorem~4.6 of \cite{doan2026a}. \optsrc{It also implies card L5 of \cite{plasma2026}, since rational
+cycles are real solutions.}
+\item Pang's B-40 has, besides height, non-integrality and a particular family; numlogic's theorem has the
+spacing inequalities. Both are stronger than the bare existence of high cycles, and they are incomparable
+with each other.
+\item Section~4.3 of \cite{wu2026} (2026-08-08) says that size estimates alone give no contradiction for a cycle, and names no
+model. This is weaker than Section~5 of \cite{hh1997}.
+\item Thomson's Proposition~2.11 is Lemma~\ref{lem:height}(b). Knight's Theorem~4.7 is Lemma~5 of
+\cite{hh1997}.
+\end{itemize}
+Through their arguments, Crandall's Theorem~7.2, Eliahou's inequality and Theorem~3 of \cite{hh1997} all come
+from the identity $\prod(3+1/x)=2^K$ and the continued fraction of $\theta$; \cite{hh1997} presents its
+Theorem~3 as an improvement of Eliahou's bound. Merle's lemma is withdrawn and enters no order.
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item Halbeisen and Hungerb\"uhler~\cite[p.~238]{hh1997} say that the least element of rational cycles
+``grows at least linearly'' in the length. This rests on their Remark~1, which is stated without proof
+(it refers to arguments like those before it). The barrier needs only cycles with large least element along some sequence
+of lengths. Lemma~\ref{lem:height}(a) gives these, and so do the proofs in \cite{principia2026},
+\cite{pang2026} and \cite{numlogic2026}.
+\item Knight~\cite[Thm.~4.9]{knight2026} presents the bounds of that remark as a theorem of
+\cite{hh1997}. The sharper constants $(1/6,1/2)$ in place of $(1/20,7/10)$ are stated there too, without
+proof.
+\item Merle's Lemma~5.1 \cite{merle2026} is withdrawn by its author. The erratum points to
+\cite[Sec.~5]{hh1997}.
+\item Coppi \cite[Prop.~8.1]{coppi2026} draws the consequence for every $m\ge2$. For $m=2$ the limit is $\frac12$, and the largest
+numerator $3+2^{K-1}$ is less than $D=2^K-9$ for all $K\ge5$; so the consequence needs $m\ge3$. The limit is right.
+\item The author of \cite{rs-post108} says that no one else has checked the bounds, and we did not.
+\item Of numlogic's proof \cite{numlogic2026} we read the part on non-integrality, not the part on the spacing
+inequalities. For the Lean file of \cite{pang2026} see the remarks in Section~\ref{sec:local}.
+\end{itemize}

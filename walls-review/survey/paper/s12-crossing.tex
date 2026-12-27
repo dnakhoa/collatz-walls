@@ -1,0 +1,129 @@
+\section{Where the cycle theorems use positivity and integrality}\label{sec:crossing}
+
+Consider the models in the sections above that consist of elements of $\Zt$ with the map $T$ itself. Each of
+them lacks at least one of two properties of $\mathbf N$. The model $\mathbf N^-$ lacks positivity. The models
+$\mathbf N\cup O$, with $O$ a positive rational cycle that is not integral, lack integrality at some odd prime;
+for suitable $O$ every such prime lies outside a given finite set (Theorem~\ref{thm:block}). Models with another map, such as $F_5$, can have
+both properties. By Proposition~\ref{prop:limits}(a), a proof of $C_{\mathrm{cyc}}$ has a step
+that is false in each model. For the theorems that exclude classes of cycles we can find these steps. We
+use two controls:
+\begin{itemize}[nosep]
+\item $\mathbf N^-$, with the cycles of $-1$ (word $1$), $-5$ (word $110$) and $-17$ (length $11$);
+\item the circuit model $\mathbf N\cup O'$, with $O'$ the cycle of the word $1^m0^{K-m}$ from
+Theorem~\ref{thm:r58}. It is positive, lies above any given height, is integral at any given finite set of
+primes, and has one circuit.
+\end{itemize}
+Circuits are defined in Section~\ref{sec:local}. The theorems of Simons and de Weger and of Hercher are
+about cycles with a bounded number of circuits; their sources call a cycle with $k$ circuits a
+``$k$-cycle''. The least element of a circuit is a \emph{local minimum} of the cycle. $X_0$ denotes the
+bound up to which a source takes every positive integer to be verified to reach $1$.
+
+Table~\ref{tab:crossing} lists eight theorems. For each it names the step that uses positivity, the step
+that uses integrality, and whether the exclusion stays true in each control. We read the proofs in the
+sources, with two exceptions: we could not obtain Steiner's paper, and of Eliahou's we had only the abstract.
+For these two we follow the accounts in \cite[\S1.4]{sdw2005} and \cite[eq.~(2.3)]{my2004}. In the rows of Simons and de Weger and of Hercher,
+$x_i$ (or $n_i$) is a local minimum, $k_i$ is the length of the run of odd letters that starts there, and
+$a_i=(x_i+1)/2^{k_i}$. In Knight's row, $f(v)$ is the point $x_v$, $v_h$ is the balanced word of
+Section~\ref{sec:size} and $v_h^R$ is its reversal.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{1.8cm}L{1.15cm}L{2.4cm}L{2.45cm}L{2.85cm}L{1.55cm}L{1.65cm}L{0.95cm}@{}}
+\caption{Where eight exclusions of cycles use positivity and integrality. ``True in $\mathbf N^-$'' asks
+whether the exclusion holds for the negative integers; ``true for positive rational cycles'' asks whether
+it holds in $\mathbf N\cup O$ for every positive rational cycle $O$ above the verified range. Hercher's
+date is that of arXiv v1; the journal version is of 2023.}\label{tab:crossing}\\
+\toprule
+Source & Date & Theorem & Positivity used at & Integrality used at & True in $\mathbf N^-$? & True for positive rational cycles? & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Theorem & Positivity used at & Integrality used at & True in $\mathbf N^-$? & True for positive rational cycles? & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{steiner1977} & 1977 & no nontrivial cycle with one circuit & $0<\delta\ln2<1/x_{\min}$ & $x_{\min}=a2^m-1\ge2^m-1$, that is \eqref{eq:v2} & no: $-5$, word $110$ & no: $O'$, at \eqref{eq:v2} & \sR\\
+\cite{crandall1978}, Thms.~7.2--7.3 & 1978 & a nontrivial cycle has more than $17985$ odd elements & Lemmas~7.4--7.5: the factor $3+1/x_{\min}$, $x_{\min}>0$ & only $x_{\min}>10^9$, by verification; the divisibility of Cor.~7.1 is not used & no: $-1,-5,-17$ have $1,2,7$ & 7.2 yes; 7.3 no, at $x_{\min}>10^9$ & \sW\chk\\
+\cite{eliahou1993} & 1993 & a nontrivial cycle has at least $17087915$ elements & $\prod(3+1/x)=2^K$ & only the verified least element & no & the inequality yes; the bound no & \sR\\
+\cite{hh1997}, Thms.~3--4 & 1997 & length criteria for cycles & positive cycles in $\Zt$ & only the verified least element & no & the criteria yes; the bound no & \sW\chk\\
+\cite{brox2000}, Thm.~1.1 & 2000 & finitely many cycles $O$ of the map on $\Z$ with fewer than $2\log|O|$ odd steps followed by at least two halvings & none: the map is taken on $\Z$ & Lemmas~2.1, 3.1: $D$ divides certain positive integers attached to the cycle, so none is below $|D|$; Lemma~2.2: $|1/x|\le1$ & yes & no: circuits with $K-m\ge2$ & \sW\chk\\
+\cite{sdw2005}, Thm.~3(b) & 2005 & no nontrivial cycle with at most $68$ circuits & $D>0$ (\S2.2); Lemma~4: $0<\delta\ln2<\sum1/x_i$ & $a_i$ a positive integer, so $a_i\ge1$, that is \eqref{eq:v2}, in Lemmas~6--7; $X_0=301\cdot2^{50}$ in Cor.~5 & no: $-5$ and $-17$, with $1$ and $2$ circuits & no: $O'$, at \eqref{eq:v2} & \sW\chk\\
+\cite{hercher2023} & 2022 & no nontrivial cycle with at most $91$ circuits & Thm.~16 (product identity, AM--GM); Rem.~7 & Lemmas~8, 20: \eqref{eq:v2}; Lemmas~9, 11: merging with the integer $(n_i-1)/2$; Cors.~19, 29: least positive integer of a class; $X_0=704\cdot2^{60}$ & no: $-5$ and $-17$ & no: $O'$, at Lemma~8 & \sW\chk\\
+\cite{knight2026}, Thm.~5.4 & 2023-10-26 & for $m\ge2$ the high cycle is not integral & none in the argument; only $K=\lceil m\theta\rceil$ in the setting & $f(v_h)$, $f(v_h^R)$ integral, and $3f(v_h)-f(v_h^R)+1=2^{K-1}/D$, so $D\mid2^{K-1}$ & yes, except $-5$, where $D=-1$ & no & \sW\chk\\
+\end{longtable}
+\endgroup
+
+\paragraph{Which use neither.} None of the eight. Three of them prove an inequality between the length and
+the least element that uses positivity and not integrality: Crandall's Theorem~7.2, Eliahou's
+Theorem~2.1, and Halbeisen and Hungerb\"uhler's Theorem~3. Each becomes an exclusion only through the
+verified bound, and that is where integrality enters: a computation about positive integers. Two use
+integrality and not positivity: Brox's theorem and Knight's argument. Both fail for positive rational
+cycles. So no theorem in the table stays true in both controls.
+
+\paragraph{The shared step.} Steiner, Simons and de Weger, and Hercher use integrality at the same place:
+$t$ consecutive odd steps from $x$ force $x\equiv-1\pmod{2^t}$, and hence $x\ge2^t-1$. This is
+\eqref{eq:v2}. By Lemma~\ref{lem:v2}(a) it follows from positivity together with integrality at all odd
+primes. By Lemma~\ref{lem:v2}(d) and Theorem~\ref{thm:r58}, positivity together with integrality at any
+finite set of primes does not imply it. The circuit model fails exactly there once $m$ is large
+(Lemma~\ref{lem:v2}(d)). Knight's short proof of Steiner's theorem
+\cite[Thm.~3.4]{knight2026} uses that $(2^{K-m}-1)/D$ would be a positive integer, and shows with Ellison's
+bound that it is below $1$. This is the same inequality. Hercher uses integrality in two further ways:
+\begin{itemize}[nosep]
+\item through the merging of an orbit with the smaller positive integer $(n_i-1)/2$, which must exceed $X_0$;
+\item through the least positive integer of a class modulo $2^k$.
+\end{itemize}
+
+\paragraph{What the pooled model tests.} The model $M$ of Theorem~\ref{thm:pooledworld} satisfies
+\eqref{eq:v2}. The word of its extra cycle $O$ is primitive and has one circuit for each block, so $O$ has
+$L$ circuits. Choose $O$ with $L>91$, which Theorem~\ref{thm:block} allows, since $L$ tends to infinity
+along its words. Then the theorems of Steiner, of Simons and de Weger and of Hercher hold in $M$. So $M$
+does not test them; the circuit model does, and it fails at \eqref{eq:v2}. The choice matters. With
+$S=\emptyset$, $H=3$ and $\varepsilon=\frac12$, the cycle of the primitive word $(100)^4(101)^{33}$, at
+$(L,m)=(37,70)$, has properties (a)--(e) of Theorem~\ref{thm:block} and $37$ circuits; we computed this. In
+that model the conclusions of Simons and de Weger and of Hercher fail, but the cycle lies far below their
+verified bounds. We did not check whether the later lemmas of Simons and de Weger use integrality other than through
+\eqref{eq:v2}. So we cannot say whether a positive rational cycle with few circuits can satisfy
+\eqref{eq:v2} above the verified range. We found no source that asks this about rational cycles.
+
+\paragraph{Earlier readings.} Other sources make statements of the same kind.
+\begin{itemize}
+\item DeDeo~\cite[Prop.~3]{dedeo2026} (2026-07-20) says that the exclusions of Steiner, Simons and de
+Weger, and Hercher are computations at the archimedean place alone. The basis is an audit of the method of
+Simons and de Weger, in which integrality is used only through $x\ge X_0$, and Hercher is taken to follow
+the same scheme. The source labels this ``proved''. It is a reading of papers.
+\item Atlas~\cite{atlas2026} (commit date of the file 2026-09-23) says that these mechanisms combine
+positivity, integrality and a verification bound, and are limited to bounded complexity. This agrees with
+Table~\ref{tab:crossing}.
+\optsrc{\item The repository \cite{plasma2026} (card L116, public 2026-07-26) says that the upper bound of
+Simons and de Weger comes only from real admissibility, with sole integrality input $2^{k_i}\mid x_i+1$, and
+calls it sign-blind.}
+\end{itemize}
+\optsrc{The same repository (card L157) shows, cell by cell in $(K,m)$, that where $T_{-1}$ has a positive
+integral solution of the cycle equation, sign-blind data cannot give the exclusion for $T$.}
+
+\paragraph{Order of strength.} As stated, Hercher's theorem implies that of Simons and de Weger, which
+implies Steiner's. Eliahou's bound implies Crandall's Theorem~7.3: for a positive cycle with every element at
+least $1$, the identity $\prod(3+1/x)=2^K$ gives $K\le2m$, so Eliahou's length forces more than $5\cdot10^6$
+odd elements. This holds whether the length counts steps of $T$ or of the map without the halving after
+$3x+1$; we could not check which. Halbeisen and Hungerb\"uhler
+present their bounds as an improvement of Eliahou's; we did not compare the constants. Brox's theorem and
+Knight's are incomparable with the others and with each other. Through their arguments, the three theorems
+on circuits share the step \eqref{eq:v2}.
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item DeDeo's audit \cite[Prop.~3]{dedeo2026} does not fit the 2005 paper. There Lemma~7 estimates
+$a_i\ge1$, which is \eqref{eq:v2} and not a bound $x\ge X_0$. DeDeo read the later version, which we did
+not check.
+\item Knight's Theorem~5.4 \cite{knight2026} says ``no high cycle'', which fails at $m=1$ ($\{1,2\}$,
+$D=1$). The proof is for $m\ge2$.
+\item Crandall \cite[Cor.~7.1]{crandall1978} states only that $D$ ``must divide'' the right side of the
+cycle equation. Theorem~7.2 does not use this.
+\item Simons and de Weger note \cite[footnote~2]{sdw2005} that rational $a_i$ give cycles of $T_q$. Their
+statements are for positive integers and do not discuss negative cycles.
+\optsrc{\item The description of the upper bound of Simons and de Weger as sign-blind in \cite{plasma2026}
+does not fit: their Lemma~4 needs $\delta>0$, and their integrality input enters as $a_i\ge1$, which uses
+the sign.}
+\item Hercher takes the upper bound $K<1.4784\,k\,\theta^k$ for a cycle with $k$ circuits from the 2010
+version of \cite{sdw2005}, which we did not check.
+\end{itemize}

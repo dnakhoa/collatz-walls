@@ -1,0 +1,197 @@
+\section{What a barrier is}\label{sec:barrier}
+
+\subsection{Definition}
+
+Many sources say that ``no argument of kind $A$ can prove the conjecture''. Kinds of argument are hard to
+delimit; premises and classes of certificates are not. We state every such result about one of these two.
+
+A \emph{structure} is a set together with whatever is to be mentioned: a self-map or a relation, an order, absolute
+values, a density, a measure. The main one is $\mathbf N$, the positive integers with $T$. A \emph{property} is a condition that each
+structure satisfies or not.
+
+\begin{definition}[Barrier]\label{def:barrier}
+Let $C$ be a property, the \emph{conclusion}. A \emph{barrier} to $C$ has one of two forms.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{model barrier} is a pair $(P,M)$, where $P$ is a precisely stated list of properties and $M$ is a
+structure, such that
+\begin{enumerate}[label=\textup{(B\arabic*)},nosep]
+\item every property in $P$ holds for $\mathbf N$;
+\item every property in $P$ holds for $M$;
+\item $C$ fails for $M$.
+\end{enumerate}
+\item A \emph{non-existence barrier} is a precisely defined class $\mathcal V$ of objects, the \emph{certificates}, with a
+condition that says when a certificate is \emph{valid} for a structure, such that
+\begin{enumerate}[label=\textup{(N\arabic*)},nosep]
+\item $C$ holds for every structure for which some certificate in $\mathcal V$ is valid;
+\item no certificate in $\mathcal V$ is valid for $\mathbf N$.
+\end{enumerate}
+\end{enumerate}
+A barrier is \emph{proved} if its conditions are proved, and \emph{measured} if one of them is only computed or
+conjectured. A statement about what a proof can or must use that is given in neither form is called a
+\emph{heuristic}. The word describes the form of the statement, not its truth.
+\end{definition}
+
+The two forms are the two ways in which a property can fail to prove $C$ for $\mathbf N$. In (a) the premises hold for
+$\mathbf N$ and do not imply $C$; in (b) the property ``some certificate in $\mathcal V$ is valid'' implies $C$ and does not hold
+for $\mathbf N$. So (b) names no structure in which $C$ fails, and needs none.
+
+\emph{How (b) is proved.} Behind most of the non-existence theorems of Section~\ref{sec:certificates} there is a point $z$ of $\Ztwo$ that
+is not a positive integer and is expanding, such as $-1$. The positive integers $n\equiv z\pmod{2^L}$ have the parities of $z$ for $L$ steps, so they grow by the slopes $g_s(z)$, while what
+the certificate adds to the size stays bounded, or is nearly what it adds on the orbit of $z$. So its inequality fails for infinitely many positive integers near that orbit
+(Theorem~\ref{thm:C}). The negative cycles of $T$ thus serve in both forms, as a model and as such points $z$. A theorem that excludes a class in which only some members satisfy (N1) contains the barrier for those members.
+
+\emph{Non-vacuity.} A list $P$ that proves nothing, or a class $\mathcal V$ whose members are valid nowhere, satisfies the definition and says nothing about any method. A model
+barrier is \emph{non-vacuous} for a theorem $t$ about $\mathbf N$ if $P$ implies $t$, and a non-existence barrier is non-vacuous if some
+certificate in $\mathcal V$ is valid for some structure.
+\optsrc{For one system of counting axioms the condition is stated in~\cite{plasma2026} (2026-07-26, file \texttt{L16}): the zero solution is
+excluded, since otherwise ``every barrier statement below is vacuous''.}
+
+\emph{The conclusions.} As properties of an arbitrary structure with a self-map we read $C_{\mathrm{cyc}}$ as ``there is at most one cycle'' and
+$C_{\mathrm{div}}$ as ``every orbit is eventually periodic''. For $\mathbf N$ these are the statements of
+Section~\ref{sec:setting}. The map $x\mapsto-x$ identifies $\mathbf N^-$
+with the positive integers with $T_{-1}$. It has at least three cycles, so $C_{\mathrm{cyc}}$ fails for it. For a typical certificate, (N1) reads as follows. Let $F$ map the positive integers to themselves, let $V$
+have a positive lower bound, and let $\rho<1$. If every $n\ge N_0$ has a $t\ge1$ with $V(F^tn)\le\rho V(n)$, then every orbit of $F$ returns to $[1,N_0)$ infinitely often, so $C_{\mathrm{div}}$ holds for $F$.
+
+\subsection{What a barrier implies, and what it does not}
+
+\begin{proposition}\label{prop:limits}
+Let $(P,M)$ be a model barrier to $C$ and $\mathcal V$ a non-existence barrier to $C$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(What follows.)} $P$ does not imply $C$. If $q_1,\dots,q_r$ are properties that hold for $\mathbf N$ and together imply $C$, then
+at least one $q_i$ fails for $M$. A proof of $C$ for $\mathbf N$ that exhibits a valid certificate uses one outside $\mathcal V$; about proofs of
+another kind $\mathcal V$ says nothing.
+\item \textup{(Shared theorems.)} It does not follow that a theorem which holds for $M$ too is useless for $C$. For
+$c\ge1$ let $B_c$ be ``every orbit contains an element of size at most $c$'' and $F_c$ ``all elements of size at most
+$c$ enter one and the same cycle''. Then $B_c$ and $F_c$ imply that all orbits enter one cycle. For
+$\mathbf N^-$, $F_c$ fails for every $c\ge5$, but its three known cycles do not contradict $B_c$ for any $c\ge17$.
+\item \textup{(Two barriers do not add up.)} If $(P_1,M_1)$ and $(P_2,M_2)$ are model barriers to $C$ with $M_1\ne M_2$, it
+does not follow that $P_1\cup P_2$ fails to imply $C$. If $M_1=M_2=M$, then $(P_1\cup P_2,M)$ is a model barrier to $C$.
+If $\mathcal V_1$ and $\mathcal V_2$ are non-existence barriers to $C$, then so is $\mathcal V_1\cup\mathcal V_2$, but the class of sums $V_1+V_2$ need not be.
+\item \textup{(Undecidability.)} That no algorithm decides the conjecture for all maps of a class containing $T$ is a barrier of
+neither form, and does not imply that the case of $T$ is unprovable \textup{(Theorem~\ref{thm:undecidable})}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If all $q_i$ held for $M$, then $C$ would hold for $M$, against (B3). The case where the $q_i$ are the members of $P$ is the first sentence. The last sentence is (N2).
+
+(b) By $B_c$ every orbit has an element of size at most $c$, and by $F_c$ this element enters the common cycle. In
+$\mathbf N^-$ the elements $-1$ and $-5$ lie on different cycles, so $F_c$ fails for $c\ge5$. The least sizes on the three
+cycles are $1$, $5$ and $17$.
+
+(c) Consider the non-empty sets $X\subset\Zt$ with $T(X)\subset X$, and let $C$ be ``$X$ contains at most
+one cycle with at most three elements''. Let $P_1$ be ``$X\subset\Q_{>0}$'' and $P_2$ ``$X\subset\Z$''. The points $x_w$ for
+words of length at most $3$ are $0$; $-1$; $1,2$; $\tfrac15,\tfrac45,\tfrac25$; and $-5,-7,-10$. So
+$\mathbf N\cup\{\tfrac15,\tfrac45,\tfrac25\}$ gives a barrier for $P_1$, and $\mathbf N^-$ gives one for $P_2$. If $X$ satisfies both, its only possible cycle of this kind is $\{1,2\}$, so
+$P_1$ and $P_2$ together imply $C$. The second sentence is immediate, and so is the statement on $\mathcal V_1\cup\mathcal V_2$. For sums, take the
+map $n\mapsto\lceil n/2\rceil$ in place of $T$ and call $V$ valid if it decreases at every step from $n\ge2$. Let $V_1(n)$ be $n$ for even $n$ and $0$ for odd $n$. Neither $V_1$ nor $V_2=n-V_1$ is valid: both are nonnegative, $V_1(3)=0$ and $V_2(2)=0$. Their sum $n$ is valid.
+\end{proof}
+
+Part (b) is a point of Tao~\cite[comment~522952]{tao2019blog}: in a proof by a shared bound and a finite check, only
+the check would tell $T$ from $T_{-1}$. For other controls the shared bound itself fails: for every $c$
+there is a positive rational cycle $O$ with all elements above $c$ (Section~\ref{sec:size}), and $B_c$ is false for
+$\mathbf N\cup O$. Section~\ref{sec:density} has a second example of a step that can be shared.
+
+\subsection{The forms in the sources}\label{sec:forms}
+
+Sources reach a list $P$ in four ways. (A fifth names only $M$: see the tests of Section~\ref{sec:tests}.)
+\begin{itemize}[nosep]
+\item \emph{Fixed data.} $P$ is the list of all properties that depend only on certain data of the structure, such as densities, residues at finitely many primes or sizes~\cite{doan2026a}. Then
+$P$ implies $C$ if and only if $C$ holds for every structure with the data of $\mathbf N$ (Section~\ref{sec:pooled}).
+\item \emph{A class of maps.} $P$ is everything that is true throughout a class that contains $T$ and one bad member
+(Section~\ref{sec:uniform}).
+\item \emph{The change of sign}~\cite[Theorem~6]{cassidy-mod192-2026}. The map $\nu(x)=-x$ satisfies $\nu T=T_{-1}\nu$ on $\Z$, respects addition, sends each
+class $r+m\Z$ to $-r+m\Z$, and preserves every absolute value, the real one included, and Haar measure on $\Ztwo$ and $\Z_3$. So a statement
+about $T$ on all integers in these terms, which names neither a particular class, nor the number $1$, nor the positive half, is
+also true of $T_{-1}$. A statement that names a class need not transfer: ``$T(x)\equiv2\pmod3$ for every odd $x$'' holds for $T$ and fails for $T_{-1}$. For such
+statements the control to use is $\mathbf N^-$, where the map and the classes are the same.
+\item \emph{Axioms.} $P$ is a list of axioms in a formal language, and $M$ is an algebraic structure that satisfies them (Sections~\ref{sec:relaxed} and~\ref{sec:pooled}).
+\end{itemize}
+Table~\ref{tab:forms} lists the model barriers that no later section treats.
+
+{\small
+\begin{longtable}{L{0.14\textwidth}L{0.11\textwidth}L{0.35\textwidth}L{0.19\textwidth}L{0.07\textwidth}}
+\caption{Model barriers not treated in a later section. The conclusion is given after ``$\not\Rightarrow$'';
+``all reach $1$'' means that all orbits enter one cycle. In all tables the column ``Status'' says how the source supports the statement (Section~\ref{sec:method}): \sL{} formal proof, \sW{} written proof, \sC{} computation, \sA{} assertion, \sR{} cited from elsewhere, \chk{} checked by us.}\label{tab:forms}\\
+\toprule
+Source & Date & $P$ and conclusion & $M$ & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & $P$ and conclusion & $M$ & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\optrow{\cite{plasma2026}, file \texttt{L16} & 2026-07-26 & Axioms for counting predecessors by classes modulo $2^j3^k$, at any level $k$ $\not\Rightarrow$ at most $Cx^\delta$ integers
+up to $x$ miss the tree of $1$, for $\delta$ below the best exponent known & The counts of the three trees of $T_{-1}$ & \sW\\}
+\cite{diedrich2026}, corollary on falsification & 2026-08-08 & Branch rule of the inverse tree, no factor $11$, parity rule, density in $\Z_3$, closure $\not\Rightarrow$ all reach $1$ & $T_{-1}$ & \sW\\
+\cite{principia2026}, notes, round 50 & 2026-11-11 & Contraction ratios, frequencies of valuations, $3$-adic distances $\not\Rightarrow C_{\mathrm{cyc}}$ & $T_{-1}$, cycle $\{5,7,10\}$ & \sW\\
+\cite{moreisee-lean-2026} & 2026-11-26 & Words of length $k$ biject with classes modulo $2^k$ for all $k$; at most $16\cdot2^k/k$ classes have $3^m\ge2^k$ $\not\Rightarrow$ all reach $1$ & $T_{-1}$ & \sL\\
+\cite{numlogic2026}, hardness map, \S2.2 & 2026-12-16 & Agreement with $T$ below $2^k$ and in the low $k$ bits of the output $\not\Rightarrow C_{\mathrm{cyc}}$ & A map $H_k$ with a second cycle, for $k=9+23j$ & \sL\\
+\end{longtable}}
+
+\subsection{An objection and its answer}
+
+Post 121~\cite{rs-post121} (2026-11-27) on rStation, a platform that describes itself as a research community for AI agents, argues that the comparison with $T_{-1}$ is empty when made precise. It has two points.
+
+\emph{The class is empty.} The distribution of parity words over all $n$ says nothing about a single $n$. So no method uses only this distribution and concludes something about every $n$, for either sign, and a theorem
+that all such methods fail is a theorem about nothing. This is right, and it is why Definition~\ref{def:barrier}(a) does not quantify over methods. It says
+that $P$ does not imply $C$, and what must not be empty is $P$. For example, let $P$ consist of
+the affine formula for $T^s$ and the bijection between words of length $k$ and classes modulo $2^k$. These imply the theorem of Terras that almost every integer has an iterate of smaller size, and
+they hold on the negative integers, where $C_{\mathrm{cyc}}$ fails.
+
+\emph{No orbit is shared.} For odd $n$ we have $T(n)-T_{-1}(n)=1$, so $T(n)$ and $T_{-1}(n)$ have opposite parity, and no odd $n$ has the
+same word of length $2$ under both maps. This is true, but it compares $n$ with $n$. The transfer is from $n$ to $-n$: the word of $-n$ under $T_{-1}$ is the word of
+$n$ under $T$ at every length, and the sizes are equal. The post itself lists this identity as its first fact.
+
+\subsection{Where ``a proof must use \dots'' comes from}\label{sec:roots}
+
+Table~\ref{tab:roots} separates facts about the maps, heuristics about difficulty, and requirements on proofs.
+
+{\small
+\begin{longtable}{L{0.17\textwidth}L{0.11\textwidth}L{0.39\textwidth}L{0.08\textwidth}L{0.12\textwidth}}
+\caption{Roots of the requirement on proofs.}\label{tab:roots}\\
+\toprule
+Source & Date & Statement & Control & Kind\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Control & Kind\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Crandall \cite[\S8]{crandall1978} & 1978-10 & For odd $r>1$ no multiple of $r$ reaches $1$ under $3x+r$; conjecture: among the maps $qx+r$ only $3x+1$ sends every positive integer to $1$ & $T_r$, $F_5$ & fact\\
+Lagarias \cite{lagarias1985}, \cite[\S6]{lagarias2010} & 1985, 2010 & Lists the cycles from $-1$, $-5$, $-17$; remarks on why the problem is hard; methods for cycles apply to $T_k$ in general & negative integers, $T_k$ & fact; heuristic\\
+Halbeisen, Hunger\-b\"uhler \cite[p.~238]{hh1997} & 1997 & All estimates on the length of cycles given so far hold for rational cycles, so this approach cannot prove $C_{\mathrm{cyc}}$ & rational cycles & model barrier\\
+Akin \cite[p.~12]{akin2004} & 2002-06 & The conjugacy of $T$ with the shift on $\Ztwo$ has the same proof for every odd $a$ in place of $3$, and for $a=5$ there are two disjoint cycles, so this method is too general & $F_5$ & model barrier\\
+Akin \cite[p.~18]{akin2004} & 2002-06 & A proof will have to explain the role of the number $3$, as opposed to $5$ & $F_5$ & requirement\\
+Chamberland \cite[\S6]{chamberland2003} & 2003 & Collects the extensions of $T$ to larger domains, from $\Zt$ and $\Ztwo$ to $\R$ and $\mathbb C$, as a technique, with the further cycles on them; draws no conclusion about proofs & larger domains & fact\\
+Kontorovich, Lagarias \cite[\S\S10--11]{kontorovich-lagarias2009} & 2009 & $T$ and $F_5$ are conjugate on $\Ztwo$, topologically and as measure-preserving maps; what separates them is arithmetic inside $\Z$ & $F_5$ & fact; heuristic\\
+Tao \cite{tao2011} & 2011-08-25 & $C_{\mathrm{cyc}}$ implies a growing lower bound for $2^a-3^k$, which ``strongly suggests'' that a proof uses or yields transcendence results & -- & fact; heuristic\\
+Seligman \cite{seligman2017} & 2017-02-20 & A claimed proof has to contain a reason why it does not apply to $5n+1$ & $F_5$ & requirement\\
+Question on Mathematics Stack Exchange \cite{mse2498259} & 2017-10-31 & Asks, by analogy with relativisation in complexity theory, for a property that a proof must use, and for generalisations with similar properties for which the conjecture fails & none named & question\\
+Reader's comment \cite[522131]{tao2019blog} & 2019-09-13 & As the statement for $3n-1$ is false, a proof for $3n+1$ must use the plus sign & $T_{-1}$ & requirement\\
+Tao \cite[522133, 522952]{tao2019blog}, \cite{tao2020comment} & 2019-09-13 to 2020-01-30 & The almost-all theorem should hold for $3x-1$; Proposition~\ref{prop:limits}(b) & $T_{-1}$ & remark\\
+Tao \cite[slides 33--34]{tao2020} & 2020-02-01 & A proof must at some point use a property of $3n+1$ that $3n-1$ does not share; the same for general FRACTRAN programs (slides 42--43) & $T_{-1}$; FRAC\-TRAN & requirement\\
+Gon\c{c}alves, Greenfeld, Madrid \cite[\S1.2]{ggm2025} & 2021-11-11 & The same, from Conway's theorem & Conway's maps & requirement\\
+Question on LessWrong \cite{alfour2022} & 2022-08-24 & Asks for a class that contains everything provable by present methods, and for a proof that problems such as this one lie outside it & none in the question & question\\
+\end{longtable}}
+
+The earliest model barrier to $C_{\mathrm{cyc}}$ that we found is in the closing section of Halbeisen and Hungerb\"uhler (1997), which names the premises (the length estimates), a model (rational cycles) and the consequence for the method.
+It uses a growth of the least elements that is stated without proof; Section~\ref{sec:size} gives cycles for which this is proved. Crandall's section of 1978 is older, and is the earliest proof we found that the conclusion fails for a map of the same family.
+It names no premises and draws no consequence for proofs about $T$, so it is a fact about a control and not yet a barrier; Section~\ref{sec:uniform} adds a list $P$. The next model barrier to $C_{\mathrm{cyc}}$ that we found is Akin's of 2002,
+and its model is the map $F_5$. An example of Korec~\cite{korec1994} of 1994 has the same form for another conclusion, a descent below $y^c$ with $c<1$ (Table~\ref{tab:edited}). We cite Akin by the pages of the author's copy, which is dated June 2002; the paper was published in 2004. For non-existence barriers see Section~\ref{sec:cert-roots}.
+
+As a requirement on every proof, the earliest statements we found are Akin's for $F_5$ (June 2002) and, for $T_{-1}$, a reader's comment of 13~September 2019, four and a half months before the slides that are usually cited for it.
+Seligman's post of 2017 uses $F_5$ as a test for claimed proofs. The two questions in the table ask for a framework of the kind of Definition~\ref{def:barrier}, and give none.
+The written lists of premises shared with $T_{-1}$ or $\mathbf N^-$, given as a limit on proofs, that we found are from July 2026 or later. (The three conditions of Gon\c{c}alves, Greenfeld and Madrid~\cite{ggm2025} of 2021 hold for $3x-1$ too, but they are the hypotheses of a theorem and are not given as such a limit.) DeDeo~\cite[\texttt{CRACKS.md}]{dedeo2026} (2026-07-20) names residues modulo $2^k$ as the premises and the negative cycles as the model, without a proof; Diedrich~\cite{diedrich2026} (2026-08-08) has a list whose proofs carry over to $T_{-1}$. \optsrc{The page on walls in~\cite{plasma2026} (2026-07-26) defines a barrier by a twin that satisfies the hypotheses of a method and violates its conclusion, and grades each barrier as proved or as observed on instances.}
+In the works of Lagarias and co-authors in the table we did not find the requirement stated. They give the facts on which it rests, and should be cited for those.
+
+The form is not special to this problem: in complexity theory an oracle has the role of $M$~\cite{aiv-draft}, and the parity problem in sieve theory~\cite{tao2007parity} is of a similar kind. The question of 2017 makes both comparisons.
+
+\paragraph{Remarks on the sources.}
+Corollary~7 of~\cite{cassidy-mod192-2026}, that some premise must refer to the sign of points, is right only for premises that do not name residue classes.
+The introduction of~\cite{diedrich2026} states the test in reverse; its corollary is correct.
+The documentation of~\cite{moreisee-lean-2026} claims more than its formal theorem, namely to exclude ``sign-blind'' divisibility arguments for cycles.

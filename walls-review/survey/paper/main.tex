@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\input{numbers}
+% \optsourcesfalse   % uncomment to build the variant without the optional source
+
+\title{What a proof of the Collatz conjecture must get past:\\ a survey of barrier results}
+\author{Ngoc Anh Khoa Doan}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+\input{s00-abstract}
+\tableofcontents
+\input{s01-intro}
+\input{s02-setting}
+\input{s03-barrier}
+\input{s03b-walls}
+\input{s04-method}
+\input{s05-density}
+\input{s06-local}
+\input{s07-size}
+\input{s08-counting}
+\input{s09-certificates}
+\input{s10-uniform}
+\input{s10b-relaxed}
+\input{s11-pooled}
+\input{s12-crossing}
+\input{s13-divergence}
+\input{s14-tests}
+\input{s14b-census}
+\input{s14c-independence}
+\input{s15-gaps}
+\input{s16-corrections}
+\FloatBarrier
+\appendix
+\section{The sources}\label{app:sources}
+Each source with the date it was first public and the kinds of statement we took from
+it (W1 density, W2 local data, W3 size, W4 counting, W5 certificates; the other kinds are those of
+Sections~\ref{sec:barrier} and \ref{sec:uniform}--\ref{sec:census}). Dates of repositories are commit dates. The version of each source that we read is recorded in the data
+files that accompany this paper.
+\input{app-sources}
+\input{app-certificates}
+\input{app-density}
+\section*{AI Disclosure Statement}
+Generative AI tools were used as assistants to search the literature, read the sources and extract their statements,
+construct the definitions, theorems and proofs, recompute the numerical witnesses, and draft the manuscript and its tables.
+The extracted statements were compared with their sources a second time, the proofs were checked line by line in a
+separate pass, and every table of sources is generated from the records that accompany the paper
+(Section~\ref{sec:method}). The author takes full responsibility for the content of the paper, including all claims, proofs,
+results and references.
+
+\bibliographystyle{plain}
+\bibliography{refs,extra}
+\end{document}

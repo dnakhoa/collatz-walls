@@ -1,0 +1,99 @@
+\section{Proofs for Section~\ref{sec:density}}\label{app:density}
+
+\begin{proof}[Proof of Proposition~\ref{prop:box}]
+(i) The argument of Terras and Everett applies to $T_d$ without change: the first $k$ parities of $n$ under $T_d$
+depend only on $n\bmod2^k$, and every word $w$ of length $k$ comes from exactly one class modulo $2^k$. For $n$ in
+that class and $1\le j\le k$, induction on $j$ gives
+\[ T_d^j(n)=\frac{3^{m_j}n+d\,c_j}{2^j},\qquad c_j=\sum_{l=1}^{m_j}3^{m_j-l}2^{i_l}, \]
+where $m_j$ is the number of odd letters among the first $j$ letters of $w$ and $i_1<\dots<i_{m_j}$ are their
+positions, counted from $0$. So $c_j\ge0$ depends only on $w$, and $c_j>0$ if $m_j\ge1$. Fix $w$ and its class.
+
+If $3^{m_j}<2^j$ for some $j\le k$: for $d\ge1$, $T_d^j(n)<n$ if and only if $n(2^j-3^{m_j})>d\,c_j$, which holds for
+all but finitely many $n$ in the class; for $d=-1$, $T_d^j(n)\le3^{m_j}n/2^j<n$ for every $n\ge1$. So $\sigma_d(n)\le
+k$ for all but finitely many $n$ in the class.
+
+If $3^{m_j}>2^j$ for every $j\le k$, that is, if $w$ is one of the $N_k$ counted words: for $d\ge1$,
+$T_d^j(n)\ge3^{m_j}n/2^j>n$ for every $j\le k$, so $\sigma_d(n)>k$ on the whole class; for $d=-1$, $T_d^j(n)\ge n$ if
+and only if $n(3^{m_j}-2^j)\ge c_j$, which holds for all but finitely many $n$.
+
+So, apart from finitely many $n$ depending on $k$ and $d$, the set $\{\sigma_d>k\}$ is the union of the $N_k$ classes
+of counted words. This gives the count. For the bound, a counted word has $m_k>pk$ odd letters, since
+$3^{m_k}>2^k$. As $p>1/2$, the function $t\mapsto p^t(1-p)^{k-t}$ is increasing, and its value at $t=pk$ is
+$2^{-kh(p)}$. Hence
+\[ 1\ \ge\sum_{i>pk}\binom ki p^i(1-p)^{k-i}\ \ge\ 2^{-kh(p)}\sum_{i>pk}\binom ki\ \ge\ 2^{-kh(p)}N_k, \]
+so $N_k2^{-k}\le2^{-\eta k}$. The set $\{\sigma_d=\infty\}$ lies in $\{\sigma_d>k\}$ for every $k$, so its upper
+density is $0$.
+
+(ii) Take $d=1$. If a class modulo $2^k$ meets $\mathcal S$, its word is counted. Conversely, let $w$ be counted, and
+let $x\in\Ztwo$ be the point whose parity word is $w$ followed by odd letters only; it exists and is unique because
+the classes of its prefixes are nested, their diameters tend to $0$, and $\Ztwo$ is complete. For $j>k$,
+$m_j(x)=m_k+(j-k)>pk+p(j-k)=pj$, so $g_j(x)>1$; for $j\le k$ this is the condition on $w$. So $x\in\mathcal S$, and
+$x$ lies in the class of $w$. A set of diameter at most $2^{-k}$ in $\Ztwo$ lies in one class modulo $2^k$, and each
+class has diameter $2^{-k}$; this gives the covering number. The scales $2^{-k}$ suffice for the box dimensions.
+
+(iii) By~(i) the density is $N_k2^{-k}$, and by~(ii) $\dB\,\mathcal S\le h(p)$ holds if and only if for every
+$\varepsilon>0$ we have $N_k\le2^{(h(p)+\varepsilon)k}$ for all large $k$, that is, $N_k2^{-k}\le2^{-(\eta-\varepsilon)k}$.
+The second equivalence is the same with $\liminf$ and the reverse inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:thmF}]
+Let $k=\lceil\log_2x\rceil$, let $n\le x$ have $\sigma_d(n)=\infty$, and let $w$ be its word of length $k$, with the
+notation of the previous proof. If $w$ is counted, $n$ lies in one of $N_k$ classes modulo $2^k$, each of which has
+one element in $[1,2^k]$. Since $N_k\le2^{h(p)k}\le2^{h(p)}x^{h(p)}$, there are at most $2^{h(p)}x^{1-\eta}$ such $n$.
+
+Otherwise let $j\le k$ be the least index with $3^{m_j}<2^j$, and put $m=m_j$. For $d=-1$, $T_d^j(n)\le3^mn/2^j<n$,
+which contradicts $\sigma_d(n)=\infty$, so this case does not occur. Let $d\ge1$. Then $T_d^j(n)\ge n$, that is,
+$n(2^j-3^m)\le d\,c_j$. The prefix of length $i_l$ has $l-1$ odd letters, and $i_l<j$; so by the choice of $j$ we have
+$2^{i_l}<3^{l-1}$ if $i_l\ge1$, and $2^{i_l}=3^{l-1}=1$ if $i_l=0$. Hence each term of $c_j$ is at most $3^{m-1}$, and
+$c_j\le m\,3^{m-1}$. A lower bound of Baker type, $2^j-3^m\ge c\,3^mj^{-C}$ whenever $2^j>3^m$, with absolute constants
+$c,C>0$ (Rhin~\cite{rhin1987} gives $C=13.3$), then gives $n\le d\,m\,j^C/(3c)\le d\,k^{C+1}/(3c)$. So at most
+$d\,k^{C+1}/(3c)$ integers $n\le x$ fall in this case, and $k^{C+1}=O(x^{1-\eta})$. The two cases give the bound.
+\end{proof}
+
+For $x=2^{18}$ the second case of this proof occurs for no $n$ when $d=-1$, only for $n=1$ when $d=1$, and for $5$,
+$3$ and $12$ integers, the largest being $23$, $7$ and $101$, when $d=5$, $7$ and $101$.
+
+\begin{lemma}\label{lem:count}
+For $k\ge1$ let $m$ be the least integer with $3^m>2^k$. Then $\frac1k\binom km\le N_k\le2^{h(p)k}$. So
+$k^{-1}\log_2N_k\to h(p)=1-\eta$.
+\end{lemma}
+
+\begin{proof}
+The upper bound is in the proof of Proposition~\ref{prop:box}(i). For the lower bound take a word of length $k$ with $m$ odd
+letters, let $m_j$ be the number of odd letters among the first $j$, and put $s_j=m_j\ln3-j\ln2$. The numbers
+$s_0,\dots,s_{k-1}$ are different, since $3^a\ne2^b$ unless $a=b=0$, and $s_k>0=s_0$. Let $s_i$ be the least of $s_0,\dots,s_{k-1}$. The
+rotation of the word that starts after its first $i$ letters has the prefix sums $s_j-s_i$ for $i<j\le k$ and
+$s_k+s_j-s_i$ for $1\le j\le i$. All are positive, so all prefix slopes of the rotation are greater than $1$. A word has at
+most $k$ rotations, so $N_k\ge\frac1k\binom km$. Since $m/k\to p$, the limit follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exponent}]
+(a) Let $m$ be the least element of an orbit; for $m=1$ there is nothing to prove. Let $m\ge2$. Then $\operatorname{Col}_{\min}(m)=m>m-1$, and the bound with $X=m$ and
+$y=m-1$ gives $1\le Q\,m\,(m-1)^{-\alpha}\le2Q(m-1)^{1-\alpha}$, so $m\le1+(2Q)^{1/(\alpha-1)}$. This holds for every tail of
+an orbit. So the orbit has infinitely many terms in a finite set, takes one value twice, and is eventually periodic.
+
+(b) Let $M=\max O$. A point of $O$ with $\operatorname{Col}_{\min}>y$ exists only for $y<M$, and then $y^{-\alpha}>M^{-\alpha}$. So
+the points of $O$ add at most $|O|\,M^\alpha\,X\,y^{-\alpha}$ to the count. Let $f$ be a sparse edit as stated. The count for
+$f$ is $0$ if $y\ge X$, since $\operatorname{Col}_{\min}(n)\le n$. Let $y<X$. Outside $A_f$ the orbits under $f$ and $T$ are the
+same, so the count for $f$ exceeds that for $T$ by at most
+$|A_f\cap[1,X]|\le\log_2(X+1)\,(1+\log_2X)\le Q''X^{1-\alpha}\le Q''X\,y^{-\alpha}$, where $Q''$ depends only on $\alpha<1$.
+
+The hypothesis $\alpha<1$ is needed for the sparse edits. In the construction of Theorem~\ref{thm:thinedit}(c) the next
+changed point $s_{i+1}$ is any large enough element of a residue class whose modulus depends only on $i$. So with
+$g(X)=\lfloor\log_2(X+1)\rfloor$ we can choose for every $r\ge0$ a $y_r$ and place $2^r$ changed points in $(y_r,2y_r]$. The
+orbit of a changed point under $f$ increases, so the count for $X=2y_r$ and $y=y_r$ is at least $2^r$, while $\alpha=1$ allows
+only $2Q'$. If instead $s_{i+1}\ge2s_i$ for all $i$, then the least element of the orbit of a start in $A_f$ is one of the
+$s_i$. With $L=\lfloor\log_2(X/y)\rfloor$, the $i$-th changed point greater than $y$, counted from $i=0$, is greater than
+$2^iy$ and has at most $L+1-i$ multiples by powers of $2$ up to $X$. This gives at most $\sum_{i=0}^{L}(L+1-i)=\frac12(L+1)(L+2)\le\frac32\,2^L\le\frac32X/y$ starts. So for such $f$ the bound holds with $Q'=Q+\frac32$ for
+every $\alpha\le1$.
+
+(c) Let $J(2^{k+1})\le k+m_k$ with $m_k\ge0$ and $m_k/k\to0$. Let first $d\ge1$, and take $X=2^{k+1}$ and
+$y=2^{k-m_k}$, with $k$ so large that $y\ge1$. Each of the $N_k$ counted words of length $k$ is the word under $T_d$ of exactly one $n$ with
+$2^k<n\le2^{k+1}$, and $n>y$. For this $n$ and $1\le j\le k$ the slope of $T_d^j$ at $n$ is greater than $1$ and the additive
+term is not negative, so $T_d^j(n)>n>2^k$. Each later step at most halves, so $T_d^j(n)>2^{k-m_k}=y$ for $j\le k+m_k$. Hence the
+count is at least $N_k=2^{(1-\eta+o(1))k}$, by Lemma~\ref{lem:count}. The bound would be
+$Q\,2^{k+1-\alpha(k-m_k)}=2^{(1-\alpha+o(1))k}$, which is smaller for large $k$, since $\alpha>\eta$.
+For $d=-1$ we have $T_{-1}^j(n)=(3^{m_j}n-c_j)/2^j$ with $c_j=\sum_l3^{m_j-l}2^{i_l}$, in the notation of the proof of
+Proposition~\ref{prop:box}. Since $2^{i_l}\le3^{l-1}$, we have $c_j\le\frac k3\,3^{m_j}$, so $T_{-1}^j(n)>n-\frac k3>2^{k-1}$ for
+$j\le k$ and large $k$. The rest of the proof is the same with $y=2^{k-1-m_k}$.
+\end{proof}

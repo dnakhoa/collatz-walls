@@ -1,0 +1,329 @@
+\section{Pooled barriers}\label{sec:pooled}
+
+A pooled barrier is a single model that matches $\mathbf N$ in several kinds of data at once. Separate
+barriers with different models do not add up (Proposition~\ref{prop:limits}(c)). Barriers with one model
+do. So the question for each source is what its one model matches, and what it does not. This section
+also gives one model that matches $\mathbf N$ in the data of Sections~\ref{sec:local} and~\ref{sec:size}
+and in the inequality at which three classical cycle theorems use integrality (Section~\ref{sec:crossing}).
+
+\subsection{What the sources pool}
+
+Table~\ref{tab:pooled} lists the sources. The column ``Form'' refers to Definition~\ref{def:barrier}. In a row of
+form~(a) the third column gives the premises, which hold for $\mathbf N$ and for the model, and
+$C_{\mathrm{cyc}}$ fails for the model.
+\optsrc{Two rows are of neither form: they name no structure with a second cycle, and are marked as heuristics.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{2.7cm}L{1.6cm}L{5.8cm}L{1.35cm}L{2.5cm}L{0.8cm}@{}}
+\caption{Pooled statements. The form is that of Definition~\ref{def:barrier}.}\label{tab:pooled}\\
+\toprule
+Source & Date & What is pooled & Form & Model & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & What is pooled & Form & Model & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\optrow{\cite{plasma2026}, L118 & 2026-07-26 & the run conditions of a circuit pattern, without closure, are one class modulo $2^K$, realised by integer segments; layers couple only through $D\mid c(w)$ & heuristic & none (integer orbit segments, no cycle) & \sW\\}
+\cite{cassidy-mod192-2026}, Thm.~6, Cor.~7; also \cite{atlas2026} & 2026-09-24 & statements about $T$ on $\Z$ in terms of addition, congruences, inverse branches, Haar measure and all absolute values, that name neither a particular residue class, nor the number $1$, nor the positive half; $x\mapsto-x$ carries them to $T_{-1}$ & (a) & $T_{-1}$ on the positive integers & \sW\\
+\cite{thomson2026}, vol.~4, Cor.~4.5 & 2026-12-07 & first-order statements in $(T,+,\cdot,<,0,1)$ true in both $\mathbf N$ and the model & (a) & positive rationals with denominator prime to $6$; cycles of $76/5$ and $251/13$ & \sW\chk\\
+\cite{evanoman-wave2-2026}, \texttt{ghostNearOne\_}\allowbreak\texttt{allModuli} & 2026-12-09 & the elements are positive and integral at $2$, $3$ and the primes of a given $n$ prime to $6$ & (a) & $\mathbf N\cup O$, where $O$ has a non-integral point $z<1$ with $1-z<1/H$ and $z\equiv1$ modulo $2^{2j}$, $3^j$ and $n$ & \sL\\
+\optrow{\cite{plasma2026}, common wall & 2026-12-11 & ``sign and integrality are all that separate'', as a finding about arguments tried & heuristic & none & \sA\\}
+\cite{evanoman-theoremM-2026}, Theorem~M & 2026-12-14 & everything true throughout a class of systems that contains $T$ and one system with a nontrivial cycle; applied to two unions of classes & (a) & $\mathbf N^-$; edited maps & \sW\chk\\
+\cite{doan2026a}, Thm.~5.1 & 2026-12-22 & density of parity words, $2$-adic residues and integrality at $S$, signs and elements up to $X_0$, number of cycles up to a bounded error; and, separately, the class of modular descent certificates & (a); (b) & $\mathbf N\cup O$, $O$ a circuit cycle; for (b) none is needed & \sW\chk\\
+Theorem~\ref{thm:pooledworld} & -- & the data of form~(a) in the row above, the inequality \eqref{eq:v2}, and every inequality used by the length bounds of Section~\ref{sec:size} & (a) & $\mathbf N\cup O$, $O$ a block cycle & \sW\chk\\
+\end{longtable}
+\endgroup
+
+Some notes on the rows follow.
+\begin{itemize}
+\item For Cassidy's Corollary~7 the table gives the version corrected in Section~\ref{sec:forms}. The source
+allows premises that name a residue class. But ``$T(x)\equiv2\pmod3$ for every odd $x$'' holds for $T$ and
+fails for $T_{-1}$, where the residue is $1$. For premises that name a class the model to use is $\mathbf N^-$.
+\item Thomson's model shares the order and the ring operations with $\mathbf N$, but not integrality at the
+primes $5$ and $13$. We recomputed the two cycles:
+\begin{itemize}[nosep]
+\item $76/5$ has word $00111$, with $K=5$, $m=3$, $D=5$;
+\item $251/13$ has word $11101100$, with $K=8$, $m=5$, $D=13$.
+\end{itemize}
+\item EvanOman's near-one cycles show in addition that $1$ is not the only cycle point with its residues
+modulo $2^{2j}$, $3^j$ and $n$ within a distance $1/H$ of $1$. They lie below $1$, so they are not large.
+\item EvanOman's Theorem~M is treated in Section~\ref{sec:uniform}. Its ``Rational-Cycle Principle''
+\cite[wave~60, Sec.~2]{evanoman-theoremM-2026} says that a proof must use integrality at the primes outside
+$\{2,3\}$ jointly. It is stated without a model for several primes at once; Theorem~\ref{thm:block} below
+gives one for every finite set of primes.
+\item Doan's model is $\mathbf N\cup O$, with $O$ the cycle of \cite[Prop.~4.5]{doan2026a}. The proof of the
+theorem uses only that $O$ is positive, integral at $S$ and above $X_0$. That cycle fails the inequality
+\eqref{eq:v2} below (Lemma~\ref{lem:v2}(d)).
+\end{itemize}
+
+\subsection{The valuation inequality}
+
+For $x\in\Zt$ with $x>-1$ consider
+\begin{equation}\label{eq:v2}
+x+1\ \ge\ 2^{\vv(x+1)}. \tag{Val}
+\end{equation}
+For a prime $p$ we write $|y|_p=p^{-v_p(y)}$ for the $p$-adic absolute value, where $v_p$ is the $p$-adic
+valuation, and $|y|_\infty$ for the usual one.
+
+\begin{lemma}\label{lem:v2}
+\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For a positive rational $y$, $y\ge2^{\vv(y)}$ holds if and only if $|y|_\infty|y|_2\ge1$. It holds
+whenever $y$ is integral at every odd prime. In particular \eqref{eq:v2} holds at every positive integer.
+\item For $x\in\Zt$, $\vv(x+1)$ is the number of odd letters at the start of the parity word of $x$.
+\item Let $t\ge0$. If every element of a positive cycle exceeds $2^t-1$, and its word has no cyclic run of
+more than $t$ odd letters, then \eqref{eq:v2} holds at every element.
+\item Let $w=1^m0^{K-m}$ with $D=2^K-3^m>2^{K-m}-1$. Then \eqref{eq:v2} fails at $x_w$, the least element
+of its cycle. This holds for the cycles of Theorem~\ref{thm:r58} and of \cite[Prop.~4.5]{doan2026a} once
+$m$ is large.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $y=2^v a/b$ with $a,b$ odd and positive. Then $|y|_2=2^{-v}$, and $y\ge2^v$ means $a\ge b$, that
+is, $|y|_\infty|y|_2\ge1$. If $y$ is integral at every odd prime then $b=1$. Equivalently, by the product
+formula, $|y|_\infty|y|_2=\prod_{p\text{ odd}}|y|_p^{-1}\ge1$.
+
+(b) An element $x$ is odd if and only if $\vv(x+1)\ge1$. If $x$ is odd then $T(x)+1=\frac32(x+1)$, so
+$\vv(T(x)+1)=\vv(x+1)-1$. Hence the run of odd letters from $x$ has length exactly $\vv(x+1)$.
+
+(c) By (b), $\vv(x+1)\le t$, so $x+1>2^t\ge2^{\vv(x+1)}$.
+
+(d) Here $c(w)=3^m-2^m$, so $x_w+1=(c(w)+D)/D=2^m(2^{K-m}-1)/D$. Since $D$ is odd, $\vv(x_w+1)=m$. The
+assumption gives $x_w+1<2^m$. For the two families,
+\[ D/2^{K-m}=2^m(1-2^{-\delta}) \]
+tends to infinity, because $\delta$ is bounded below. The alternative word $1^{m-1}010^{K-m-1}$ of
+\cite[Prop.~4.5]{doan2026a} gives $x+1=2^{m-1}(2^{K-m+1}-1)/D$, and the same holds.
+\end{proof}
+
+By (a), \eqref{eq:v2} follows from positivity and integrality at all odd primes together, and no finite set
+of primes suffices: the cycle of Theorem~\ref{thm:r58} is integral at any given finite set and fails
+\eqref{eq:v2}. Its non-integrality is proved in the source by exactly this failure.
+
+\subsection{Rational cycles that satisfy the valuation inequality}
+
+The next statement has two kinds of source. Some have a part of it.
+\begin{itemize}[nosep]
+\item Round~58 of \cite{principia2026} (Theorem~\ref{thm:r58}) has height and a denominator $>1$ prime to
+$S$. Its circuit fails \eqref{eq:v2}.
+\item Pang~\cite[B-40]{pang2026} (Lean) and numlogic~\cite{numlogic2026} have height, a denominator $>1$ and
+\eqref{eq:v2}. They impose no condition at primes $p\ge5$.
+\end{itemize}
+Two sources of December 2026 have the combination without \eqref{eq:v2}, which they do not mention. Both are described in
+Section~\ref{sec:local}.
+\begin{itemize}[nosep]
+\item A comment of 2026-12-24 in \cite{quandle2026} gives primitive words whose cycles lie above any given height and are not
+integral, with $D\equiv1$ modulo every prime of $S$. Their words have no cyclic run of more than three odd letters.
+\item Proposition~6 of \cite{ross2026}, which first appears in the version of 2026-12-26, gives primitive words whose cycles
+have a least element that tends to infinity and are not integral. Its proof shows that $D$ is prime to a given odd number $n$,
+for which one can take the product of the odd primes of $S$. The words have no cyclic run of more than four odd letters.
+\end{itemize}
+The bounds on the runs are ours (Section~\ref{sec:local}). With them \eqref{eq:v2} holds in both cases as soon as every element
+exceeds $15$, by Lemma~\ref{lem:v2}(c).
+\optsrc{The combination is stated without proof in \cite{plasma2026} on 2026-12-04, with two recomputed
+instances.} The theorem below has in addition a slack $\delta$ as small as one likes. Its bound (e) is that of
+\cite[Prop.~4.5]{doan2026a}. The two sources of December do not state such a bound, but it holds for all but finitely many of
+their words: there $m/K$ stays away from $\frac12$, so $\binom Km\le2^{Kh(m/K)}$ with $h(m/K)$ below a constant less than $1$, and
+Rhin's bound $D\ge c\,2^KK^{-C}$ (Section~\ref{sec:counting}) gives $\binom Km/D\to0$. The theorem replaces the circuit by words whose runs of odd letters have length at most two. Below, $\{y\}$ is the fractional part
+of $y$, and $h(y)=-y\log_2y-(1-y)\log_2(1-y)$ is the binary entropy.
+
+\begin{theorem}[consolidating \cite{principia2026,pang2026,numlogic2026,doan2026a,quandle2026,ross2026}]\label{thm:block}
+Let $S$ be a finite set of primes, $H\ge3$ and $0<\varepsilon<1$. There are infinitely many primitive words
+$w$ with the following property. $w$ has length $K=3L$, with $m$ odd letters and no cyclic run of more than
+two odd letters, and the cycle $O$ of $x_w$ satisfies:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $O\subset\Q_{>0}$ and $0<\delta<\varepsilon$;
+\item every element of $O$ exceeds $H$;
+\item the reduced denominator of $O$ is greater than $1$ and prime to $6$ and to every prime of $S$;
+\item \eqref{eq:v2} holds at every element of $O$;
+\item $\binom Km/D<\varepsilon$.
+\end{enumerate}
+Along these words $L$ and $m$ tend to infinity.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the pair.} Let $Q=\mathrm{lcm}\{p-1:p\in S,\ p\ge5\}$, or $Q=1$ if there is no such $p$.
+Fix $\kappa\in(0,\varepsilon)$ with $(2^\kappa-1)H<\frac12$. We take $L=aQ$ and $m=1+bQ$ with integers
+$a,b\ge1$. Then
+\[ \delta=3L-m\theta=Q(3a-b\theta)-\theta, \]
+so $\kappa/2<\delta<\kappa$ if and only if $3a-b\theta\in(\alpha,\beta)$, where
+$\alpha=(\theta+\kappa/2)/Q$ and $\beta=(\theta+\kappa)/Q$. We have $0<\alpha<\beta<3$. Put
+$a=\lfloor b\theta/3\rfloor+1$. Then $3a-b\theta=3(1-\{b\theta/3\})$, which lies in $(\alpha,\beta)$ if
+and only if $\{b\theta/3\}\in(1-\beta/3,\,1-\alpha/3)$. This is a nonempty subinterval of $(0,1)$. Since
+$\theta/3$ is irrational, infinitely many $b$ satisfy it. From $m\theta=3L-\delta$ and $0<\delta<1$ we get
+$m/L\in(2/\theta,3/\theta)\subset(1,2)$, so $L<m<2L$.
+
+\emph{Step 2: two words.} Put $r=2L-m$ and $s=m-L$; both are positive. Let $w_0=(100)^r(101)^s$, and let
+$w_1=(100)^{r-1}(101)(100)(101)^{s-1}$ be $w_0$ with the blocks at positions $r-1$ and $r$ exchanged. Each
+has $3L$ letters and $m$ odd letters. Every block has a $0$ in its middle place, so the cyclic runs of odd
+letters have length at most two. Since $\delta>0$, $D=2^K-3^m=3^m(2^\delta-1)>0$. Steps 3, 4, 6 and~7 hold
+for both words.
+
+\emph{Step 3: (a) and the primes.} By Section~\ref{sec:setting}, $O\subset\Q_{>0}$ because $D>0$, and
+$0<\delta<\kappa<\varepsilon$. Every denominator in $O$ divides $D$. Now $D$ is odd, and prime to $3$. For
+$p\in S$ with $p\ge5$, $(p-1)\mid K$ and $(p-1)\mid m-1$, so $D\equiv1-3=-2\not\equiv0\pmod p$.
+
+\emph{Step 4: (b).} By Lemma~\ref{lem:height}(a) and $m\ge2$, every element of $O$ is at least
+$(1-(2/3)^m)/(2^\delta-1)\ge(5/9)/(2^\kappa-1)>\frac{10}9H>H$.
+
+\emph{Step 5: (c).} The two words differ only in the blocks $100\,101$ of $w_0$ that start at letter $3i$,
+with $i=r-1\le L-2$. The odd letters at offsets $0,3,5$ from $3i$ in $w_0$ are at offsets $0,2,3$ in $w_1$.
+The first of them is the $(j+1)$-st odd letter, with $j=r-1$, so
+\[ c(w_0)-c(w_1)=3^{m-j-2}\bigl(2^{3i+3}-2^{3i+2}\bigr)+3^{m-j-3}\bigl(2^{3i+5}-2^{3i+3}\bigr)
+   =3^{m-j-1}2^{3i+2}. \]
+The difference is prime to $D$, and $D>1$ because $K\ge3$ and the only solution of $2^K-3^m=1$ with $m\ge1$
+is $(K,m)=(2,1)$. So $D$ divides at most one of $c(w_0)$ and $c(w_1)$. Let $w$ be one of the two words with
+$x_w=c(w)/D$ not an integer. Since $T$ maps integers to integers, a cycle with one integer element consists
+of integers. So the reduced denominator of $O$ exceeds $1$.
+
+\emph{Step 6: (d).} By Step~4 every element exceeds $H\ge3=2^2-1$. By Lemma~\ref{lem:v2}(c) with $t=2$,
+\eqref{eq:v2} holds at every element.
+
+\emph{Step 7: (e).} We have $\binom Km\le2^{Kh(m/K)}$. Also $m/K=(1-\delta/K)/\theta$ tends to
+$1/\theta=\log_32$, and $h(\log_32)=0.94995\ldots$, so $h(m/K)<0.96$ for large $K$. Further,
+$D=2^K(1-2^{-\delta})\ge2^{K-1}(2^{\kappa/2}-1)$. Hence
+\[ \binom Km\Big/D\ \le\ \frac{2^{1-0.04K}}{2^{\kappa/2}-1}, \]
+which is below $\varepsilon$ for large $K$. From $\delta<1$ we get $m>(3L-1)/\theta$, so $s=m-L>0.89L-1$.
+Since $L=aQ$, $m=1+bQ$ and $s$ grow with $b$, all but finitely many of the pairs of Step~1 satisfy (e) and
+$s\ne2$. We keep those.
+
+\emph{Step 8: $w$ is primitive.} A proper power $w=u^e$ with $e\ge2$ is fixed by the cyclic shift by
+$|u|$. In a block word the places $\equiv0\pmod3$ carry $1$ and the places $\equiv1\pmod3$ carry $0$, and a
+shift by $1$ or $2$ modulo $3$ would carry one of these classes onto the other. So $3\mid|u|$, and the set
+$B\subset\Z/L$ of the positions of the blocks $100$ is fixed by a nonzero rotation. For $w_0$,
+$B=\{0,\dots,r-1\}$ is a cyclic interval with $0<r<L$, which no nonzero rotation fixes. If $r=1$, then
+$w_1$ is a rotation of $w_0$. If $r\ge2$, the gaps between cyclically consecutive elements of $B$ for $w_1$
+are $1$ ($r-2$ times), $2$ and $s$; since $s\ne2$, the gap $2$ occurs once, and no nonzero rotation fixes
+$B$. So $w$ is primitive, and $O$ has $K$ elements, $m$ of them odd.
+\end{proof}
+
+We computed one instance in exact arithmetic, with $S=\{5,7\}$, $H=40$ and $\kappa=0.017$, so that
+$(2^\kappa-1)H<\frac12$. Then $Q=12$, and the least $b$ that our search found gives the following.
+\begin{itemize}[nosep]
+\item $(L,m)=(29316,55489)$, $K=87948$ and $\delta=0.01580$, so $r=3143$ and $s=26173$.
+\item $D\equiv3\pmod5$ and $D\equiv5\pmod7$, both $\equiv-2$.
+\item $x_{w_0}$ is not an integer, so $w=w_0$. Its cycle has $87948$ elements.
+\item The least element is $490.86$, and the bound of Lemma~\ref{lem:height}(a) is $90.83$.
+\item The longest cyclic run is $2$, and \eqref{eq:v2} holds at all $87948$ elements, with
+$\min(x+1)/2^{\vv(x+1)}=122.96$.
+\item $\log_{10}\bigl(\binom Km/D\bigr)=-1325.5$.
+\end{itemize}
+Here $\gcd(r,s)=7$, and the word with the blocks spread as evenly as possible is the $7$th power of a word
+of length $12564$. This is why the proof fixes the order of the blocks. We also checked the identity of
+Step~5 on $200$ random block words.
+\optsrc{The two instances of \cite{plasma2026}, $(L,m)=(46,87)$ and $(2004,3793)$, in the balanced order of
+blocks (which gives primitive words at these pairs), have least elements
+$211.41$ and $4160.42$, and satisfy \eqref{eq:v2}, with $\min(x+1)/2^{\vv(x+1)}$ equal to $53.1$ and
+$1040.35$; the second has $D\equiv3,5,11$ modulo $5,7,13$. We recomputed all of this.}
+
+\subsection{One model for all of it}
+
+\begin{theorem}[consolidating \cite{doan2026a,principia2026,pang2026,numlogic2026}]\label{thm:pooledworld}
+Let $S$, $H\ge3$ and $\varepsilon$ be as in Theorem~\ref{thm:block}. Let $O$ be a cycle given by that
+theorem, and let $M=\mathbf N\cup O$. Then $M$ and $\mathbf N$ have properties (i)--(v) below.
+Both have (vi) provided that every positive integer up to $H$ reaches $1$, which holds for $H$ within the
+verified range.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $M$ is closed under $T$, and its elements are positive and integral at every prime of
+$S\cup\{2,3\}$.
+\item $M\cap(0,H]=\{1,\dots,\lfloor H\rfloor\}$.
+\item For every $n$, every class modulo $2^n$ contains arbitrarily large elements of $M$. Every parity word
+of length $\ell$ has natural density $2^{-\ell}$ in $M$.
+\item For every $X$, the number of cycles of $M$ with at most $X$ elements exceeds that of $\mathbf N$ by
+at most $1$.
+\item \eqref{eq:v2} holds at every element.
+\item Every cycle of $M$ other than $\{1,2\}$ has every element above $H$, consists of positive elements,
+and satisfies \eqref{eq:v2}.
+\end{enumerate}
+The cycle $O$ has $K$ elements, $m$ of them odd, and at this pair Tao's term
+$\binom{K-1}{m-1}/D$ \cite{tao2011} is below $\varepsilon$; the expected count of
+Section~\ref{sec:counting}, which is defined when $\gcd(K,m)=1$, is that term divided by $m$.
+$C_{\mathrm{cyc}}$ fails for $M$.
+\end{theorem}
+
+\begin{proof}
+(i) $\mathbf N$ and $O$ are closed under $T$. The elements of $O$ are positive and have denominators prime
+to $6$ and to $S$, by Theorem~\ref{thm:block}(a), (c).
+
+(ii) By Theorem~\ref{thm:block}(b).
+
+(iii) $\mathbf N$ has these properties \cite[Thms.~4.1 and~4.3]{doan2026a}. Adding the finite set $O$
+changes neither the classes that contain arbitrarily large elements nor any natural density.
+
+(iv) A cycle of $M$ that meets $O$ is $O$, since $O$ is an orbit. Every other cycle lies in $\mathbf N$. So
+the cycles of $M$ are those of $\mathbf N$ and $O$.
+
+(v) At the elements of $\mathbf N$ by Lemma~\ref{lem:v2}(a), and at the elements of $O$ by
+Theorem~\ref{thm:block}(d).
+
+(vi) Assume the proviso. A cycle of $\mathbf N$ other than $\{1,2\}$ has no element up to $H$, since a
+cycle with an element that reaches $1$ is $\{1,2\}$. Its elements are positive integers, so (v) applies. By
+(iv) the cycles of $M$ other than $\{1,2\}$ are these and $O$, and $O$ has the properties by
+Theorem~\ref{thm:block}(a), (b) and~(d).
+
+Tao's term is $\frac mK\binom Km/D\le\binom Km/D$, which is below $\varepsilon$ by Theorem~\ref{thm:block}(e);
+$O$ has $K$ elements since $w$ is primitive. Finally $O$ is not integral, so it is a cycle of $M$ other than
+$\{1,2\}$, and $C_{\mathrm{cyc}}$ fails for $M$.
+\end{proof}
+
+Apart from the bound on Tao's term, the proof uses of $O$ only (a) to (d) of Theorem~\ref{thm:block} and that the word is primitive. So a cycle
+of~\cite[Prop.~6]{ross2026} with every element above $\max(H,15)$ and the odd primes of $S$ among the divisors of the number $n$ there
+gives a model with (i)--(vi) as well, since $D$ is prime to $n$ by the proof there.
+
+So $(P,M)$, with $P$ the list (i)--(vi) and $H$ within the verified range, is a barrier of form~(a) to
+$C_{\mathrm{cyc}}$. It is non-vacuous for several theorems at once.
+\begin{itemize}[nosep]
+\item The density theorem of Terras and Everett holds in $M$ by (iii).
+\item The length bounds of Section~\ref{sec:size} hold for $O$ by (vi) with verified bound $H$. They use
+only the least element, positivity and the cycle equation.
+\item The inequalities of Simons and de Weger that use $a_i=(x_i+1)/2^{\vv(x_i+1)}\ge1$ hold for $O$ by
+(v).
+\end{itemize}
+
+The certificate part of the joint statement of \cite[Thm.~5.1]{doan2026a} is of form~(b) in
+Definition~\ref{def:barrier}. It is a barrier to $C_{\mathrm{div}}$, not to $C_{\mathrm{cyc}}$. The class is that of the modular potentials \cite[Def.~4.8]{doan2026a}: triples
+$(f,k,J)$ with $k,J\ge1$ and $f\colon\Z/2^k\to\mathbb R_{>0}$, with $\Phi(x)=f(x\bmod2^k)\,|x|$. Such a
+triple is a descent certificate for a set $W$ if there is $X$ such that every $x\in W$ with $|x|>X$ has
+$\Phi(T^jx)<\Phi(x)$ for some $1\le j\le J$. If the elements of $W$ have a common denominator, $\Phi$ takes only
+finitely many values below any bound. So every orbit in $W$ then returns to $|x|\le X$ again and again, and is
+eventually periodic. The condition is asked at every element of $W$, so a descent certificate for $M$ is one
+for $\mathbf N$. Theorem~4.9 of \cite{doan2026a} shows that no modular potential is a descent certificate for
+$\mathbf N$, nor for $\mathbf N\cup O$ with $O$ any cycle in $\Q_{>0}$. So the class contains none for $M$.
+
+Section~\ref{sec:crossing} says which classical theorems on cycles this model tests and which
+it does not.
+
+\paragraph{Order of strength.} As stated:
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:pooledworld} implies the model part of \cite[Thm.~5.1]{doan2026a}, with a different
+cycle, and adds (v) and (vi).
+\item Cassidy's Corollary~7 (2026-09-24), as corrected, and part~(ii) of Corollary~5.3 of \cite{doan2026a}
+are incomparable. The second says that a proof needs a premise false for $\mathbf N^-$. It follows from the
+three cycles of $\mathbf N^-$ alone and covers premises that name a class. The first covers fewer premises, but says
+what the failing premise has to mention. Cassidy's model and that of \cite[Thm.~5.1]{doan2026a} have different
+premises.
+\item Thomson's Corollary~4.5 is incomparable with \cite[Thm.~5.1]{doan2026a}. It includes the order but
+no integrality at $5$ and $13$. With the cycle of Theorem~\ref{thm:block} in place of $76/5$ and $251/13$,
+its argument gives the same conclusion for the positive rationals with denominator prime to $6$ and to any
+given finite set of primes.
+\item EvanOman's near-one cycles are incomparable with all other rows.
+\item Theorem~\ref{thm:block} and Proposition~6 of \cite{ross2026} differ, as stated, in the slack, which is below
+$\varepsilon$ in the first and at most $2\varphi(n)$ in the proof of the second, and in the words. The other clauses that only
+one of them states hold for both. For the words of \cite{ross2026}, \eqref{eq:v2} holds above the height $15$, and the bound (e)
+for all but finitely many words, as shown before Theorem~\ref{thm:block}. The second gives, for every $k$, a positive integer that follows the word once and returns to its class
+modulo $2^kn$; by Proposition~3 of \cite{ross2026} there is one for every word with $D$ prime to $n$, so also for the words of
+Theorem~\ref{thm:block} if every prime factor of $n$ is $3$ or in $S$.
+\end{itemize}
+
+\paragraph{Remarks on the sources.}
+\begin{itemize}[nosep]
+\item Thomson's structure \cite[vol.~4, Cor.~4.5]{thomson2026} does not satisfy \eqref{eq:v2}: it fails at a
+point of the cycle of $76/5$, where $\min(x+1)/2^{\vv(x+1)}=0.6$.
+\item For \texttt{ghostNearOne\_allModuli} \cite{evanoman-wave2-2026} we read the formal statement in the Lean
+file, but not the whole proof.
+\optsrc{\item The ``common wall'' of \cite{plasma2026} is called a finding about arguments tried, not a
+theorem, by its authors.}
+\end{itemize}

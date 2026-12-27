@@ -1,0 +1,260 @@
+\section{Wall 6: premises uniform over a class of maps}\label{sec:uniform}
+
+The wall is Theorem~\ref{thm:wall6} (page~\pageref{thm:wall6}). Its controls are the members of the class for which the conclusion
+fails, among them $T_{-1}$, $T_5$ and $F_5$ for $C_{\mathrm{cyc}}$ and the sparse edits for $C_{\mathrm{div}}$, each if it lies in the class.
+
+Let $\mathcal G$ be a class of maps that contains $T$. A list of premises is \emph{uniform over $\mathcal G$} if
+every premise is true of every member of $\mathcal G$. If the conclusion fails for one member $F$, then
+$(P,F)$ is a barrier of form~(a) of Definition~\ref{def:barrier}, for every $P$ uniform over $\mathcal G$; here $F$ stands for the positive integers with the map $F$, as $\mathbf N$ does for $T$. This is soundness of proof, and
+\cite{evanoman-theoremM-2026} states it in this form (Theorem~M). What a source contributes is the class and the
+bad member. A map serves as a control only for the classes that it belongs to. The maps $T_{-1}$, $T_5$ and $F_5$ of Section~\ref{sec:setting}, each with more than one cycle, lie in many classes. This section
+treats the classes defined in another way, the undecidability theorems, and the class of maps that differ from
+$T$ on a small set.
+
+This section adds to the wall the classes in the sources with their dates, the exact relation
+to undecidability, and the construction of the sparse edits (Theorem~\ref{thm:thinedit}). The theorem is stated for maps of the positive integers to themselves. Some rows of
+Table~\ref{tab:uniform} have maps of another domain, such as $\mathbb F_2[x]$. There a member of the class is a domain together with a map, and the argument is the same.
+
+\subsection{Classes with a known bad member}
+
+Table~\ref{tab:uniform} lists the classes. The earliest class we found is that of Crandall~\cite[\S8]{crandall1978} (1978), the maps $qx+r$ with $q>1$ and $q$, $r$ odd and
+positive. Crandall conjectures that for every pair except $(3,1)$ some positive integer never reaches $1$, and proves it for $r>1$, because a multiple of $r$ stays a multiple
+of $r$, and for $r=1$ with $q=5,181,1093$. Crandall names no premises and draws no conclusion about proofs. So this is a fact about the class, which gives a barrier in the sense of
+Definition~\ref{def:barrier} only once a list $P$ is added. The earliest model barrier to $C_{\mathrm{cyc}}$ that we found is that of Halbeisen and Hungerb\"uhler of 1997 (Section~\ref{sec:barrier}), and the
+earliest with another map as its model is that of Akin~\cite{akin2004} of 2002. An example of Korec~\cite{korec1994} of 1994 has the same form for another conclusion, a descent below $y^c$ with $c<1$ (Table~\ref{tab:edited}).
+
+What the fact gives for $C_{\mathrm{cyc}}$ depends on the member. The map $F_5$ has a second cycle, through $13$, so $C_{\mathrm{cyc}}$ fails for it. For $T_r$ with $r>1$ the argument shows only that
+not every positive integer reaches $1$. If $r=3^a$, every cycle of $T_r$ lies in $3^a\Z$, since an odd step raises the power of $3$ in $x$ until $3^a$ divides it; there $T_r$ is
+$T$ conjugated by $x\mapsto3^ax$, so $T_r$ has exactly as many cycles as $T$. If $r=2^k-3$ with $k\ge3$, there are at least two cycles, $\{r,2r\}$ and $1\mapsto2^{k-1}\mapsto\cdots\mapsto1$; for $T_5$ six are known. By computation there is a second
+cycle for every $r$ prime to $3$ with $5\le r<400$; we know no proof for all such $r$. There is a proof that for all $M$ and $N$ some odd $r\equiv1\pmod M$ gives $T_r$ at least $N$ cycles
+(\cite{quandle2026}, 2026-12-10): take for $r$ a common multiple of $N$ different numbers $2^k-3$ that are prime to $M$; each of them gives the cycle through $r/(2^k-3)$.
+
+\begin{small}
+\begin{longtable}{L{0.16\textwidth}L{0.11\textwidth}L{0.25\textwidth}L{0.26\textwidth}L{0.06\textwidth}}
+\caption{Classes of maps containing $T$, and the member for which the conclusion fails. The first row is a
+fact that its source does not state as a barrier. The other rows are of form~(a) of Definition~\ref{def:barrier}.}\label{tab:uniform}\\
+\toprule
+Source & Date & $P$ & $M$ and what fails & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & $P$ & $M$ and what fails & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Crandall \cite{crandall1978}, \S8 & 1978-10 & none stated; the fact applies to what holds for every $qx+r$ & $F_5$: the cycle through $13$; $C_{\mathrm{cyc}}$. $T_r$, $r>1$: multiples of $r$ do not reach $1$ & fact, \sW\chk\\
+Akin \cite[p.~12]{akin2004} & 2002-06 & the conjugacy with the shift on $\Ztwo$, for every map $x/2$, $(ax+1)/2$ with $a$ odd & $F_5$: the disjoint cycles through $1$ and $13$; $C_{\mathrm{cyc}}$ & \sW\\
+Applegate and Lagarias \cite{applegatelagarias2006}, Caraiani \cite{caraiani2010}, both via \cite{atlas2026} & 2004-11-07; 2010 & every positive integer is a product of ratios $n/F(n)$ & $F_5$: the cycle through $13$; $C_{\mathrm{cyc}}$ & \sR\\
+Pang \cite{pang2026}, B-05 & 2026-11-28 & each residue class carries one affine or fractional step & an explicit program with the loop $5\leftrightarrow7$, and one with an unbounded orbit & \sL\\
+Mangano \cite{numlogic2026}, note \texttt{pa-machines}, \S4 & 2026-12-11 & affine on residue classes, and equal to $T$ off classes of density below $\varepsilon$ & Theorem~\ref{thm:closeclass}; either half & \sW\chk\\
+\cite{stgoa-collatz-2026} & 2026-10-20 (repository created 2026-10-28) & the source's criterion on finite cutoffs, at every cutoff from $8$ to $212$ & $T_{61}$, whose cycle through $235$ has $41$ odd steps; the criterion fails at $213$ & \sC\chk\\
+\cite{evanoman2026}, status table and its file \texttt{Wave22} & 2026-12-11 & exact parity bijection; also $C_{\mathrm{div}}$, if it holds for $T$ & $3n+b$ without carries over $\mathbb F_2[t]$, $b=13,31,35$; $C_{\mathrm{cyc}}$ & \sL\\
+\cite{rs-post101} & 2026-11-20 & every step valid over $\mathbb F_2[x]$ & a map over $\mathbb F_2[x]$ with an unbounded orbit, see Section~\ref{sec:divergence}; $C_{\mathrm{div}}$ & \sW\\
+Aksman \cite{aksman2026} & 2026-12-07 & mean contraction and the $L^2$ identity of the averaged operator & a map on $\Z[\sqrt{-2}]$ with a cycle of length $13$; $C_{\mathrm{cyc}}$ & \sC\\
+\cite{quandle2026}, operator identities & 2026-12-06 & the polynomial identities with integer coefficients between the operators $e_n\mapsto e_{F(n)}$, $e_n\mapsto e_{2n}$ and the projection to even $n$ & $\Z\setminus\{0\}$ with $T$, which satisfies the same identities and has the fixed point $-1$; $C_{\mathrm{cyc}}$ & \sW\chk\\
+the same, lifting & 2026-12-07 & the lifting of residues and of progressions along the map; regularity theorems for finite quotients & $T_5$, cycle through $1$ and $4$; $T_{-1}$, cycle through $5$; $C_{\mathrm{cyc}}$ & \sW\\
+the same, the constant & 2026-12-10 & a finite prefix of the parity word, and $b\equiv1\pmod M$, for the maps $T_b$ & $T_b$ with $b\equiv1\pmod M$ and a cycle whose word begins with the given prefix; $C_{\mathrm{cyc}}$ & \sW\chk\\
+Manoharan \cite{manoharan2026d}, \S3 & 2026-12-09 & the refinement of parity words modulo $2^k$ and the graph of the backward rule & $T_{-1}$: the cycle $\{5,7,10\}$; $C_{\mathrm{cyc}}$ & \sW\\
+Berglund \cite{berglund2026}, \S1.3 & 2026-12-26 & for all maps $qx+d$, $q$ and $d$ odd: finiteness of the cycles inside sets of integers with few nonzero binary and base-$q$ digits, lower bounds along almost all odd steps of a divergent orbit & $T_{-1}$, $T_5$, $T_7$, $F_5$, each with a second cycle; $C_{\mathrm{cyc}}$ & \sW\\
+\cite{atlas2026}, \S7 & 2026-09-27 & law of the driving quantity and sign of its mean drift & the aliquot map; conditional, since its unbounded orbits are conjectural & \sA\\
+\end{longtable}
+\end{small}
+
+In the row for $T_{61}$ the asterisk refers to the cycle, not to the criterion. The row of Mangano can be made quantitative. In the
+next statement a \emph{residue table} is a map given by finitely many formulas $a+dq\mapsto b_a+c_aq$ ($0\le a<d$) with nonnegative
+integers $b_a,c_a$.
+
+\begin{theorem}[\cite{numlogic2026}, note \texttt{pa-machines}, \S4]\label{thm:closeclass}
+Let $g$ be a residue table with $g(0)=0$, and let $\varepsilon>0$. There is a residue table $F$ on the positive integers that
+equals $T$ off a union of residue classes of density less than $\varepsilon$, and such that every positive integer reaches
+$1$ under $F$ if and only if every $q\ge0$ reaches $0$ under $g$.
+\end{theorem}
+
+The source proves this by hand: with $E(q)=1+2^{5\ell}q$ and $\ell$ large, $F(F(E(q)))=E(g(q))$, and every orbit of $F$ enters the
+image of $E$. We checked the proof, and the identity for $\ell=1,2$. The construction also gives two explicit models. Take $g(q)=0$ for even $q$. With $g(q)=q$ for odd $q$, the
+map $F$ has the cycle $\{E(q),2E(q)\}$ for every odd $q$. With $g(q)=q+2$ for odd $q$, it has an unbounded orbit. So no premise that tolerates a change of a finite affine
+table on residue classes of small positive density implies $C_{\mathrm{cyc}}$ or $C_{\mathrm{div}}$. The same note (\S5) proves a limit: a
+residue table that agrees with $T$ on a set of natural density one is $T$.
+
+\subsection{Undecidability is a different statement}\label{sec:undecidable}
+
+Conway~\cite{conway1972} gave a piecewise linear map with periodic coefficients for which no algorithm decides, from $n$, whether the orbit
+of $n$ meets a power of $2$ (as reported in \cite{lagarias1985}, Theorems~O and~P). Kurtz and Simon~\cite{ks2007} state that the set of generalised
+Collatz maps under which every positive integer reaches $1$ is $\Pi^0_2$-complete. Lehtonen~\cite{lehtonen2008} is reported in
+\cite{atlas2026} to keep multiplier $3$ and divisor $2$: there are recursive sets $U_t$, $-9\le t\le9$, such that for the map $3x+t$ on $U_t$,
+$x/2$ on even $x$, reaching $1$ is undecidable. The usual moral is that a proof must use a property of $T$ that is not shared by all such
+maps \cite{tao2020,ggm2025}. The moral is right, but it needs only one bad member. The next statement separates the two
+claims. The closest source is \cite{atlas2026} (\S3), which notes that completeness excludes a uniform decision procedure and a
+complete proof system, and not a sound method that proves the case of $T$.
+
+\begin{theorem}[consolidating \cite{atlas2026,evanoman-theoremM-2026,ks2007}]\label{thm:undecidable}
+Let $G_0,G_1,G_2,\dots$ be a recursively listed family of maps that contains $T$, let $C(G)$ be the statement that every positive
+integer reaches $1$ under $G$, where the sentence $C(G_i)$ can be computed from $i$, and let $R=\{i: C(G_i)\text{ holds}\}$. Call a theory \emph{sound} if every
+sentence $C(G_i)$ that it proves is true.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $R$ is undecidable, then $C(G_i)$ fails for some $i$, so premises uniform over the family do not imply $C(T)$. The
+converse is false.
+\item If $R$ is not recursively enumerable, then for every sound theory $\Phi$ with recursively enumerable theorems there is an
+$i\in R$ such that $\Phi$ does not prove $C(G_i)$.
+\item If $C(T)$ is true, there is a sound theory with recursively enumerable theorems that proves $C(T)$. So the conclusion of {\rm(ii)} does not say that
+$T$ is one of the maps that a given theory misses.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $C(G_i)$ held for all $i$, the constant answer ``yes'' would decide $R$. For the converse, the family that consists of $T$
+and $T_5$ is finite, so its $R$ is decidable, and $C(T_5)$ fails.
+(ii) The set $R_\Phi=\{i: \Phi\text{ proves }C(G_i)\}$ is recursively enumerable, and $R_\Phi\subseteq R$ because $\Phi$ is sound. Since $R$ is not
+recursively enumerable, $R_\Phi\ne R$.
+(iii) Take the theory whose only axiom is $C(T)$. Its theorems are recursively enumerable, and they are true.
+\end{proof}
+
+A $\Pi^0_2$-complete set is not recursively enumerable, so (ii) applies to the theorem of Kurtz and Simon. Part~(ii) is not a pair $(P,M)$: the
+statement $C(G_i)$ that $\Phi$ misses is true, and no structure is exhibited in which a premise about $T$ holds and the conclusion fails.
+It says that no sound method settles every true member of the family. By (iii) this is compatible with a proof of
+$C(T)$. So undecidability is a statement about uniform methods, and as evidence about $T$ it is a heuristic in the sense of
+Definition~\ref{def:barrier}; Lagarias~\cite{lagarias2010} (\S7) gives reasons to doubt that $T$ can simulate computation, and says that
+none of them rules it out. Peter~\cite{peter2026} (2025-10-08) excludes one encoding: if the counters of a machine are stored as exponents of odd primes in $n$, no test for zero is possible, since the first $k$
+parities depend only on $n$ modulo $2^k$.
+
+A related result concerns programs. The note \texttt{pa-machines} in \cite{numlogic2026} constructs a map that sends odd $n$ to $(3n\pm1)/2$, differs from
+$T$ on a set of density zero, and sends every positive integer to $1$; the sentence that says so of the constructing program is
+independent of Peano arithmetic if that theory is consistent. There is no integer at which the conclusion fails, so no map serves as model here. The premises are the axioms of Peano arithmetic, the conclusion is a sentence about a
+program, and it fails in a nonstandard model of arithmetic. The source remarks that the same function has another program whose termination is provable.
+The theory file \cite{cafeinst2026} (2026-01-25) proves that the conjecture has no proof in a sound system in which a proof is a finite string that contains, for each $n$, the affine formula of the first arrival of $n$ at $1$. Usual proof systems
+do not have this property, so the theorem does not concern them.
+
+\subsection{Edited maps}\label{sec:edited}
+
+The nearest members of the class of all maps are those that differ from $T$ at few integers. For a map $f$ on the positive integers let
+\[ E_f=\{n: f(n)\ne T(n)\},\qquad A_f=\{n: \text{the } T\text{-orbit of } n \text{ meets } E_f\}. \]
+If $n\notin A_f$, then $n$ has the same orbit under $f$ and under $T$. So a true statement about the orbits of $T$ that allows an
+exceptional set of starts holds for $f$ as well, provided that the exceptional sets it allows may be enlarged by $A_f$. Every doubling $2^je$ of an edited point $e$ lies in $A_f$, so
+$|A_f\cap[1,X]|\ge1+\lfloor\log_2(X/e)\rfloor$ for $X\ge e\in E_f$. Table~\ref{tab:edited} lists the edited maps in the sources.
+
+\begin{small}
+\begin{longtable}{L{0.18\textwidth}L{0.11\textwidth}L{0.29\textwidth}L{0.20\textwidth}L{0.06\textwidth}}
+\caption{Edited maps. The first row is a comparison map that is not an edit of $T$.}\label{tab:edited}\\
+\toprule
+Source & Date & $M$ & $P$, and what fails & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & $M$ & $P$, and what fails & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Korec \cite{korec1994}, Ex.~1 & 1994 & $t(y)=y$ if $y$ is a square, $t(y)=y-1$ otherwise & almost every $y$ has an iterate below $y$. What fails: almost every $y$ has one below $y^c$, $c<1$; and $C_{\mathrm{cyc}}$, since every square is fixed & \sW\chk\\
+\cite{cassidy-mod192-2026}, Prop.~8 & 2026-09-24 & $f(3\cdot2^j)=3\cdot2^{j+1}$ for $j\ge1$; here $A_f=E_f$ & almost-all statements; $C_{\mathrm{div}}$ & \sW\chk\\
+the same & 2026-09-24 & edits at $s_1<s_2<\cdots$ with $f(s_i)=s_{i+1}\equiv T(s_i)$ mod $6^i$ & the same, and $f\equiv T$ mod $6^k$ off a finite set; $C_{\mathrm{div}}$ & \sW\chk\\
+Vasilyev \cite{vasilyev2026b}, Cor.~6.1, Prop.~6.2; used as a control in \cite{rs-post141,rs-post145} (2026-12-01) & 2026-11-16 & the wrong branch at finitely many integers; then at most $\log_{3/2}N$ even integers up to $N$ & no effect on $C_{\mathrm{div}}$; then the orbit of $1$ increases & \sW\\
+\cite{ouroboros-2026} & 2026-12-10 & $f(1)=3$, $f(3^k)=3^{k+1}$ & almost-all statements on the least element $\operatorname{Col}_{\min}$ of the orbit; $C_{\mathrm{div}}$. Every start that reaches $1$ under $T$ has an unbounded orbit & \sL\chk\\
+the same & 2026-12-10 & $f(11)=11$ & properties of $T$ that survive one edit; $C_{\mathrm{cyc}}$ & \sC\\
+Quijada \cite{quijada2026}, \S9 & 2026-12-11 & on the odd integers, with the accelerated map: $f(v_0)=w_1$ and $f(w_k)=w_{k+1}$, where $3\nmid v_0$ and all $w_k$ are multiples of $3$ & for every $x>v_0$ and every start outside $\{w_k\}$, the orbit up to its first value below $x$; $C_{\mathrm{div}}$. Every start that meets $v_0$ under $T$ has an unbounded orbit & \sW\chk\\
+\cite{evanoman-wave99a-2026} & 2026-12-15 & $3x+d(x)$, $d(x)\in\{1,7,\dots,43\}$, a family with switches & the set of starts that reach $1$, all indegrees, all numbers of $k$-step preimages; both halves vary with the switches & \sA\\
+\cite{mathdiscoveries2026}, Thm~8; the sequence $s_j$, without the edit, in \cite{hughes2026-ouroboros}, Thm~9 (2026-12-16) & 2026-12-21 & $f(s_j)=s_{j+1}$ on odd multiples $s_j$ of $105$ with $s_{j+1}/s_j\to\frac32$ & statements that allow $4(\log_2X+1)^2$ exceptional starts up to $X$; $C_{\mathrm{div}}$ & \sL\chk\\
+\cite{rs-paper460} & 2026-12-26 & the values at certain pairs of odd integers exchanged, with $O(\log Y)$ changes in every interval of $Y$ integers & for each $m$, $f^t(n)\equiv T^t(n)\pmod{2m}$ for all $t\le\ell(n)$, where $\ell(n)\to\infty$; the set of values at odd integers; a bound on the total length of the longest runs of rises; $C_{\mathrm{div}}$, for a set of starts of positive lower density & \sW\\
+\end{longtable}
+\end{small}
+
+The next theorem puts in one statement what these maps show, except those of Korec, of Quijada, of \cite{evanoman-wave99a-2026} and of~\cite{rs-paper460}, which share other premises with $T$. The closest source for part~(b) is Corollary~6.1 of
+Vasilyev~\cite{vasilyev2026b}, which allows only a change of branch; for part~(c) it is Proposition~8 of
+\cite{cassidy-mod192-2026}. Three points of the statement we did not find in the sources: arbitrary values in~(b), an arbitrarily slow
+rate together with congruences to every modulus in~(c), and property~(4).
+
+\begin{theorem}[consolidating \cite{cassidy-mod192-2026,ouroboros-2026,vasilyev2026b}]\label{thm:thinedit}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Let $z$ be an odd multiple of $3$, and let $f(z)=z$ and $f=T$ elsewhere. Then $f$ has the cycles $\{1,2\}$ and $\{z\}$, and
+$A_f=\{2^jz:j\ge0\}$ has $1+\lfloor\log_2(X/z)\rfloor$ elements up to $X$ for every $X\ge z$.
+\item If $E_f$ is finite, then $f$ has an unbounded orbit if and only if $T$ has one.
+\item Let $g$ be a nondecreasing unbounded function from the positive integers to the nonnegative integers. There is a map $f$ with these properties:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $f$ has an unbounded orbit;
+\item $|E_f\cap[1,X]|\le g(X)$ and $|A_f\cap[1,X]|\le g(X)\,(1+\log_2X)$ for every $X\ge1$;
+\item for every modulus $L$, $f(n)\equiv T(n)\pmod L$ for all but finitely many $n$;
+\item $f$ and $T$ have the same cycles.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We use one fact about preimages. If $n$ is odd, then $2T(n)=3n+1\equiv1$ and $T(n)\equiv2\pmod3$. So if $3$ divides $s$, the only
+solution of $T(n)=s$ is $n=2s$, which is again divisible by $3$. By induction, for $3\mid s$,
+\begin{equation}\label{eq:preimages}
+ \text{the $T$-orbit of $n$ meets $s$}\iff n=2^js \text{ for some } j\ge0 .
+\end{equation}
+
+(a) Since $T(z)\equiv2\pmod 3$, we have $E_f=\{z\}$, and $f=T$ on $\{1,2\}$. The set $A_f$ is given by \eqref{eq:preimages}, and $2^jz\le X$ means $j\le\log_2(X/z)$.
+
+(b) Let $h$ be one of $f,T$ and $h'$ the other, and let $n$ have an unbounded $h$-orbit. This orbit takes no value twice, since otherwise it
+would be eventually periodic. So it visits each point of the finite set $E_f$ at most once, and there is an $N$ such that $h^k(n)\notin E_f$ for all
+$k\ge N$. From $h^N(n)$ on, $h$ and $h'$ agree along the orbit. So the $h'$-orbit of $h^N(n)$ is a tail of the $h$-orbit of $n$, and it is unbounded.
+
+(c) Put $L_i=3\cdot i!$, let $2^{a_i}$ be the largest power of $2$ dividing $L_i$, and let $t_i$ be the least $X$ with $g(X)\ge i$. We choose
+$s_1<s_2<\cdots$ such that
+\[ s_i\ge t_i,\qquad 3\mid s_i,\qquad 2^{a_i+1}\mid s_i,\qquad s_{i+1}\equiv s_i/2\pmod{L_i}. \]
+Let $s_1$ be any large enough multiple of $6$ (here $a_1=0$). Given $s_i$, put $s_{i+1}=s_i/2+L_ik$ with $k\ge1$. Both terms are divisible by $3$ and by
+$2^{a_i}$. The condition $2^{a_{i+1}+1}\mid s_{i+1}$ is, after division by $2^{a_i}$, a linear congruence for $k$ modulo a power of $2$. The coefficient of
+$k$ is the odd number $L_i/2^{a_i}$, so the congruence has a solution, and $k$ can be taken as large as we like in its class. We
+choose it so that $s_{i+1}>s_i$ and $s_{i+1}\ge t_{i+1}$.
+
+Let $f(s_i)=s_{i+1}$ for all $i$, and $f=T$ elsewhere. Since $s_{i+1}>s_i>s_i/2=T(s_i)$, we have $E_f=\{s_1,s_2,\dots\}$. The orbit of $s_1$ is
+$s_1,s_2,\dots$, which proves (1). If exactly $i\ge1$ of the $s_j$ are at most $X$, then $t_i\le s_i\le X$, so $g(X)\ge g(t_i)\ge i$. This is
+the first bound in (2). By \eqref{eq:preimages}, $A_f$ is the union of the sets $\{2^js_i:j\ge0\}$, and each $s_i\le X$ contributes at most $1+\log_2X$
+elements up to $X$. This is the second bound. For (3), $L$ divides $L_i$ as soon as $i\ge L$, and $f(s_i)=s_{i+1}\equiv T(s_i)\pmod{L_i}$; so
+$f(n)\equiv T(n)\pmod L$ except possibly at $s_1,\dots,s_{L-1}$.
+For (4), a cycle of $f$ contains no $s_i$, since the $f$-orbit of $s_i$ is unbounded; so it is a cycle of $T$. A cycle of $T$ contains no multiple
+$s$ of $3$, because going back along the cycle from $s$ would give $2s,4s,8s,\dots$, which are all different. So $f=T$ on it, and it is a cycle of $f$.
+\end{proof}
+
+\begin{corollary}\label{cor:thinedit}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Fix an odd multiple $z$ of $3$. No list of properties of $T$ that also hold for the map $f$ with $f(z)=z$ and $f=T$ elsewhere implies $C_{\mathrm{cyc}}$. This
+includes every true statement about $T$-orbits whose allowed exceptional sets of starts may be enlarged by $\{2^jz:j\ge0\}$.
+\item Fix $g$ and a map $f$ as in Theorem~\ref{thm:thinedit}{\rm(c)}. No list of properties of $T$ that also hold for $f$ implies $C_{\mathrm{div}}$. If $C_{\mathrm{cyc}}$ holds for $T$, it may be added to the list.
+\item A map obtained from $T$ by finitely many changes is a model in which $C_{\mathrm{div}}$ fails only if $C_{\mathrm{div}}$ is false for $T$ itself.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For (i) and (ii) take the maps of Theorem~\ref{thm:thinedit}(a) and (c) as $M$; in (ii), if $C_{\mathrm{cyc}}$ holds for $T$, it holds for $f$ by property~(4). Part~(iii) is Theorem~\ref{thm:thinedit}(b).
+\end{proof}
+
+So the two halves behave differently. For $C_{\mathrm{cyc}}$ one changed value is enough. For $C_{\mathrm{div}}$ no finite change
+helps, and an infinite change as thin as we like does. The proof changes $T$ at multiples of $3$ only, and this is what keeps
+$A_f$ small. If $E_f$ contains an integer prime to $3$, then $A_f$ contains all its predecessors, and there are at least $X^{0.84}$ of them up
+to $X$ for large $X$~\cite{kl2003}.
+
+\begin{remark}\label{rem:editlimits}
+The theorem shows what the premises must include, not that density arguments are useless. Under $T$ every orbit contains an
+integer prime to $3$, since the odd part $u$ of $n$ occurs in the orbit of $n$ and $T(u)\equiv2\pmod3$. The maps of (a) and (c) violate this. Mazur~\cite[Cor.~1.2]{mazur2026density} deduces from this premise and from a theorem on predecessors, whose proof we did not check, that the
+positive integers that do not reach $1$ under $T$ are either none or a set of positive lower density; Section~\ref{sec:density} says how this combines with a density statement.
+The premise that every orbit contains an integer prime to $3$ does not give $C_{\mathrm{div}}$ either. The map of~\cite{rs-paper460} has the same values at the odd integers as $T$, up to their order, so all these values are
+$\equiv2\pmod3$ and the premise holds for it; and it has an unbounded orbit.
+\end{remark}
+
+If the size of the change is bounded as well, thin edits are no longer free. For maps $3x+d(x)$ with $d(x)\in\{1,7,\dots,43\}$,
+\cite{evanoman-wave99a-2026} (Theorem~III) states that an unbounded component of size $O((\log X)^2)$ needs at least
+$c(\log X)^2-O(\log X)$ changed values up to $X$, with $c=1/(6\ln2\ln\tfrac32)$ and natural logarithms. We did not check this.
+
+\paragraph{Order of strength.} A larger class has fewer uniform premises, so it gives a weaker barrier. In Table~\ref{tab:uniform} the row of Mangano is stronger than that of Pang: its maps also have one
+affine step on each residue class, and they agree with $T$ off a set of small density. The class of Berglund contains that of Crandall, and also the maps with $d<0$. So its premises hold on both, and each of the four maps in that row is enough for the
+barrier. The row of Manoharan and the second row of \cite{quandle2026} are cases of Theorem~\ref{thm:wall6}(i) with premises that are also behind Wall~2. The rows over $\mathbb F_2[t]$, $\mathbb F_2[x]$ and $\Z[\sqrt{-2}]$ have different domains, and we see no way to compare them with
+the others or with each other. The same holds for $\Z\setminus\{0\}$. Theorems~\ref{thm:closeclass} and~\ref{thm:thinedit} are not comparable. The first keeps a finite table and changes $T$ on a set of positive density. The second changes
+$T$ on a set of density zero, if $g$ grows slowly, and gives up the finite table. By the limit quoted after Theorem~\ref{thm:closeclass}, only $T$ itself has both properties.
+
+Among the edited maps, Theorem~\ref{thm:thinedit}(c) is at least as strong as the second row of \cite{cassidy-mod192-2026} in Table~\ref{tab:edited}, since it has congruences to every modulus and any rate $g$. It is not
+comparable with the first row of that source. There $A_f$ is smaller by the factor $g$, but there are about $\log_2X$ edits up to $X$, and they are not congruent to $T$ modulo $5$ or $27$. By part~(b) no finite set of edits is known to do the same, and
+$|A_f\cap[1,X]|$ is never below $\log_2X-O(1)$ when there is an edit, so (c) is within the factor $g$ of the least possible. It is also at least as strong as the row of
+\cite{mathdiscoveries2026}, where about $\log X$ values and $(\log X)^2$ starts up to $X$ are changed and no congruence is claimed. The map of~\cite{rs-paper460} is not comparable with (c). It affects a set of starts of positive lower density. In return its
+odd values are those of $T$, its iterates follow those of $T$ modulo each fixed number for longer and longer times, and its unbounded orbit satisfies the bound on runs of rises that the source proves for $T$.
+The map of Quijada changes nothing that happens above a given level before the first passage below it, except for the starts $w_k$; this premise fails for~(c), where the unbounded orbit itself is changed at every step.
+Theorem~\ref{thm:undecidable}(ii) has no place in this order, because it is not a barrier.
+
+\paragraph{Remarks on the sources.}
+The copy of Kurtz and Simon~\cite{ks2007} that we could obtain, a draft of 26 December 2006, has an empty section headed ``The Main Result''; it proves only the statement on register
+machines (Theorem~2.3), and we did not see the published proof.
+The hardness map in \cite{numlogic2026} (\S2.2) describes its density-zero row as ruling out every method that survives density-zero changes. The construction behind that row converges at every integer and
+concerns provability in Peano arithmetic; the unconditional statement is Theorem~\ref{thm:thinedit}.
+The proof of \cite{rs-paper460} uses an effective form of the subspace theorem and a theorem on the density of predecessors, which it cites from other recent papers; we did not check it. The argument of Quijada is called a sketch in the source. It is
+complete for an unbounded orbit; that the set of starts with an unbounded orbit has positive density depends on the density of the predecessors of $v_0$.
+In the tables, rows without an asterisk were not recomputed.

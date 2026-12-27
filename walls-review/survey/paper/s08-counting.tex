@@ -1,0 +1,187 @@
+\section{Wall 4: counting cycles}\label{sec:counting}
+
+The wall is Theorem~\ref{thm:wall4} (page~\pageref{thm:wall4}). Its controls are the structures $\mathbf N\cup O$ for
+$C_{\mathrm{cyc}}$; it does not concern $C_{\mathrm{div}}$.
+
+A \emph{shell} is a pair $(K,m)$ with $K\ge m\ge1$; we write $D=2^K-3^m$ and $\Sigma$ for the set of words of length $K$
+with $m$ odd letters. A counting argument for $C_{\mathrm{cyc}}$ estimates, on each shell with $D>0$, the number of
+$w\in\Sigma$ for which the cycle point $x_w=c(w)/D$ is an integer. If the numerators $c(w)$ were uniformly
+distributed modulo $D$, the expected number of integral cycles on a shell with $\gcd(K,m)=1$ would be the number of
+words up to rotation divided by $D$,
+\[ E(K,m;1)=\frac1m\binom{K-1}{m-1}\frac1D=\frac1K\binom Km\frac1D . \]
+Fix $\rho$ with $\frac12<\rho<\log_32$ and consider the shells with $\rho\le m/K<\log_32$. There
+$\binom Km\le2^{Kh(\rho)}$, and $D$ can be much smaller than $2^K$, but a bound of Baker type gives
+$D\ge c\,2^KK^{-C}$ for absolute constants $c,C>0$ (Rhin~\cite{rhin1987}). So the terms are at most
+$2^{-(1-h(\rho))K}$ up to a power of $K$, and their sum over these shells converges; at the critical ratio the rate is
+$2^{-(1-h(\log_32))K}=0.9659^K$. Over all $m$ with $D>0$ the sum diverges: for fixed $K$ it is about $1/K$, from $m$
+near $K/2$. The shells with $m/K<\rho$ need no count: by Lemma~\ref{lem:height}(b) the least element of a positive
+cycle on them is below a constant that depends only on $\rho$, so they contain finitely many integral cycles in all.
+A count of this kind can show that the expected number is small. It cannot show that the number is zero: a premise such as ``the expected number on this shell is below
+$1$'', or ``the number is at most a bound that is at least $1$'', holds for a structure with one cycle on the shell
+as well as for one with none. This section says which maps are controls for such premises, gives the exact sense in
+which two maps have the same counting data, and lists the proved results. The wider reading of this wall is in
+Section~\ref{sec:wider}.
+
+This section adds to the wall the sources with their dates, the proved counts, and a
+statement about the maps $T_d$: on every shell, $T$ and $T_d$ have the same number of words whose numerator is divisible by a
+given modulus prime to $d$ (Theorem~\ref{thm:samedata}(b)).
+
+\begin{small}
+\begin{longtable}{L{0.16\textwidth}L{0.10\textwidth}L{0.35\textwidth}L{0.16\textwidth}L{0.07\textwidth}}
+\caption{Counting statements. ``Heuristic'' means that the source presents the statement as one.}\label{tab:counting}\\
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & Control or model & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lagarias \cite{lagarias1990}, \S3.5 & 1990 & heuristic: numerators uniform modulo $D$; finitely many primitive cycles
+of each length expected; the hypothesis is false in detail & the same prediction for every $3x+k$ & \sA\\
+Lagarias \cite{lagarias1990}, Thms.~4.1--4.2 & 1990 & bounds on the number of words with numerator $\equiv0\pmod
+M$, for some ranges of $M$; they exclude no cycle & --- & \sW\\
+Tao \cite{tao2011}, (6)--(7) & 2011-08-25 & heuristic: expected count $\sum\binom{a-1}{k-1}/(2^a-3^k)$, terms about
+$0.9659^a$ near $k/a=\log_32$ & --- & \sA\\
+De Jesus \cite{dejesus2026}, Props.~2.1--2.2 & 2026-06-29 & two probability measures on the primitive words of a
+shell with the same law of the numerator modulo every $d\le D^\theta$ and different mass on closing words &
+the two measures & \sW\chk, \sC\\
+\cite{rs-post22}, \S5 & 2026-10-20 & at the critical row the expected count is below $1$; an exclusion must show
+that a count is zero below its expectation. The first part of \cite{rs-post144} (2026-12-01) says the same of
+equidistribution over all residues & $T_k$ & \sA\\
+\cite{rs-post139} & 2026-12-01 & for $K=8,16,24,27$ and the largest $m$ with $D>0$, the number of ordered pairs of distinct words with
+$c(w)\equiv c(w')\pmod D$ is $0.95$, $1.01$, $0.94$, $0.96$ times $(\#\Sigma)^2/D$, so a second-moment count does no better than
+the random model & --- & \sC\chk\\
+Hong \cite{hong2026}, Thm.~1, Cor.~2, \S8 & 2026-12-20 & the number of positive cycles of $T_b$ on a shell is
+asymptotic to the random-model count when $b=D/g$ with $g$ small; at $b=1$ the method cannot exclude one cycle &
+$T_b$ & \sW\\
+\cite{doan2026a}, Wall~4 & 2026-12-22 & the cycle count up to a bounded error is the same in $\mathbf N$ and $\mathbf
+N\cup O$; at $(27,17)$ the expected number for $3n+5$ is $0.31$, and $3n+5$ has two cycles & $\mathbf N\cup O$, $T_5$ &
+\sW\chk\\
+\end{longtable}
+\end{small}
+
+\subsection{Why $3x-1$ is not a control here}
+
+The usual control $T_{-1}$ does not serve for counting. Its periodic point with parity word $w\in\Sigma$ is
+$-c(w)/D$ (Theorem~\ref{thm:samedata}(a) below), and $c(w)>0$. So $T_{-1}$ has positive periodic points only on shells
+with $3^m>2^K$; its cycles through $1$, $5$ and $17$ lie on the shells $(1,1)$, $(3,2)$ and $(11,7)$. A count of
+positive cycles of $T$ looks only at shells with $2^K>3^m$, and on those $T_{-1}$ has no positive periodic point at
+all. So on every shell that such a count looks at, $T_{-1}$ satisfies the conclusion, and it is not a model in the
+sense of Definition~\ref{def:barrier}. It is a control only for premises that do not see the sign of $2^K-3^m$; for
+those, $T$ itself has cycles on shells with $D<0$, namely its negative cycles, so they are not premises about
+positive cycles.
+
+\subsection{Controls for premises about counts}
+
+Besides the structures $\mathbf N\cup O$ of Theorem~\ref{thm:wall4}, the maps $T_d$ are controls for premises about expected
+numbers, and about counts at moduli prime to $d$ (Theorem~\ref{thm:samedata}). For $d\ge1$ the periodic points of $T_d$ on a shell with $D>0$ are positive, and by Theorem~\ref{thm:samedata}(a)
+below every word that gives an integral cycle of $T$ gives one of $T_d$, and more words may do so when $\gcd(D,d)>1$. The example of~\cite{doan2026a} shows this on the shell $(27,17)$, where
+$D=2^{27}-3^{17}=5077565=5\cdot71\cdot14303$. With the factor $\gcd(D,d)$ for $T_d$, the expected number of cycles is
+\[ E(K,m;d)=\frac1m\binom{K-1}{m-1}\frac{\gcd(D,d)}{D}, \]
+which is $0.0615$ for $T$ and $0.3077$ for $T_5$ (we recomputed both; $\frac1{17}\binom{26}{16}=312455$). Both are
+below $1$. We computed all periodic points of $T$, $T_{-1}$ and $T_5$ on this shell: $T$ and $T_{-1}$ have none, and
+$T_5$ has $54$, which form its two cycles through $187$ and $347$. These are the images under $x\mapsto5x$ of the
+rational cycles of $T$ through $187/5$ and $347/5$. So the premise ``the expected number of cycles on $(27,17)$ is
+below $1$'' holds for $T$ and for $T_5$, and the conclusion ``there is no cycle on $(27,17)$'' fails for $T_5$. The
+structure $\mathbf N\cup O$ changes every count of cycles by at most the number of cycles in $O$.
+
+The next theorem says exactly which counting data $T$ and $T_d$ share. The closest sources are \S1
+of~\cite{rs-post22}, which conjugates $T$ to $T_k$ on $\Ztwo$ by $x\mapsto kx$, and the example
+of~\cite{doan2026a}. We did not find in the sources the statement at every modulus, or the condition on the sign
+that excludes $T_{-1}$. For the odd map in place of the numerators, Yuno~\cite[III, Sec.~3]{yuno2026} (2026-11-27) states
+that the stationary law modulo $p^k$ for $px+q$ is the image of the law for $px+1$ under $x\mapsto qx$, and concludes that it does
+not tell $T$ from $T_{-1}$, $T_5$ and $T_{13}$.
+
+\begin{theorem}[consolidating \cite{lagarias1990,rs-post22,doan2026a}]\label{thm:samedata}
+Fix a shell $(K,m)$, let $D=2^K-3^m$, and let $d$ be odd.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The periodic point of $T_d$ with parity word $w\in\Sigma$ repeated is $d\,c(w)/D$. It is positive if and only
+if $dD>0$, and it is an integer if and only if $D/\gcd(D,d)$ divides $c(w)$.
+\item For every $M\ge1$ prime to $d$ and every residue $r$ modulo $M$,
+\[ \#\{w\in\Sigma:\ d\,c(w)\equiv dr\pmod M\}=\#\{w\in\Sigma:\ c(w)\equiv r\pmod M\}. \]
+In particular the numbers of words with $M\mid d\,c(w)$ and with $M\mid c(w)$ are equal.
+\item Let $O$ be a finite union of cycles of $T$ made of positive rationals that are not integers. For every $X$,
+the numbers of cycles with at most $X$ elements in $\mathbf N\cup O$ and in $\mathbf N$ differ by at most the number
+of cycles in $O$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $x\in\Zt$ the numbers $x$ and $dx$ have the same parity, since $d$ is odd, and $T_d(dx)=dx/2=d\,T(x)$ if $x$ is
+even, $T_d(dx)=(3dx+d)/2=d\,T(x)$ if $x$ is odd. So $x\mapsto dx$ carries $T$ to $T_d$ on $\Zt$ and preserves parity
+words.
+
+(a) The unique rational with $T$-parity word $w$ repeated is $x_w=c(w)/D$, so the unique one for $T_d$ is
+$d\,c(w)/D$. Since $m\ge1$, $c(w)>0$, which gives the sign. Put $g=\gcd(D,d)$. Then $D\mid d\,c(w)$ if and only if
+$(D/g)\mid(d/g)\,c(w)$, and since $D/g$ and $d/g$ are coprime this holds if and only if $(D/g)\mid c(w)$.
+
+(b) Multiplication by $d$ is a bijection of $\Z/M\Z$ when $\gcd(M,d)=1$.
+
+(c) A cycle of $T$ consists of integers only or of non-integers only, since $T$ maps integers to integers and the
+reduced denominator never increases along an orbit. So the cycles in $\mathbf N\cup O$ are those in $\mathbf N$
+together with those in $O$.
+\end{proof}
+
+\paragraph{The barrier.} On the shell $(27,17)$ take $d=5$. For a modulus $M$ prime to $5$ consider the counts
+$\#\{w\in\Sigma:c(w)\equiv r\pmod M\}$, and let $P$ be any list of true statements about these counts, for such
+moduli, that do not change when the residues are multiplied by a unit modulo $M$: the numbers of words with
+$M\mid c(w)$, the multiset of the counts, any bound on their deviation from $\#\Sigma/M$. By part~(b) the counts for
+$T_5$ are those for $T$ after the relabelling $r\mapsto5r$, so $P$ holds for $T_5$ as well. A statement about a single
+nonzero residue need not hold: for $M=3$ the counts for $r=0,1,2$ are $0$, $6126818$, $2309467$ for $T$, and the last
+two are exchanged for $T_5$. At $M=D/5=71\cdot14303$ both maps have $54$ closing words. By part~(a) these $54$ words give the
+periodic points of $T_5$ on the shell, and $T$ has none, since none of the $54$ numerators is divisible by $D$. So
+$(P,T_5)$ is a barrier for the conclusion that no word of the shell gives an integral cycle. The data that separate
+$T$ from $T_5$ are counts at moduli divisible by $5$, among them the count at $D$, which for $T$ is the conclusion
+itself, and statements that depend on the labels of the residues. The same
+holds on every shell on which some $T_d$ with $d\mid D$, $d>1$, has a cycle; on $(5,3)$, for instance, $T_5$ has the
+cycles through $19$ and $23$. By part~(a) with $d=-1$, no such barrier uses $T_{-1}$.
+
+De Jesus~\cite{dejesus2026} (Proposition~2.2) proves the same separation with a different kind of model: for the
+uniform measure $\mu_0$ on the primitive words of a shell, the measures $\mu_0\pm\varepsilon(I-P_\theta)g$ are
+probability measures with the same law of the numerator modulo every $d\le D^\theta$, and their masses on the closing
+words differ by $2\varepsilon f_\theta^2\|g\|_2^2$, where $f_\theta=\|(I-P_\theta)g\|_2/\|g\|_2$. Here the model is a
+measure on words, not a map. The source computes $f_{0.30}$ close to $1$ on three shells and does not claim a
+uniform version. We checked the identity of Proposition~2.2, not the computations. For premises that only bound the size of a set of words, the model can be a set of words with one
+element (Section~\ref{sec:relaxed}).
+
+\subsection{What the proved results say}
+
+Lagarias~\cite{lagarias1990} (\S3.5) introduced the random model: the numerators uniform modulo $D$, and the
+rotations of a primitive cycle word independent. He calls this hypothesis ``certainly false'' in detail, since the
+denominators within one cycle are correlated, and uses it only to predict finitely many primitive cycles of each
+length, for every $3x+k$ alike. His formula is a power of $\#\Sigma/D$ with exponent the length, not the expression
+$E(K,m;r)$ above. He proves bounds on the number of words with numerator divisible by $M$ for some ranges of $M$
+(Theorems~4.1 and~4.2); they exclude no cycle. Tao~\cite{tao2011} (displays (6)--(7)) writes the expected count as
+$\sum_{a,k}\binom{a-1}{k-1}/(2^a-3^k)$, which counts odd starting points of cycles; near the critical
+ratio $k/a=\log_32$ its terms are about $0.9659^a$ ($2^{h(\log_32)-1}=0.96591$, recomputed). The quantity $E(K,m;r)$ of~\cite{doan2026a} is Tao's term divided by $m$, so
+that each cycle is counted once, and multiplied by $\gcd(D,r)$.
+
+Hong~\cite{hong2026} (2026-12-20) proves the random model exact in a range: for $\varepsilon n\le k\le(1-\varepsilon)n$
+and $b=D/g$ with $g\le\exp(c\sqrt n)$ for a constant $c>0$ (a larger bound on $g$ in one of the two statements),
+the number of positive primitive cycles of $T_b$ with period $n$ and $k$ odd steps is asymptotic to the random-model count (Theorem~1, Corollary~2). By
+Theorem~\ref{thm:samedata}(a) these cycles are the words with $g\mid c(w)$, so the theorem is a statement on the
+residues of $c(w)$ modulo the small number $g$, and the maps $T_b$ have many cycles on the shell. At $b=1$, that is
+$g=D$, Section~8 of the paper shows that one cycle contributes $2^{-nh^\ast+O(\log n)}$ to the moments that the method controls,
+so the method cannot exclude a single integral cycle; Corollary~19 is a conditional statement of finiteness. We read
+the statements, not the proofs of Sections~2--7.
+
+Section~5 of~\cite{rs-post22} (2026-10-20) states explicitly, as a reading, that an exclusion must show a count to be
+zero below its expectation, and that no equidistribution modulo divisors of $D$ can do this. The same reading is in the
+first part of~\cite{rs-post144} (2026-12-01), which asks for a statement that is special to the residue $0$. De
+Jesus~\cite[Problem~11.3]{dejesus2026-realization} (2026-10-20) makes the same remark on a second-moment bound for a set of
+residues: moving one point changes the moment by $O(1)$, so the bound cannot exclude a given starting value. \optsrc{The page on
+barriers of~\cite{plasma2026} states that a count of exceptions cannot exclude one given integer; we did not determine
+the date of that page.} The measures of De Jesus (2026-06-29) are earlier, but
+they concern the law of the residues, not the count; the example of~\cite{doan2026a} with a map is later
+(2026-12-22).
+
+\paragraph{Order of strength.} Among the proved rows, Hong's theorem, read through
+Theorem~\ref{thm:samedata}(a), gives the number of words with $g\mid c(w)$ for small $g$: it proves for $T_b$ with
+$b=D/g$ the count that the random model predicts, and says nothing at $b=1$. Lagarias's Theorems~4.1 and~4.2 bound counts of the same kind, the numbers of words with
+$M\mid c(w)$; we did not compare their ranges of $M$ with Hong's. The three barriers are not comparable: the measures
+of De Jesus have the same law modulo every $d\le D^\theta$, divisors of $D$ included; the maps $T$ and $T_5$ of
+Theorem~\ref{thm:samedata} share only statements at moduli prime to $5$ that do not depend on the labels of the
+residues, but they are maps; and \S5 of~\cite{rs-post22} gives no model.

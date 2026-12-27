@@ -1,0 +1,603 @@
+\section{Wall 5: certificates}\label{sec:certificates}
+
+The wall is Theorem~\ref{thm:wall5} (page~\pageref{thm:wall5}). It is a class of certificates for $C_{\mathrm{div}}$ and has no
+controls; it does not concern $C_{\mathrm{cyc}}$.
+
+A \emph{descent certificate} is a finite or bounded object that would prove that every large positive
+integer becomes smaller, in some weighted size, within a bounded number of steps. We found
+\NumCertStatements{} statements about such certificates in \NumCertSources{} sources. Most of them say that
+no certificate of a given kind exists; a few are questions, equivalences or positive results. They fall on
+three axes: bounded corrections to the size (Section~\ref{sec:cert-bounded}), unbounded corrections built
+from valuations (Section~\ref{sec:cert-valuation}), and matrix, automaton and termination-order certificates
+(Section~\ref{sec:cert-matrix}). Theorem~\ref{thm:C} contains many of the statements on the first axis, and
+Theorem~\ref{thm:R} several of the one-stage statements on the second.
+
+The theorem is stated for bounded corrections. This section adds the sources with their dates, the
+classes on the other two axes, and the conclusion that a certificate of each class would give.
+
+\subsection{Certificates and the points that defeat them}\label{sec:cert-models}
+
+As in Section~\ref{sec:barrier}, $\mathbf N$ denotes the positive integers with $T$. Let $\mathcal V$ be a class of
+functions $V\colon\mathbf N\to\R$ and $J\ge1$. A \emph{weak $J$-certificate} in $\mathcal V$ consists of
+$V\in\mathcal V$, $X_0\ge1$ and a selection $t(n)\in\{1,\dots,J\}$ for $n\ge X_0$, which may depend on $n$ in any way,
+such that $V(T^{t(n)}n)\le V(n)$ for all $n\ge X_0$. It is \emph{strict} if $<$ holds, and \emph{uniform} if $V$ has a positive
+lower bound and $V(T^{t(n)}n)\le\rho V(n)$ for a fixed $\rho<1$; in logarithmic form, a uniform certificate is bounded
+below and drops by a fixed $\varepsilon>0$. It has a \emph{fixed horizon} if $t$ is constant, and acts \emph{at every step} if $J=1$. No weak
+$J$-certificate exists if and only if for every $V\in\mathcal V$ and every $X_0$ some $n\ge X_0$ has $V(T^tn)>V(n)$ for
+all $1\le t\le J$. The class of \emph{bounded corrections} consists of the functions $\log n+b(n)$ with $b$ bounded, or
+equivalently of the functions $n\,U(n)$ with $0<\lambda\le U\le\Lambda$. \emph{Residue corrections} are the case
+$b(n)=c(n\bmod Q)$.
+
+The same data are \emph{valid} for a structure $(A,F)$, where $A$ is a set of positive integers and $F$ maps $A$ to
+itself, if the inequality holds with $F$ in place of $T$ for all $n\in A$ with $n\ge X_0$. Condition~(N1) of
+Definition~\ref{def:barrier} is read over these structures, and (N2) is the statement that no certificate is valid for
+$\mathbf N$, or, in a row about another map, for that map.
+
+\paragraph{What a certificate would prove.} The results of this section are non-existence barriers, form~(b) of
+Definition~\ref{def:barrier}. The conclusion $C$ depends on the kind of certificate. Besides $C_{\mathrm{div}}$ we use
+three conclusions about a structure $(A,F)$ as above:
+\begin{itemize}[nosep]
+\item[$C_{\mathrm{fin}}$:] $F$ has only finitely many cycles;
+\item[$C_{\mathrm{ret}}$:] for some $X_0$ every orbit enters $[1,X_0)$; this holds if and only if
+$C_{\mathrm{div}}$ and $C_{\mathrm{fin}}$ hold;
+\item[$C_{\mathrm{one}}$:] every orbit reaches $1$; for $\mathbf N$ this is the conjecture, $C_{\mathrm{cyc}}$ and
+$C_{\mathrm{div}}$ together.
+\end{itemize}
+No certificate that starts at an unspecified $X_0$ gives $C_{\mathrm{cyc}}$, since it says nothing about cycles through
+integers below $X_0$. If it gives $C_{\mathrm{ret}}$, the conjecture is reduced to the finitely many $n<X_0$. Call $V$
+\emph{proper} if $\{n:V(n)\le c\}$ is finite for every $c$. Bounded corrections are proper. The next
+lemma gives (N1) for certificates that are real functions on the integers. For the others (stages, well-founded
+comparisons, termination proofs) we say below why it holds.
+
+\begin{lemma}\label{lem:cert-conclusion}
+Let a weak certificate $V$, $X_0$, $t$ be valid for $(A,F)$, where any $t(n)\ge1$ is allowed, without a bound $J$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $V$ is proper, then $C_{\mathrm{div}}$ holds for $F$.
+\item If the certificate is strict, then every cycle of $F$ has an element below $X_0$, so $C_{\mathrm{fin}}$ holds.
+\item If it is strict and $V$ is proper, or if $V$ is bounded below and drops by a fixed $\varepsilon>0$, then
+$C_{\mathrm{ret}}$ holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+From $n$ follow the chain $n_0=n$, $n_{i+1}=F^{t(n_i)}n_i$ as long as $n_i\ge X_0$. In (iii) it is finite: either the
+$n_i$ are distinct elements of the finite set $\{V\le V(n)\}$, or each step lowers $V$ by $\varepsilon$. So every orbit
+enters $[1,X_0)$. In (i), if the orbit of $n$ enters $[1,X_0)$ infinitely often, it repeats a value. If not, some chain on
+it stays in $[X_0,\infty)$ for ever and in a finite set $\{V\le c\}$, and again a value is repeated. So the orbit is
+eventually periodic. In (ii), on a cycle contained in $[X_0,\infty)$ the chain would decrease $V$ for ever within a finite
+set. Distinct cycles are disjoint, so there are fewer than $X_0$ of them.
+\end{proof}
+
+The equivalence stated for $C_{\mathrm{ret}}$ follows in the same way. If every orbit enters $[1,X_0)$, so does every tail
+of it, so a value repeats, and every cycle has an element below $X_0$. Conversely, take $X_0$ larger than one element of
+each of the finitely many cycles.
+
+The column $C$ of the tables gives the conclusion that a valid certificate would have. On the first axis it is
+$C_{\mathrm{div}}$ where weak certificates are excluded and $C_{\mathrm{ret}}$ where strict or uniform ones are. On the
+second axis a weak certificate proves nothing by itself, because $V$ need not be proper; there the column gives the
+conclusion for the strict certificates in the class, which are excluded with the weak ones. It is $C_{\mathrm{fin}}$,
+and $C_{\mathrm{ret}}$ if $V$ is bounded below and drops by a fixed amount. On the third axis it is $C_{\mathrm{one}}$ for a
+termination proof (Section~\ref{sec:cert-matrix}). In rows about another map the conclusion is about that map. The row of
+\cite{kohl2008} concerns maps of $\Z$ and states the condition under which (N1) holds there.
+
+The integers on which the certificates fail lie close to points of $\Ztwo$, which the tables name. For bounded
+corrections the point is $-1$ in most sources, $-5$ in \cite{salah2026} and in one theorem of \cite{aksman2026}, a point of the
+cycle of $1^M0$ in one statement of \cite{florendo2026}, the trivial point $1$ in \cite{preece2026}, whose weight is coarser than
+the size, and any point of a negative cycle or any expanding point in the general statements. For valuations it lies on a cycle that avoids the centres of the valuations, such as
+those of $-5$ and $-29/11$ or that of a word $1^a0$, or the orbit alternates between an expanding and a contracting cycle, such as $-1$ and
+$1/5$. For sums over digit windows it is generic for a measure of positive entropy on the binary expansions, by a
+theorem of Host~\cite{host1995}. On the third axis the arctic results for the system $\mathcal T$ of
+Section~\ref{sec:cert-matrix} use integers close to $-1$, $1$ and $1/5$, the results on its subsystems use points with
+normal binary digits, the theorems on real matrices use a generic point or random parity words, one theorem on automata
+uses two cycles, and most of the others use an algebraic fact and no point. A dash in the column $C$ or in the column
+of the points means that the row is not a barrier in this sense (a question, a positive result, an auxiliary lemma,
+or a statement about another problem) or that we did not determine the entry.
+
+\subsection{Bounded corrections}\label{sec:cert-bounded}
+
+The main statements are the following.
+\begin{enumerate}[label=(A\arabic*),nosep]
+\item\label{st:hsieh} \cite[Thm 3.1]{hsieh2026}: for all $k,J\ge1$ and $c\colon\Z/2^k\to\R$ there is no weak
+$J$-certificate $\log_2n+c(n\bmod2^k)$; every $n\equiv-1\pmod{2^{k+J}}$ has $V(T^tn)>V(n)$ for
+$1\le t\le J$.
+\item\label{st:sharpe} \cite[Thm 4.3]{sharpe2026}: for every $U\colon\mathbf N\to\Q$ with $0<\lambda\le U\le\Lambda$
+and all $J$, $X_0$ and $\rho<1$, not every $n\ge X_0$ has some $t\le J$ with
+$T^tn\,U(T^tn)\le\rho\,n\,U(n)$.
+\item\label{st:marchetto} \cite[Thm exactboundary]{marchetto2026}: for an arbitrary schedule $\sigma$, a
+bounded $w$ with $V(T^{\sigma(n)}n)\le V(n)$ for all odd $n$ outside a given finite set, where
+$V=\log_2n+w$, exists if and only if the cumulative logarithmic gains along $\sigma$-walks are bounded. The
+condition is asked only at odd $n$, so the class contains the weak certificates; the conclusion $C_{\mathrm{div}}$ is
+claimed for those.
+\item\label{st:atlas} \cite[energy note, (E6)]{atlas2026}: for $a>0$, bounded $b$ and all $L,X_0$ there is an
+odd $n>X_0$ whose first $L$ steps are odd and whose $V=a\log n+b$ satisfies $V(T^jn)>V(n)$ for
+$1\le j\le L$.
+\end{enumerate}
+
+\begin{longtable}{L{0.16\textwidth}L{0.11\textwidth}L{0.335\textwidth}L{0.07\textwidth}L{0.11\textwidth}L{0.06\textwidth}}
+\caption{Bounded corrections.}\label{tab:cert-bounded}\\
+\toprule
+Source & Date & Statement & $C$ & $2$-adic point & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & $C$ & $2$-adic point & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite[Thm 2.1, Cor 2.5]{kohl2008} & 2008-01-16 & no residue-class-wise affine permutation conjugates $T$ on
+$\Z$ to a map that is monotone, in Kohl's sense, off a finite set. Such a conjugate would give a
+finite set that meets every orbit of $T$ on $\Z$: this holds for surjective, non-injective maps of the class
+\cite[Rem.~1.5]{kohl2008}, and $T$ is one. The proof uses a bounded weight & $C_{\mathrm{ret}}$, on $\Z$ & $-1$ &
+\sW\\
+user1079 in \cite[comment 1109261]{tao2022mo} & 2022-09-22 & relaxed problem (moves $x/2$, $3x+1$ in any
+order; not a map), weight $1$: no move word shrinks the class $-1\bmod2^k$ & --- & $-1$; also $-13/9$ & \sW\\
+\cite[Thm 2]{preece2026} & 2025-07-11; this statement: version 1.1, 09-28 & Syracuse map, Zeckendorf height plus a function of
+$n\bmod2^K$, where the change of the height is replaced by the bound $3-\vv(3r+1)$ at the representatives $r<2^K$: no
+drop by a fixed $\varepsilon$ on this graph, because of the loop at $r=1$ & --- & $1$ & \sW\\
+\cite[Thms 3.1, 5.1]{hsieh2026} & 2026-06-05 & \ref{st:hsieh}; the same at a fixed horizon & $C_{\mathrm{div}}$ & $-1$ &
+\sW\chk\\
+\cite[Thm 4.3]{sharpe2026} & 2026-06-11 & \ref{st:sharpe} & $C_{\mathrm{ret}}$ & $-1$ & \sL\\
+\cite[L-A10]{macindoe2026}; \cite[Thm F]{wakaura2026}; \cite[Lock 1]{thomson2026} & 2026-07-07; 09-08; 12-06 &
+residue correction mod $2^k$: no strict certificate at every step for the maps $px+1$, $p\ge3$ odd; none for $T$
+with a drop $\varepsilon$ at every step; none for $T$ that is uniform at a fixed horizon & $C_{\mathrm{ret}}$ & $-1/(p-2)$; $-1$; $-1$ & \sW\\
+\cite{marchetto2026} & 2026-07-10; 07-17; 07-18 & no weak certificate with a residue correction mod $2^k$ at every step, or
+with bounded $w$ at the times of a parity stopping rule that stops $1^d$, for instance after a fixed number of steps
+(07-17); \ref{st:marchetto} & $C_{\mathrm{div}}$ & $-1$ & \sW\\
+\cite[Thm 5.3]{salah2026} & 2026-08-12 & Syracuse map, bounded correction: no uniform drop at every step & $C_{\mathrm{ret}}$ &
+$-5$ & \sW\chk\\
+\cite[braids note, \S5; energy note; THM-4594(c)]{atlas2026} & 2026-09-17; 09-22 (repository created 09-23); 10-07 & residue
+correction for any modulus: no descent, weak or strict, over a fixed block; \ref{st:atlas}; no descent of a
+residue correction within a bounded window (10-07) & $C_{\mathrm{div}}$ & $-1$ & \sW\\
+\cite[Prop.~4.3, Thm 4.5]{florendo2026} & 2026-10-10; this text: 12-24 & Syracuse map, graph of the odd classes mod $2^k$ with
+weights $\log_23-\vv(3n+1)$: the loop at $-1$ has weight $\log_23-1>0$ for every $k\ge2$; without the classes inside
+$-1+2^{M+1}\Ztwo$, $2\le M<k$, the largest mean weight of a cycle is $\log_23-1-\frac1M>0$ & $C_{\mathrm{ret}}$ & $-1$; cycle of
+$1^M0$ & \sW\chk\\
+\cite{sokolov2026} & 2026-10-13 & a residue potential mod $2^d$ decreasing at every step exists if and only
+if every cycle of the residue graph has negative weight; the loop at $-1$ has weight $\log\frac32$, so there is none, for any $d$ & $C_{\mathrm{ret}}$ & $-1$ &
+\sW\\
+\cite[rounds 28, 29, 64]{principia2026} & 2026-11-11 & no strict $J$-certificate with a residue correction for
+any modulus (r28), nor with finitely many states and polynomial sizes that tend to infinity (r29); no nondecreasing height drops by
+$\varepsilon$ within $J$ steps, and no height that is continuous at $-1$ in $\Ztwo$ does (r64) & $C_{\mathrm{ret}}$; $C_{\mathrm{fin}}$ & $-1$ & \sW\\
+\cite[Thms 3.1--3.3]{aksman2026} & 2026-12-07 & fixed horizon $t$, $w(n\bmod Q)n^\alpha$ with $w>0$, $\alpha>0$: the ratio reaches
+$(3/2)^{t\alpha}$, so there is no weak certificate; weighted Koopman operators are not contractions, for $T$ and, by integers close to $-5$, for the first-return map on odd
+integers & $C_{\mathrm{div}}$ & $-1$; $-5$ & \sW\chk\\
+\cite[issue 116, comments of 12-07 and 12-13]{quandle2026} & 2026-12-07; 12-13 & $c(n\bmod M)\,n^{-s}$ with $c,s>0$ is not
+a supersolution for the inverse tree, since $\log n-s^{-1}\log c(n\bmod M)$ would then decrease at every step; no
+non-negative function that is eventually a polynomial on each class mod $M$ decreases at every step & $C_{\mathrm{ret}}$ &
+$-1$ & \sW\chk\\
+\cite[Thm (Wall 5)]{doan2026a} & 2026-12-22 & residue correction mod $2^k$, window $J$: no strict descent on a
+whole class $a\bmod2^r$, for a point $a$ of each negative cycle & $C_{\mathrm{ret}}$ & negative cycles & \sW\chk\\
+\end{longtable}
+
+In the second class of \cite{quandle2026} the function may be constant on some residue classes. A strict chain meets each
+of these at most once beyond a bound, and $V$ is proper on the union of the others, so $C_{\mathrm{ret}}$ holds there too.
+
+In the row of \cite{florendo2026} a certificate is a function of the class mod $2^k$ that, added to the weights, makes every
+edge at most $-\varepsilon$. The source shows that such a function exists if all cycles have mean at most $-\varepsilon$; a
+cycle of positive mean excludes it, by adding the inequalities around the cycle. For the smaller graph a certificate
+would concern only the orbits that meet $-1$ mod $2^{M+1}$ finitely often. By \cite[Prop.~4.7]{florendo2026} the odd integers
+whose orbit meets this class at least once have relative density~$1$.
+
+\paragraph{How often the case at $-1$ is stated.} That no potential $\log n+c(n\bmod2^k)$ descends, because of the
+integers close to $-1$, is stated for this potential itself in ten of these sources
+\cite{hsieh2026,macindoe2026,marchetto2026,wakaura2026,atlas2026,sokolov2026,principia2026,thomson2026,
+aksman2026,doan2026a}, nine by other authors and one, \cite{doan2026a}, our own. They state it for descent at every
+step, at a fixed horizon or within a window, and partly for weaker forms of descent. Others state results on larger or
+other classes that contain a form of it
+\cite{sharpe2026,salah2026,gettysburg2026,nashida2026,florendo2026,merle2026b,rs-post1,rs-paper3,rs-post5,rs-paper98,pang2026,
+rs-post216,rs-paper432}, partly at other points. The statement of \cite{quandle2026} on the supersolutions $c(n\bmod M)\,n^{-s}$ is
+weaker, since such a supersolution would give a potential that decreases at every step; its proof uses the integers close to $-1$.
+
+Statements on sieves, coverings, merging rules, templates and digit features are listed in
+Table~\ref{tab:cert-more} in the appendix.
+
+Statement~\ref{st:atlas} is the conclusion of the following theorem at $z=-1$. The closest sources are
+\cite{atlas2026}, which states it at $-1$, and \cite[Thm 5.2]{nashida2026}, which contains it along every
+expanding cycle. Earlier, for a fixed number of steps, \cite{marchetto2026} (2026-07-17) excludes weak certificates with any
+bounded correction, and \cite[T-A3-301]{gettysburg2026} (2026-09-05) those with any correction $o(\log n)$, both by integers
+close to $-1$. We did not find in the sources the case of an arbitrary expanding point of $\Ztwo$, nor the
+location and the density of the failing integers.
+
+\begin{theorem}[consolidating \cite{atlas2026,gettysburg2026,nashida2026,marchetto2026,sharpe2026}]\label{thm:C}
+Let $U\colon\mathbf N\to[\lambda,\Lambda]$ with $0<\lambda\le\Lambda<\infty$ be arbitrary, $V(n)=n\,U(n)$, $J\ge1$,
+and let $z\in\Ztwo$ be expanding. For all $k\ge0$ and $X_0\ge1$ there are $s\ge0$ and $n\ge X_0$ with
+$n\equiv T^s(z)\pmod{2^k}$ and $V(T^tn)>V(n)$ for $1\le t\le J$. For fixed $U$, $J$, $z$, $k$ these $n$
+have positive lower density.
+\end{theorem}
+
+So no weak $J$-certificate with a bounded correction exists. By Lemma~\ref{lem:cert-conclusion} this is a barrier to
+$C_{\mathrm{div}}$, and for the strict certificates to $C_{\mathrm{ret}}$.
+
+\begin{proof}
+Choose $L$ with $g_L(z)>(\Lambda/\lambda)(3/2)^J$; then $L>J$, since $g_L\le(3/2)^L$. Let $r=L+J+k$ and let
+$n_0\equiv z\pmod{2^r}$ with $n_0\ge2^{L+J}X_0$. For $s\le L+J$ the integer $n_0$ has the same first $s$ parities
+as $z$, so $T^sn_0=g_s(z)n_0+c_s/2^s$ with $c_s\ge0$. Hence $T^sn_0\ge g_s(z)n_0$, and
+$T^sn_0\ge n_0/2^s\ge X_0$. Build a chain: $s_0=0$; while $x_i=T^{s_i}n_0$ has some $t\in[1,J]$ with
+$V(T^tx_i)\le V(x_i)$, choose one and put $s_{i+1}=s_i+t$. Suppose the chain reaches a time $s_i\in(L-J,L]$.
+Then $V(x_i)\le V(n_0)$, so $\lambda\,g_{s_i}(z)\,n_0\le V(x_i)\le\Lambda n_0$ and
+$g_{s_i}(z)\le\Lambda/\lambda$. But $g_{j+1}\le\frac32g_j$ for all $j$, so
+$g_{s_i}(z)\ge(2/3)^{L-s_i}g_L(z)>(2/3)^Jg_L(z)>\Lambda/\lambda$. The gaps of the chain are at most $J$, so it
+cannot pass $L$ without landing in $(L-J,L]$. Hence it stops at some $s_i\le L$, and $n=x_i$ has no $t\le J$ with
+$V(T^tn)\le V(n)$. Moreover $n\ge X_0$ and $n\equiv T^{s_i}(z)\pmod{2^{k+J}}$.
+
+Density: each $n_0$ above gives such an $n=T^sn_0$ with $s\le L$, and $n\le(3/2)^L(n_0+1)$ because
+$T(y)+1\le\frac32(y+1)$. For fixed $s$ the map $n_0\mapsto T^sn_0$ is injective on the class of $z$ modulo
+$2^r$, since it is affine with slope $g_s(z)$ there. So the number of such $n$ up to $(3/2)^L(X+1)$ is at
+least $\bigl((X-2^{L+J}X_0)/2^r-1\bigr)/(L+1)$, a positive proportion of $(3/2)^LX$.
+\end{proof}
+
+\begin{remark}[Which points]\label{rem:C-points}
+For $z=-1$ the proof produces failing integers of the form $3^s2^{r-s}q-1$. The expanding rational cycles are
+exactly the negative ones, since $x_w<0$ if and only if $3^m>2^K$. So the theorem holds at $-1$, at $-5$, $-7$,
+$-10$, on the cycle of $-17$ and on every other negative rational cycle, for instance through $-19/11$ or
+$-65/49$. The proof uses the selection only at the points $T^sn_0$, $s\le L$, so $J$ only has to bound it near the
+orbit of $z$. This gives the variable-depth theorem of \cite{marchetto2026} (near $-1$ a parity rule that stops
+$1^d$ uses depth $d$), and \cite[Thm 5.3]{salah2026} (run the chain through odd points with the Syracuse step,
+which along $-5$ is one or two steps of $T$).
+\end{remark}
+
+For arbitrary bounded $U$ the failing integers need not contain a whole class $-1\bmod2^r$
+(Remark~\ref{rem:C-noclass} in the appendix), unlike in~\ref{st:hsieh}. For residue weights they do, near every
+negative rational cycle.
+
+The closest source for the next statement is \cite[Thm (Wall 5)]{doan2026a}, for moduli $2^k$; its loop argument
+excludes weak descent as well as strict. For cycles other than $\{-1\}$, moduli with odd prime factors occur in
+\cite[Thm~3.3]{aksman2026}, at $-5$, for the first-return map on odd integers and as a bound for operator norms, with a whole
+residue class of witnesses. They also occur inside larger classes of potentials, for instance in
+\cite{salah2026,gettysburg2026,nashida2026,rs-paper3}; there we did not find a whole residue class of failing integers.
+
+\begin{proposition}[consolidating \cite{doan2026a,hsieh2026,sokolov2026,aksman2026}]\label{prop:cert-loop}
+Let $w$ be a word of length $K\ge1$ with $m$ odd letters and $3^m>2^K$, let $a_i=T^i(x_w)$, let
+$Q=2^k3^bQ'$ with $k,b\ge0$ and $\gcd(Q',6)=1$, $f\colon\Z/Q\to\R$, $\Phi(n)=\log n+f(n\bmod Q)$, and $J\ge1$.
+There are $i_0$ and $y_0\in\Z/Q'$ such that every positive integer $x$ with $x\equiv a_{i_0}\pmod{2^{J+k}}$,
+$x\equiv a_{i_0}\pmod{3^b}$ and $x\equiv y_0\pmod{Q'}$ has $\Phi(T^jx)>\Phi(x)$ for $1\le j\le J$.
+\end{proposition}
+
+The proof (Appendix~\ref{app:certificates}) adds the inequalities around a cycle of residues and starts at the phase
+where the partial sum is smallest.
+
+\begin{remark}[Slower potentials]\label{rem:C-sharp}
+For $\log\log(n+2)$ in place of $\log n$, a weak certificate with a bounded correction that acts at every step exists if and only if
+$T^sn+2\le(n+2)^C$ for some $C$ and all $n,s$, which is open. For $(\log n)^\alpha$ with $0<\alpha<1$ the existence
+part of Theorem~\ref{thm:C} holds at $z=-1$, but the density part fails (Appendix~\ref{app:certificates}).
+\end{remark}
+
+\paragraph{Order of strength.}
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:C} $\Rightarrow$ \ref{st:sharpe}, \ref{st:atlas} and the no-certificate part
+of~\ref{st:hsieh}; its proof $\Rightarrow$ the variable-depth theorem of \cite{marchetto2026} and
+\cite[Thm 5.3]{salah2026}.
+\item \ref{st:marchetto} $\Rightarrow$ the no-certificate part of Theorem~\ref{thm:C} at $z=-1$, since for a
+selection $t\le J$ the walk from $2^Lq-1$ gains about $s\log_2\frac32$ by time $s$.
+\item \ref{st:hsieh} $\Rightarrow$ the statements for $T$ and moduli $2^k$ at every step or at a fixed horizon.
+\item The fixed-block statement of \cite{atlas2026} $\Rightarrow$ the existence part of \cite[Thm 3.1]{aksman2026}.
+Its witnesses rise at every step $j\le L$ and stay $\equiv-1$ mod $Q$, so they also give THM-4594(c) of the same
+source and round 28 of \cite{principia2026}, where the window is adaptive.
+\item The variable-depth theorem of \cite{marchetto2026} with a constant depth, and also \cite[T-A3-301]{gettysburg2026} without
+valuations, $\Rightarrow$ the no-certificate part of~\ref{st:hsieh} at a
+fixed horizon, the absence of descent over a fixed block in \cite{atlas2026}, and the existence part of
+\cite[Thm 3.1]{aksman2026}.
+\item Theorem~\ref{thm:C} $\Rightarrow$ the statement of \cite{quandle2026} on $c(n\bmod M)\,n^{-s}$.
+\item The loop argument of Proposition~\ref{prop:cert-loop}, along the cycle of $1^M0$ (that of $-5$ for $M=2$), excludes the
+certificates on the smaller graph of \cite{florendo2026}, which the statements at $-1$ do not reach. The source gives in
+addition the largest mean weight.
+\item \cite[Thm 5.2]{nashida2026} with one stage, no valuations and $\alpha>0$ is Theorem~\ref{thm:C} at
+expanding periodic points, without the location and the density.
+\item Not contained in Theorem~\ref{thm:C}: the full classes of~\ref{st:hsieh} and
+Proposition~\ref{prop:cert-loop}; the converse in~\ref{st:marchetto}; \cite{kohl2008}; the relaxed problem of
+\cite{tao2022mo}; the equivalence of \cite{sokolov2026}; rounds 29 and 64 of \cite{principia2026}; the unbounded
+corrections $o(\log n)$ of \cite{gettysburg2026}; the graph of \cite{preece2026}; the functions of \cite{quandle2026} that
+are polynomials on residue classes.
+\end{itemize}
+
+\subsection{Unbounded valuation corrections}\label{sec:cert-valuation}
+
+Here the certificate may add multiples of $\vv(n+1)$ or of other valuations, which are unbounded. The main
+statements are:
+\begin{enumerate}[label=(U\arabic*),nosep]
+\item\label{st:nashida} \cite[Thm 5.2, Cor 9.1]{nashida2026}. Take $X_0$, finitely many stages with a label that
+does not increase, primes $q_i$, centres $\xi_i\in\Q$, and on each stage
+$\Phi_\ell=\alpha_\ell\log x+\sum_i\beta_{\ell,i}v_{q_i}(x-\xi_i)+g_\ell(x)$ with $g_\ell$ bounded. Steps are
+$x\mapsto T^{t(x)}x$ for $x\ge X_0$, with an arbitrary $t(x)\in\{1,\dots,J\}$. Then, for no $X_0$, can the $\Phi_\ell$ all
+be non-increasing along the steps inside a stage, while also strict (where $g_\ell$ takes finitely many
+values and $\alpha_\ell=0$), dropping by a fixed $\varepsilon$ (where $\alpha_\ell=0$ otherwise), and bounded
+below (where $\alpha_\ell<0$). Any expanding cycle avoiding the centres is a witness. For the strict certificates among
+these data part (ii) of Lemma~\ref{lem:cert-conclusion} holds with the same proof, since the label is constant along a
+cycle.
+\item\label{st:merle} \cite[Thm Stages, Thm One stage]{merle2026b}: the same for $t\equiv1$ without the
+lower bound, with the conditions required only when $x,Tx\ge X_0$. With one stage and
+$\Phi=\alpha\log x+\sum_i\beta_iv_{q_i}(x-\xi_i)+g(x\bmod Q)$, strict descent fails, and weak descent fails if
+$\alpha\ne0$.
+\item\label{st:post1} \cite{rs-post1}: for the Syracuse map, $V=g(n)+H(n\bmod2^k,\vv(n+1))$ with $g$
+strictly increasing and $H$ arbitrary is not eventually non-increasing at every $J$-step checkpoint. The
+source says that this does not cover adaptive stopping times.
+\item\label{st:gett} \cite[T-A3-701, 702]{gettysburg2026}: let
+$V=s\log n+\Phi\bigl(v_{p_1}(F_1(n)),\dots,v_{p_d}(F_d(n)),\,n\bmod Q\bigr)+g(n)$ with $s>0$, non-zero polynomials
+$F_i\in\Z[X]$, an arbitrary real function $\Phi$ and $g(n)=o(\log n)$. For every fixed $\ell\ge1$,
+$V(T^\ell n)\le V(n)$ fails for arbitrarily large $n$. For odd $n$ the same holds when $T^\ell$ is replaced by a number of
+runs between $1$ and $B$ that may depend on $n$; a run is a maximal block of odd steps together with the maximal block of
+even steps after it. The witnesses follow the fixed point of $1^a0$, where $a$ is chosen so that this point is integral at
+all primes involved and is a zero of no $F_i$; then the arguments of $\Phi$ are the same after every period.
+\end{enumerate}
+
+\begin{longtable}{L{0.16\textwidth}L{0.11\textwidth}L{0.335\textwidth}L{0.07\textwidth}L{0.11\textwidth}L{0.06\textwidth}}
+\caption{Unbounded valuation corrections.}\label{tab:cert-valuation}\\
+\toprule
+Source & Date & Statement & $C$ & $2$-adic point & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & $C$ & $2$-adic point & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite[T-A3-301, 302, 501, 502, 701, 702]{gettysburg2026} & 2026-09-05 (repository 07-21) & \ref{st:gett} (701, 702; checked by us); before that,
+by another argument, for linear $\Phi$ (301, 302) and for sums of functions of one valuation each (501, 502), with
+valuations of $n-\xi$ & $C_{\mathrm{fin}}$ & fixed point of $1^a0$; $-1$ & \sW\chk\\
+\cite[Thm 5.2, Cor 9.1]{nashida2026} & 2026-10-01 & \ref{st:nashida} & $C_{\mathrm{fin}}$ & every expanding cycle & \sW\\
+\cite[Thm A(i), Cor B]{nashida2026} & 2026-10-01 & a terminating positivity-preserving map of the class
+studied has a staged valuation certificate if and only if it is disentangled (positive result) & --- & --- &
+\sW\\
+\cite[Thm 7.1]{nashida2026-matrix}; \cite{rs-paper98} & 2026-10-01; 11-04 & a ranking that sums a
+function over all binary windows, plus valuations, plus a bounded part, and is bounded below, cannot drop by
+$\varepsilon$ at every step: for a variant map $\hat H^{(3)}$ with
+four states, where only the ranking at one state has this form; for $T$, the $3x+1$ map and the Syracuse map & ---; $C_{\mathrm{ret}}$ &
+generic for a measure & \sW\\
+\cite[Thm 1]{rs-paper3}; \cite{rs-post5} & 2026-10-19 & Syracuse map: $H(n)+\Phi(n\bmod Q,\vv(n+1))+\beta\omega+\gamma\Omega
++R(\Omega-\omega)$, $H$ strictly increasing, $\Phi,R$ arbitrary, is not non-increasing at every step & $C_{\mathrm{fin}}$ &
+$-5\to-7$ & \sW\\
+\cite{rs-post1} & 2026-10-19 & \ref{st:post1} & $C_{\mathrm{fin}}$ & $-29/11$ & \sW\\
+\cite{merle2026b} & 2026-11-08 & \ref{st:merle}; an integer-valued $V$ dropping by $1$ at every step from
+$X_0$ on exists if and only if $T$ has no cycle contained in $[X_0,\infty)$ & $C_{\mathrm{fin}}$ & $-1$ and $1/5$ & \sW\chk\\
+\cite[rounds 51, 64]{principia2026} & 2026-11-11 & Syracuse map: $\gamma\log n+O(1)+h_2+h_3$ with $\gamma>0$
+and $h_p$ locally bounded on $\Q_p$ off a finite set does not decrease strictly at every step (r51); for $T$,
+$\log n+a\,\vv(n+1)$ with $a>\log\frac32$ fails on $2^{k+1}-2$ (r64) & $C_{\mathrm{fin}}$; $C_{\mathrm{div}}$ & $-1$ & \sW\chk\\
+\cite{borgatta-collatz-2026} & 2026-11-17 & weights depending on finitely many ternary distances to fixed
+anchors & --- & --- & \sW\\
+\cite[B-54]{pang2026} & 2026-11-28 & no staged logarithm-plus-valuation certificate with a
+fixed drop is valid with the fixed threshold $X_0=2^{28}$ & $C_{\mathrm{fin}}$ &
+$1/5$ and $-19/11$ & \sL\\
+\cite[vol.~3]{thomson2026} & 2026-12-06 & delayed potentials with valuations of $y+5$, $y+9$ fail on a cousin
+map & $C_{\mathrm{fin}}$ & $-5$ & \sW\\
+\end{longtable}
+
+The next theorem is a one-stage form of \ref{st:nashida} and \ref{st:merle} in which the valuations and the
+residue enter through an arbitrary function and the window is adaptive. The closest sources are \ref{st:gett}, which has
+such a function but a fixed number of steps or a bounded number of runs, and \cite[Thm One stage
+and its remark on a pigeonhole route]{merle2026b}.
+
+\begin{theorem}[consolidating \cite{gettysburg2026,merle2026b,nashida2026,rs-post1,principia2026}]\label{thm:R}
+Let $Q\ge1$, let $q_1,\dots,q_d$ be primes and $\xi_1,\dots,\xi_d\in\Q$, and put
+$\varphi(n)=(n\bmod Q,\,v_{q_1}(n-\xi_1),\dots,v_{q_d}(n-\xi_d))$, where $v_q(0)=\infty$ is allowed as a value.
+Let $H$ be any real function on the values of $\varphi$, let $g$ be bounded, $h\colon\mathbf N\to\R$,
+$V=h+H\circ\varphi+g$, and $J,X_0\ge1$. No selection $t(n)\in\{1,\dots,J\}$ satisfies, for all $n\ge X_0$,
+\begin{enumerate}[label=(\roman*),nosep]
+\item $V(T^{t(n)}n)\le V(n)$, when $h=\alpha\log n$ with $\alpha\ne0$, or when $h$ is strictly monotone and
+$g\equiv0$;
+\item $V(T^{t(n)}n)\le V(n)-\varepsilon$ for a fixed $\varepsilon>0$, when $h$ is constant;
+\item $V(T^{t(n)}n)<V(n)$, when $h$ is constant and $g$ takes finitely many values.
+\end{enumerate}
+\end{theorem}
+
+The theorem is a barrier to $C_{\mathrm{fin}}$, for strict certificates of these forms, by
+Lemma~\ref{lem:cert-conclusion}; for the weak certificates in (i) with proper $V$, for instance $\alpha>0$ and $H$
+bounded below, it is one to $C_{\mathrm{div}}$. The proof is in Appendix~\ref{app:certificates}. An integer follows a
+rational cycle that avoids the centres, for a long time $L$ and at all primes $q_i$ at once. Then $\varphi$ takes only
+$O((\log L)^d)$ values along the orbit, so some value is repeated many times, and between two repeats the size has changed by a power of the slope of the
+cycle.
+
+\begin{remark}[Scope]\label{rem:R-scope}
+The theorem also holds for the Syracuse map and for the $3x+1$ map, and $g$ needs to be bounded only on the points
+of the orbit used in the proof, by a constant that does not depend on $L$ (Appendix~\ref{app:certificates}). We
+claim nothing for constant $h$, a bounded $g$ with infinitely many values, and strict descent without a fixed drop.
+If $T$ has no cycle contained in $[X_0,\infty)$, some integer-valued $V_0$ drops by $1$ at every step from $X_0$ on
+\cite{merle2026b}, and then $g=\arctan V_0$ is bounded and strictly decreasing there.
+\end{remark}
+
+\paragraph{Order of strength.}
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:R} $\Rightarrow$ the one-stage theorem of~\ref{st:merle} (both cases, with $2X_0$ for
+$X_0$); \ref{st:nashida} with one stage, for $T$ and windowed $T$, without the lower bound when $\alpha<0$; and
+\S6 of round 64 of \cite{principia2026}.
+\item Theorem~\ref{thm:R} with Remark~\ref{rem:R-scope} $\Rightarrow$ \ref{st:post1}, without its restriction to
+fixed checkpoints, and round 51 of \cite{principia2026} (there $\gamma>0$).
+\item Theorem~\ref{thm:R} and~\ref{st:gett} overlap, and neither contains the other. Only~\ref{st:gett} allows
+polynomials $F_i$ of higher degree and an unbounded correction $o(\log n)$. Only Theorem~\ref{thm:R} allows every selection
+$t(n)\le J$, the case $\alpha<0$, constant $h$ and other monotone $h$. For linear $F_i$ and bounded $g$ the proof of
+Theorem~\ref{thm:R} gives~\ref{st:gett}, since along its orbit a run has bounded length.
+\item The multi-stage theorem of~\ref{st:merle} $\Rightarrow$ \ref{st:nashida} for $t\equiv1$, as
+\cite{merle2026b} notes.
+\item Incomparable: the multi-stage theorems of \cite{nashida2026} and \cite{merle2026b} with each other
+(adaptive steps against no lower bound) and with Theorem~\ref{thm:R} (stages against an arbitrary $H$);
+\cite[Thm 1]{rs-paper3} with all of these, since $\omega$ and $\Omega$ are not functions of finitely many
+valuations; the window sums of \cite[Thm 7.1]{nashida2026-matrix} and \cite{rs-paper98} with
+Theorem~\ref{thm:R}, since they run over all digit positions and need a lower bound and a fixed drop.
+\end{itemize}
+
+\subsection{Matrix, automaton and termination-order certificates}\label{sec:cert-matrix}
+
+Yolcu, Aaronson and Heule \cite{yah2021} encode the conjecture as the termination of an $11$-rule mixed
+binary--ternary rewriting system $\mathcal T$, and they study Zantema's unary system $\mathcal Z$. Each of the two
+terminates if and only if $C_{\mathrm{one}}$ holds for $\mathbf N$ \cite[\S3]{yah2021}. The statements here concern termination proofs
+for these systems and value functions computed by automata. A certificate is an interpretation or an order, and it is
+valid if it proves termination, in one step or as part of a sequence of rule removals. By the equivalence the
+conclusion is then $C_{\mathrm{one}}$. A class that removes no rule contains no such proof. In this subsection $\N$ is the semiring of natural numbers.
+\begin{enumerate}[label=(Mat\arabic*),nosep]
+\item\label{st:zaimi} \cite{zaimi2017nrational}, answering \cite{aaronson2017unary}: no sequence
+$x_n=u^{\mathsf T}A^nv$ with non-negative integer data satisfies $x_{2n}>x_{3n+1}$ for all $n$. The proof is
+by Berstel's theorem on $\N$-rational sequences \cite[Thm 8.1.1]{berstelreutenauer2010}: choosing $n=qp-1$ puts
+$2n$ and $3n+1$ in the same residue subsequence.
+\item\label{st:yah} \cite[Thm 3.8]{yah2021}: in no dimension do natural matrix interpretations forming an
+extended monotone algebra make one rule of $\mathcal Z$ strict and the others weak. The proof sets
+$f(k)=v^{\mathsf T}D_1^kw$, which is $\N$-rational, and uses the derivation
+$h1^{8n+1}\diamond\to^\ast_{\mathcal Z}h1^{9n+2}\diamond$, which uses every rule; then $f(8n+1)>f(9n+2)$ for
+all $n$, which the argument of~\ref{st:zaimi} excludes.
+\item\label{st:nashida3} \cite[Thms 3.1, 9.2]{nashida2026-arctic}: arctic interpretations over
+$\N\cup\{-\infty\}$ with finite top-left entries, and natural matrix interpretations in the form of
+Endrullis, Waldmann and Zantema \cite{endrullis2008matrix} with top-left entries at least $1$, of any dimension,
+remove no rule of $\mathcal T$ in any sequence of rule-removal steps.
+\end{enumerate}
+
+For a set $A$ of residues mod $8$, \cite[\S4.5]{yah2021} also considers a system $\mathcal T_A$ whose termination is
+equivalent to the statement $C_A$: every orbit of $T$ that does not reach $1$ meets $A$. The cases
+$A=\{1\},\{5\},\{7\},\{5,7\}$ are left open there. For these systems $C_A$ is the conclusion of a termination proof.
+
+In two rows the certificate is a function $F$ with $F(Tn)-F(n)\le a-b\,(n\bmod2)$ for all large $n$, where $0<a<b$. If $F$
+is bounded below and $b/a>\log_23$, choose $c$ with $a<c<(b-a)/(\log_23-1)$. Then $F+c\log_2n$ is bounded below and drops by
+a fixed amount at every large $n$, so the conclusion is $C_{\mathrm{ret}}$; \cite[\S1]{rs-paper189} has this for
+$(a,b)=(5,8)$.
+
+\begin{longtable}{L{0.16\textwidth}L{0.11\textwidth}L{0.335\textwidth}L{0.07\textwidth}L{0.11\textwidth}L{0.06\textwidth}}
+\caption{Matrix, automaton and termination-order certificates. The fifth column names the $2$-adic points or the
+reason used in the proof.}\label{tab:cert-matrix}\\
+\toprule
+Source & Date & Statement & $C$ & Point or reason & Status\\
+\midrule
+\endfirsthead
+\toprule
+Source & Date & Statement & $C$ & Point or reason & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\cite{aaronson2017unary} & 2017-05-21 & asks whether a sequence as in \ref{st:zaimi} can satisfy the
+inequality; a negative answer would exclude unary matrix proofs & --- & --- & ---\\
+\cite{zaimi2017nrational} & 2017-05-22 & \ref{st:zaimi}: a lemma on sequences, used for \ref{st:yah}. With $f(k)=x_{k-1}$ it
+is the descent $f(k)>f(Tk)$ at odd $k$ only, so it is not a barrier by itself & --- & Berstel's theorem & \sW\\
+\cite{yolcu2020matrix} & 2020-09-03 & some terminating systems have no direct matrix-interpretation proof;
+nothing of the kind is known for $\mathcal T$ & --- & --- & \sA\\
+\cite[Thms 3.8, 3.10]{yah2021} & 2021-05-31 & \ref{st:yah}; the same for top rewriting with dependency
+pairs (version~3, 2022-12-31); the variant system $W$ & $C_{\mathrm{one}}$ & Berstel's theorem & \sW; \sA\ for $W$\\
+\cite[automata]{sharpe2026} & 2026-06-11 & uniform certificates from two-state digit automata with
+$V\ge n^c$, $c>0$, refuted by search & $C_{\mathrm{ret}}$ & --- & \sC\\
+\cite[arctic-nogo]{dedeo2026} & 2026-07-20 & no arctic-natural interpretation of any dimension removes a rule
+of $\mathcal Z$ & $C_{\mathrm{one}}$ & $8n+1\mapsto9n+2$ & \sW\\
+\cite[Thms 4.1, 5.11]{kadyrbekov2026} & 2026-08-25 & dimensions $1$ and $2$: no natural affine
+interpretation of $\mathcal T$ makes the two dynamic rules strict and the nine others weak. It would prove
+termination, since the nine terminate by themselves, as \cite{kadyrbekov2026} says & $C_{\mathrm{one}}$ & linear
+inequalities & \sW\chk; \sW, \sC\\
+\cite[Thms 1, 2]{valbuena2026-two-coordinate} & 2026-09-28 & non-negative real affine interpretations in two coordinates remove
+no rule of $\mathcal T$ or of the reversed system, if all top-left entries are at least $1$; without this condition they make
+neither top rule of the reversed system strict & $C_{\mathrm{one}}$ & linear inequalities & \sL\\
+\cite[Thm 4.1]{nashida2026-matrix} & 2026-10-01 & any dimension, non-negative real entries: no interpretation
+that orients all rules weakly has a positive growth rate that is reached on a \emph{primitive} block (one for which some
+product of the two digit matrices has all entries positive). So no rule-removal proof starts with such an
+interpretation; growth rates $\le0$ are not excluded & $C_{\mathrm{one}}$ & generic for a measure & \sW\\
+\cite[Thm 8.1]{nashida2026} & 2026-10-01 & no value function of a digit automaton, of the kinds
+stated there, decreases at every step inside an entangled component, from any $X_0$ on. The conclusion concerns the cycles
+inside the component; for $T$ and the $3x+1$ map it contains all integers & $C_{\mathrm{fin}}$ & two cycles & \sW\\
+\cite{nashida2026-arctic} & 2026-10-08; natural matrices: 10-15 (version~5) & \ref{st:nashida3}; arctic reduction pairs; no $\N$-valued
+max-plus automaton $V$ has $V(Tx)\le V(x)-1$ for all $x\ge2$, which would bring every orbit to $1$ & $C_{\mathrm{one}}$ & $-1$, $1$, $1/5$ & \sL\\
+\cite{rs-post43} & 2026-10-25 & three top rules that follow the cycle of $-5$ mod $16$, with the nine auxiliary rules of
+$\mathcal T$: no natural, arctic or tropical matrix interpretation in a list of cases of dimension at most $4$ with bounded entries.
+The system terminates by a $2$-adic count, as the source says & --- & search by a solver & \sC\\
+\cite[Thms 3, $3'$]{rs-paper40}; \cite[Thm 1]{rs-paper45}; \cite[Cor.~2]{rs-paper53} & 2026-10-26; 10-27; 10-28 & $\mathcal T_A$
+for the four open $A$: no termination proof, with or without rule removal, by arctic interpretations with a condition on
+completions (10-26), by natural ones of any dimension that read from the least significant digit and have positive
+terminal weights (10-27), or by arctic ones that are finite on all positive integers (10-28) & $C_A$ & points of $\Ztwo$ with
+normal binary digits & \sW\\
+\cite[Thms 1--3, \S5]{rs-paper86} & 2026-11-02 & $F(n)=\lambda^{\mathsf T}M_{n_0}\cdots M_{n_{L-1}}\mu\ge0$ over the binary
+digits of $n$, real entries of any sign, $M_0$ and $M_1$ invertible, the semigroup strongly irreducible and proximal with
+positive top Lyapunov exponent: $F(n)\ge F(Tn)+1$ does not hold for all $n\ge2$, nor for all $n$ outside one of the four
+sets $A$; the same for two-state triangular automata whose diagonals grow at different rates, one degenerate case apart;
+a search over $5^{12}$ two-state automata &
+$C_{\mathrm{one}}$; $C_A$ & random parity words & \sW; \sC\ for the search\\
+\cite[rounds 31, 32]{principia2026} & 2026-11-11 & no total context-cancellable reduction order orients
+$\mathcal T$; polynomial interpretations are trivial & $C_{\mathrm{one}}$ & algebraic & \sW\\
+\cite[Thms 2--4, Cor.~8]{rs-paper189} & 2026-11-21 & $F(n)=\sum_i(A(w_i)+i\,B(w_i))$ over the windows $w_i$ of $1$ or $3$
+ternary digits, $A,B$ arbitrary: $F(Tn)-F(n)\le a-b\,(n\bmod2)$ with $b>0$, $a/b\le\log_32$ fails for arbitrarily large $n$;
+for windows of $5$ digits it does not hold for all $n>64$ & $C_{\mathrm{ret}}$ & explicit integers & \sC\\
+\cite[Thms 1, 2, A1$'$, B1, E]{pirinen2026} & 2026-12-08 & arbitrary monotone maps in place of matrices: no rule of $\mathcal Z$, in
+either direction, or of the reversed $\mathcal T$ is removed on any well-quasi-order; none of $\mathcal T$ on
+$\N\times A$ with $A$ totally preordered, nor on any preorder if one of four maps satisfies $F^K\le F^{K+t}$ for some
+$K\ge0$, $t>0$. For $\mathcal T$ on $\N^3$ without such a condition the source leaves the question open & $C_{\mathrm{one}}$ &
+derivations that use every rule & \sL\\
+\cite[synchronous-rankings, Thm 1]{numlogic2026} & 2026-12-13 & for a transitive
+well-founded comparison by a finite synchronous automaton and any $J$, some large $x$ has no $T^jx$, $1\le j\le J$, below
+it. A chain that descends in a well-founded order is finite, so (iii) of Lemma~\ref{lem:cert-conclusion} holds & $C_{\mathrm{ret}}$ & --- & \sL\\
+\cite[\S6]{rs-paper432} & 2026-12-23 & $F(n)=(\log n)f(D(n))+o(\log n)$, $f$ continuous, $D$ the frequencies of finite-state
+patterns and of ordered digit tuples in finitely many bases: the same inequality fails if $b/a>\log_23$, and for all
+$0<a<b$ if $F$ is bounded below, even if $O(Y^{1-\delta})$ integers up to $Y$ are exempt & $C_{\mathrm{ret}}$ & random parity
+words & \sW\\
+\end{longtable}
+
+The functions in the rows of \cite{rs-paper40,rs-paper45,rs-paper53,rs-paper86,rs-paper189,rs-paper432} use all digits of
+$n$. These classes are covered neither by Theorem~\ref{thm:C} nor by Theorem~\ref{thm:R}. Other digit functionals and
+sliding windows, definability in B\"uchi arithmetic and other automaton statements are in
+Appendix~\ref{app:certificates}.
+
+\paragraph{Order of strength.}
+\begin{itemize}[nosep]
+\item The argument of~\ref{st:zaimi}, with $(2n,3n+1)$ replaced by $(8n+1,9n+2)$, gives~\ref{st:yah} from the
+derivation there; the statement of~\ref{st:zaimi} alone does not.
+\item \ref{st:nashida3} $\Rightarrow$ both theorems of \cite{kadyrbekov2026}, and the two-dimensional one
+$\Rightarrow$ the one-dimensional one. (Its interpretations are in the form of \cite{endrullis2008matrix} with
+positive top-left entries, and would remove two rules in one step.)
+\item \cite[Thm 2]{pirinen2026} $\Rightarrow$ \ref{st:yah}, since $\N^d$ is a well-quasi-order;
+\cite[Thm E]{pirinen2026} $\Rightarrow$ both theorems of \cite{kadyrbekov2026}. For $\mathcal T$ in dimension $d\ge3$ it does not
+contain \ref{st:nashida3}.
+\item Incomparable: \cite{valbuena2026-two-coordinate} and~\ref{st:nashida3} (real entries in two coordinates against natural
+entries in any dimension).
+\item For $A=\{5\},\{7\},\{5,7\}$ the arctic statements on $\mathcal T_A$ follow from \cite[Cor.~8.1]{nashida2026-arctic}, as
+\cite{rs-paper40} says. For $A=\{1\}$ \cite{rs-paper53} removes the condition on completions of \cite{rs-paper40}.
+\item \cite{rs-paper432} with $(a,b)=(\varepsilon,2\varepsilon)$ $\Rightarrow$ the statement of \cite{rs-paper98} for $T$
+without valuations, and no lower bound is needed. It also contains \cite{rs-paper189} in the case $B=0$, $a/b<\log_32$, for
+windows of any width.
+\item Incomparable: \cite{rs-paper86} and \cite[Thm 4.1]{nashida2026-matrix} (entries of any sign and invertible matrices
+against non-negative entries and primitive blocks).
+\item Incomparable: the arctic and the natural part of~\ref{st:nashida3}; the arctic statement of
+\cite{dedeo2026} with~\ref{st:yah} (another semiring); \cite[Thm 4.1]{nashida2026-matrix} with
+\ref{st:nashida3} (real entries, but primitive blocks); \cite[Thm 8.1]{nashida2026} with \cite[Thm
+3.6]{nashida2026-arctic} (entangled maps and natural weights against $T$ and weights in $\Z\cup\{-\infty\}$).
+\end{itemize}
+The question left open in \cite{yah2021}, whether such interpretations can orient $\mathcal T$, is thus settled in
+the negative for these forms by \ref{st:nashida3}, whose proof the source declares to be in Lean. A finite automaton with
+bounded output gives a bounded correction and belongs to Section~\ref{sec:cert-bounded}.
+
+\paragraph{Formal proofs.} The mark \sL{} says only that the source contains a formal proof file for the statement. Of
+the files so marked in this section and in Table~\ref{tab:cert-more} we read that of \cite{sharpe2026}, the two
+ceilings of \cite{mathdiscoveries2026} with their proofs and, in \cite{pang2026}, the statements of B-13 and B-54 and of a few other
+rows, without the proofs. We did not read the Lean
+files of \cite{nashida2026-arctic}, \cite{numlogic2026}, \cite{mangano-coverage-2026}, \cite{wakaura2026},
+\cite{cochin2026}, \cite{valbuena2026-two-coordinate}, \cite{pirinen2026}, \cite{moreisee-lean-2026} and
+\cite{evanoman2026}; there we rely on what the source says. We compiled none of these files.
+
+\subsection{Earliest statements}\label{sec:cert-roots}
+
+Table~\ref{tab:cert-roots} gives, for each kind of certificate, the earliest statement we found and the later steps.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{0.23\textwidth}L{0.68\textwidth}}
+\toprule
+Kind & Earliest statement found, and later steps\\
+\midrule
+Size alone & classical: $2^k-1$ rises $k$ times \cite{terras1976,everett1977}; stated again as a limit of a fixed
+look-ahead on 2026-10-11, \cite{whitfield2026}, and 12-21, \cite{soltan2026}\\
+Residue classes, relaxed problem & 2022-09-22, comment of user1079 under answer 430972 of Tao
+\cite{tao2022mo}; Tao added $-5$, $-17$ (09-23) and $-13/9$ (09-24)\\
+Residue correction, window $J$ & with a coarser weight and the loop at $1$: 2025-09-28, \cite{preece2026}. For $\log n$:
+2026-06-05, \ref{st:hsieh}; any modulus, fixed block: 07-17, inside the variable-depth theorem of
+\cite{marchetto2026}; 09-05, inside the larger class of~\ref{st:gett}; stated for residues 09-17, \cite{atlas2026}; any modulus
+within a window: contained in~\ref{st:marchetto}, 07-18, and stated for residues 10-07, \cite{atlas2026}; whole classes at every negative cycle: 12-22, \cite{doan2026a}\\
+Arbitrary bounded weight & uniform factor: 2026-06-11, \ref{st:sharpe}, by an argument that is in the proof of
+\cite[Thm 2.1]{kohl2008} (2008), as \cite{nashida2026} notes. Weak descent: for a fixed number of steps
+07-17, \cite{marchetto2026}, and with any correction $o(\log n)$ 09-05, \cite{gettysburg2026}; within a window it follows
+from~\ref{st:marchetto}, 07-18, and is stated in~\ref{st:atlas}, 09-22; along every expanding cycle in~\ref{st:nashida}, 10-01\\
+Valuations & 2026-09-05, \ref{st:gett}, with $s>0$ and an arbitrary function of the valuations and the residue, for a fixed
+number of steps, or at odd $n$ for a bounded number of runs that may depend on $n$; stages, adaptive steps of $T$ and
+$\alpha\le0$: 10-01, \ref{st:nashida}; any increasing function of $n$ in place of $\log n$: 10-19,
+\cite{rs-post1,rs-paper3,rs-post5}; no lower bound: 11-08, \cite{merle2026b}; window sums: 10-01, \cite[Thm
+7.1]{nashida2026-matrix}; ternary windows with weights by position: 11-21, \cite{rs-paper189}; digit frequencies: 12-23,
+\cite{rs-paper432}\\
+Matrix interpretations & unary: 2017-05-22, \cite{zaimi2017nrational}. For $\mathcal T$: dimension at most $2$,
+2026-08-25, \cite{kadyrbekov2026}; real entries, two coordinates: 09-28, \cite{valbuena2026-two-coordinate}; any dimension with
+a primitive block, 10-01, \cite{nashida2026-matrix}; any
+dimension, arctic 10-08 and natural 10-15 (version~5), \cite{nashida2026-arctic}. For the systems $\mathcal T_A$: 10-26 to
+10-28, \cite{rs-paper40,rs-paper45,rs-paper53}. Real matrices with entries of any sign: 11-02, \cite{rs-paper86}.
+Arbitrary monotone maps: 12-08, \cite{pirinen2026}\\
+\bottomrule
+\end{tabular}
+\caption{Earliest statements found. Dates of repositories are commit dates.}\label{tab:cert-roots}
+\end{table}

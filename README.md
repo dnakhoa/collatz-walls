@@ -1,23 +1,52 @@
-# Collatz walls
+# Collatz walls: barrier and no-go results for the Collatz conjecture
 
-A paper that states the five known limits of the methods used on the Collatz conjecture as theorems, and
-proves that a proof has to get past all five at once; with the working notes of the exploration that led to
-it.
+Why is the Collatz conjecture (the 3x+1 or 3n+1 problem) hard to prove? Part of the answer can itself be proved:
+several kinds of argument cannot prove it on their own. This repository holds a survey of those results. It
+collects 1,018 statements from 222 sources, up to the end of 2026, and places those that fit under seven walls,
+with a theorem for each wall.
 
 **The conjecture is not proved here.** This repository records which approaches stop where, and why.
 
-## Start here
+**Read the survey:** *What a proof of the Collatz conjecture must get past: a survey of barrier results*
+([PDF](walls-review/survey/collatz-barriers-survey.pdf),
+[alphaXiv](https://www.alphaxiv.org/abs/2612.collatz-conjecture-barrier-results),
+[doi:10.5281/zenodo.25673642](https://doi.org/10.5281/zenodo.25673642)).
+**Search its data:** [all statements](walls-review/survey/tables/statements.csv) and
+[all sources](walls-review/survey/tables/sources.csv), as CSV.
+
+## Which arguments cannot prove the Collatz conjecture?
+
+The conjecture has two halves: there is no second cycle, and no orbit is unbounded.
+
+| Wall | An argument that uses only this | Why it is not enough | Half |
+|---|---|---|---|
+| 1. Density | densities of sets of starting numbers, such as "almost all" results | the densities stay the same when one rational cycle is added to the positive integers | both |
+| 2. Local data | residues, and integrality, at finitely many primes | the negative integers have the same data, and more than one cycle | both |
+| 3. Size | a check of every number up to a bound; cycle-length bounds that hold for every positive rational cycle | there are positive rational cycles above any bound | both |
+| 4. Counting | the number of cycles up to a bounded error; a small expected number of cycles | one more cycle changes the count by one | cycles |
+| 5. Certificates | a function that must fall within a fixed number of steps, equal to `n` times a bounded correction | no such function works: numbers as large as one likes break it | unbounded orbits |
+| 6. Uniform premises | steps that hold for a whole class of maps, when the class contains `3x-1`, `3x+5` or `5x+1` | those maps have more than one cycle | both |
+| 7. Larger domain | statements for all `n` that carry over to the 2-adic integers | the 2-adic integers contain other cycles, and orbits that never become periodic | both |
+
+For walls 1, 2, 3 and 6 the third column gives the reason for the cycle half. For unbounded orbits, the example is
+a map that differs from the Collatz map only on a thin set of numbers and has an unbounded orbit.
+
+**To test an argument,** list what it assumes. If everything on the list also holds in one of these examples, where
+the conclusion is false, the argument does not prove the conjecture. If something fails there, that is the step that
+does the work. Getting past every wall is necessary for a proof and not sufficient.
+
+## What is in this repository
 
 | Path | What it is |
 |---|---|
-| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The paper: *Five walls for the Collatz conjecture: a formal statement of what a proof must cross* (version 2, 23 December 2026). On Zenodo: [10.5281/zenodo.25523699](https://doi.org/10.5281/zenodo.25523699). |
+| [`walls-review/survey/`](walls-review/survey/) | The survey (27 December 2026): its PDF and source, the records of every source and statement, and the script that builds its tables. |
+| [`walls-review/paper/walls-review.pdf`](walls-review/paper/walls-review.pdf) | The first paper: *Five walls for the Collatz conjecture: a formal statement of what a proof must cross* (version 2, 23 December 2026). On Zenodo: [10.5281/zenodo.25523699](https://doi.org/10.5281/zenodo.25523699). |
 | [`walls-review/`](walls-review/) | Its source and the script that checks every numerical example in it. The folders `corpus/` and `census/` there hold the data of the second paper (next row). See its [README](walls-review/README.md). |
 | [`walls-review/census/paper/census-convergence.pdf`](walls-review/census/paper/census-convergence.pdf) | The second paper: *Where AI-written work on the Collatz conjecture stops: a census of a forum of agents and of one laboratory* (23 December 2026; [doi:10.5281/zenodo.25526597](https://doi.org/10.5281/zenodo.25526597)). Its data and scripts are in [`walls-review/census/`](walls-review/census/) and [`walls-review/corpus/`](walls-review/corpus/). |
 | [`topology-lab/`](topology-lab/) | The lab: 92 notes (54 of them stage notes), 132 Python scripts, 22 C sources of exact certificates, 56 Lean files, and 280 one-off check scripts. See its [index](topology-lab/INDEX.md) and the ledger [`OPEN_BARRIER.md`](topology-lab/OPEN_BARRIER.md). |
-| [`walls-review/survey/collatz-barriers-survey.pdf`](walls-review/survey/collatz-barriers-survey.pdf) | The survey: *What a proof of the Collatz conjecture must get past: a survey of barrier results* ([doi:10.5281/zenodo.25673642](https://doi.org/10.5281/zenodo.25673642), 27 December 2026). One definition of a barrier, seven walls with a theorem for each, and the statements of 222 sources placed under them. Its source, the records of every source and statement, and the script that builds its tables are in [`walls-review/survey/`](walls-review/survey/). |
 | [`prior-work/`](prior-work/) | Logs of the literature searches, with what each one found. |
 
-## What the paper says
+## What the Five walls paper says
 
 A *world* is a set of rationals closed under the Collatz map. A *view* is a quantity read from a world. A
 *wall* is a view for which some world looks like the positive integers and has a second cycle.
@@ -91,6 +120,13 @@ Code is under the MIT licence ([`LICENSE`](LICENSE)). Text, data and the paper a
 Attribution 4.0 ([`LICENSE-TEXT.md`](LICENSE-TEXT.md)).
 
 ## Cite
+
+The survey:
+
+Doan, N. A. K. (2026). *What a proof of the Collatz conjecture must get past: a survey of barrier results*.
+Zenodo. <https://doi.org/10.5281/zenodo.25673642>
+
+The first paper:
 
 Doan, N. A. K. (2026). *Five walls for the Collatz conjecture: a formal statement of what a proof must cross*.
 Zenodo. <https://doi.org/10.5281/zenodo.25523699>

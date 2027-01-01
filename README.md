@@ -73,8 +73,8 @@ A *world* is a set of rationals closed under the Collatz map. A *view* is a quan
   size and its integrality at all primes.
 - **Open.** For the divergence half taken alone no joint statement is known.
 
-Each wall is known on its own, and the paper cites the sources. It adds the common framework, the single
-control for all five views, and the condition on a proof that follows.
+Each wall is known on its own, and the survey lists the sources. What the paper adds is the joint result: one
+control that agrees with the positive integers in all five views at once and has a second cycle.
 
 ## The test used throughout the lab
 
